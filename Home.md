@@ -67,10 +67,10 @@ $ unzip Trimmomatic-0.39.zip
 
 After the Conda environment is installed, a PhytoPipe environment can be created and activated using the following commands:
 ```shell
-(base)$ conda create -n PhytoPipe 
-(base)$ conda activate PhytoPipe
+(base)$ conda create -n phytopipe 
+(base)$ conda activate phytopipe
 ```
-The environment is located in [anaconda3_path]/envs/PhytoPipe.
+The environment is located in [anaconda3_path]/envs/phytopipe.
 
 * [Snakemake](https://snakemake.readthedocs.io/en/stable/)
  is a text-based workflow system. It is a tool to create reproducible and scalable data analyses. 
@@ -88,12 +88,10 @@ conda install -c conda-forge biopython parallel
 conda install -c bioconda mummer4
 conda install -c bioconda blast>=2.10.1
 conda install -c bioconda krona
-#ktUpdateTaxonomy.sh 
 ```
 
 Missing python packages can be installed through pip or conda. Note: using pip to install packages in a conda enviroment could cause some freezing errors.
 ```shell
-#pip install pandas matplotlib
 conda install -c anaconda cython
 conda install -c anaconda pandas
 conda install -c conda-forge matplotlib
@@ -107,7 +105,7 @@ conda deactivate
 
 To remove the PhytoPipe environment, simply run:
 ```shell
-conda remove --name PhytoPipe --all
+conda remove --name phytopipe --all
 ```
 
 Here is an alternative way to install each dependency using Conda install command. They also can be installed using the instruction on their websites and put the executable in the PATH or create a symbolic link into ~/bin. For example,
@@ -320,7 +318,10 @@ cat silva-euk-* > silva-euk_combined_rRNA.fasta
 ```
 
 * Virus name abbreviation(s)
- can be extracted from [ICTV Virus Metadata Repository (VMR)](https://talk.ictvonline.org/taxonomy/vmr/m/vmr-file-repository) file ex. VMR 010820 MSL35.xlsx. Just copy columns "Species" and "Virus name abbreviation(s)" to a text file named "ICTV_virus_acronym.txt"
+ can be extracted from [ICTV Virus Metadata Repository (VMR)](https://talk.ictvonline.org/taxonomy/vmr/m/vmr-file-repository) file ex. VMR 010820 MSL35.xlsx. Just copy columns "Species" and "Virus name abbreviation(s)" to a text file named "ICTV_virus_acronym.txt". This file is in the db folder now.
+
+* Monitor pathogens
+ can be extracted from Kraken2 and Kaiju read classification results if you have some interesting pathogens. The example file (monitorPathogen.txt) is in the db folder now. Your file can be set up in the config.yaml file.
 
 * Work with [NCBI Taxnomy](https://ftp.ncbi.nih.gov/pub/taxonomy/taxdump_readme.txt)
 
@@ -384,12 +385,12 @@ cat fungi.tids bacteria.tids viruses.tids oomycetes.tids > microbial.tids
 
 
 ## Configuration
-To run the snakemake pipeline, we need to modify the config file config.yaml containing information on parameters for the analysis in yaml-format. 
+To run the snakemake pipeline, you need to modify the config file config.yaml containing information on parameters for the analysis in yaml-format. 
 The required keys/value pairs are: 
 ```
 seq_type: 'se'  #'se' for single-end, 'pe' for paired-end  
-strand1: ''  #'' for single-end file name without R1, 'R1' for single-end or paired-end file name having R1
-strand2: 'R2'  #for pair-end, keep it even for single-end
+strand1: ''  #'' for single-end file name without R1, 'R1' for single-end or paired-end file name end with R1 or R1_001
+strand2: 'R2'  #for pair-end file end with R2 or R2_001, keep it even for single-end
 
 input_format: 'fastq.gz' #can be 'fq.gz', but must be gz file
 
@@ -411,6 +412,7 @@ euk_rRNA: /path/to/database/silva-euk_combined_rRNA.fasta
 taxDb: /path/to/database/taxonomy
 acronymDb: /path/to/database/ICTV_virus_acronym.txt
 microbialTaxon: /path/to/database/microbial.tids
+monitorPathogen: /path/to/PhytoPipe/db/monitorPathogen.txt
 ```
 
 ## Run PhytoPipe
@@ -444,13 +446,13 @@ After setting all necessary paths in the config file, PhytoPipe can be run as th
 For a fastq folder input:
 ```shell
 conda activate PhytoPipe
-snakemake  --configfile /path/to/PhytoPipe/config.yaml -s /path/to/PhytoPipe/Snakefile --config workDir=/path/to/output/folder fastqDir=/path/to/input/fastq/folder --cores [number of cores ex. 8]
+snakemake  --configfile /path/to/PhytoPipe/config.yaml -s /path/to/PhytoPipe/Snakefile --config workDir=/path/to/output/folder fastqDir=/path/to/input/fastq/folder --cores [number of cores ex. 32]
 ```
 
 For a raw Illumina run folder input:
 ```shell
 conda activate PhytoPipe
-snakemake  --configfile /path/to/PhytoPipe/config.yaml -s /path/to/PhytoPipe/Snakefile --config workDir=/path/to/output/folder flowCellDir=/path/to/Illumina/run --cores [number of cores ex. 8]
+snakemake  --configfile /path/to/PhytoPipe/config.yaml -s /path/to/PhytoPipe/Snakefile --config workDir=/path/to/output/folder flowCellDir=/path/to/Illumina/run --cores [number of cores ex. 32]
 #Note: Illumina bcl2fastq must be installed and in $PATH for convert Binary Base Call (BCL) files to fastq files.
 ```
 
@@ -473,16 +475,16 @@ strand1: 'R1'
 strand2: 'R2'  
 
 #run PhytoPipe
-conda activate PhytoPipe
+conda activate phytopipe
 nohup snakemake  --configfile /path/to/PhytoPipe/config.yaml -s /path/to/PhytoPipe/Snakefile --config workDir=/path/to/test fastqDir=/path/to/mydata --cores 32 &
 # The result is in the folder /path/to/test. The summary files are in the folder /path/to/test/report.
 ```
 
-The example report files are in [the test_report folder](https://github.com/healthyPlant/PhytoPipe/tree/main/doc/test_report). Please download them and view.
+The example report files are in [the test_report folder](https://github.com/healthyPlant/PhytoPipe/tree/main/doc/test_report.zip). Please download them and view.
 
 ## Output
 
-The pipeline run will create a folder-structure containing results from each part of the analysis in the given workDir.
+The pipeline will create a folder-structure containing results from each part of the analysis in the given workDir.
 
 ### workDir/  
 - raw/
@@ -492,19 +494,21 @@ The pipeline run will create a folder-structure containing results from each par
 - trimmed/
   - reads after removing rRNAs, duplicates, controls, and low quality bases 
 - classification/
-   - Kraken2 and Kaiju classification results 
+   - Kraken2 and Kaiju classification results: sample.kraken2.report.txt and sample.kaiju.table.txt, which can be used to find interesting pathogens. 
 - cleaned/
-   - possible pathogen reads by Kraken2, include classified microbial and viral reads, and unclassified reads
+   - possible pathogen reads including classified microbial and viral reads, and unclassified reads from Kraken2
 - assembly/
-  - output from assembler ex. Spades or Trinity
+  - contigs.fasta from assembler ex. Spades or Trinity
 - annotation/
-  - Output from blast contigs. The file .blastn.txt is from blastn against the viral references. The file .blastx.txt is from diamond-blastx against RVDB. The file .blast.nx.txt is a merged file for .blastn.txt and .blastx.txt. The file .blastnr.txt is from diamond-blastx against NCBI nr. The file .blastnt.txt is from blastn against NCBI nt.
+  - Output from blasting contigs against databases. The file sample.blastn.txt is from blastn against the viral references. The file sample.blastx.txt is from diamond-blastx against RVDB. The file sample.blast.nx.txt is a merged file for sample.blastn.txt and sample.blastx.txt. The file sample.blastnr.txt is from diamond-blastx against NCBI nr. The file sample.blastnt.txt is from blastn against NCBI nt. sample.blastnr.txt and sample.blastnt.txt are available when "blastDbType: all" is set in config.yaml.
 - mapping/
   - Output from mapping reads to a virus genome. The bam file, consensus sequence, and coverage graphs are in the subfolder map2Ref. 
 - novelVirus/
   - If a possible novel virus is discovered, its final contig (either a contig or pseudoContig from Viral-NGS) and its mapping files (bam file, coverage graph) are in the subfolder map2Contig.
 - report/
   - report files: report.txt and report.html with all hyperlinked files
+  - read qc track file: qcReadNumber.txt
+  - contig blast result folder: blastnx
 - logs/ 
   - Individual log files for each tool
 
@@ -529,8 +533,8 @@ This file contains five parts: read number, virus taxon information, mapping, bl
 ```
     1. Read number: ReadLength, TotalReads, CleanReadLength, CleanReads(Read# after trimming)
     2. Virus taxon information: RefId, TaxonId, Species, Taxonomy, Acronym
-    3. Mapping: RefTitle, RefLen, MappedReads, RPKM, PercentMappedreads, PercentGenomeCovered, MeanCoverage
-    4. Blast: BlastType (consensus.blastn for a known virus; contig.blastn for a novel virus), BlastEvalue, BlastIdentity, BlastDescription
+    3. Virus mapping information: RefTitle, RefLen, MappedReads, RPKM, PercentMappedreads, PercentGenomeCovered, MeanCoverage
+    4. Blast: BlastType (consensus.blastn for a known virus; contig.blastn or contig.blastx for a novel virus), BlastEvalue, BlastIdentity, BlastDescription
     5. Sequnece: Consensus for a known virus; contig or pseudoContig for a novel virus
 ```
 All mapping data are based on a known viral reference. If the virus is novel, BlastIdentity is low (usually < 80%) and MappedReads is low. But contig or pseudoContig is generated.
@@ -549,12 +553,14 @@ The main report (report.txt and report.html) summarizes viruses at the species l
 3. [How to map reads to a reference genome?](#map)
 
 #### <a name="novel"></a>1. How to discover a novel virus?
+If BlastType is contig.blastn or contig.blastx in report.txt, the virus is possible novel. The mapping graph can be viewed in the tag "Map reads to contigs" in report.html. The Krona pie charts between Kraken2 and Kaiju are also different.
+ 
 The pipeline uses two criteria to identify a novel virus.
 ```
 Identity of a contig Blastn against the closet viral reference < 80%
 E-value of a contig Blastx against the closet viral protein < 1e-100
 ``` 
-You can use the .blastnx.txt file in the annotation folder to apply different criteria.
+You can use the sample.blastnx.txt file in the annotation folder to apply different criteria.
 
 These thresholds can be changed in scripts/selectCondidate.py.
 ```
@@ -565,19 +571,19 @@ identity_cutoff = 80
 #### <a name="strains"></a>2. How to identify different viral strains?
 If you're interested in virus strains or bacteria, fungi, please setup blastDbTye as 'all' in config.yaml. 
 
-The result files .blastnt.txt and .blastnr.txt are in the annotation folder. The file .blastnt.txt is integrated NCBI blast nt and Kraken2 pathogen results. The file .blastnr.txt is integrated NCBI blast nr and Kaiju tables. 
+The result files sample.blastnt.txt and sample.blastnr.txt are in the annotation folder. The file sample.blastnt.txt is integrated NCBI blast nt and Kraken2 pathogen results. The file sample.blastnr.txt is integrated NCBI blast nr and Kaiju tables. 
 
-The file .blastnt.txt contains viral strain information.
+The file sample.blastnt.txt contains viral strain information.
 
 
 #### <a name="map"></a>3. How to map reads to a reference genome?
 The bash script mapRead2Ref.sh in the scripts folder can be used to map reads to the reference and draw a coverage graph.
 ```
-/path/to/PhytoPipe/scripts/mapRead2Ref.sh [script directory] [viral reference fasta file]  [sample name] [read1] [read2]
+bash /path/to/PhytoPipe/scripts/mapRead2Ref.sh [script directory] [viral reference fasta file]  [sample name] [read1] [read2]
 ```
 For example,
 ```
-/path/to/PhytoPipe/scripts/mapRead2Ref.sh /path/to/PhytoPipe/scripts ref.fasta sampleA /workDir/cleaned/sampleA_R1.pathogen.fastq.gz /workDir/cleaned/sampleA_R2.pathogen.fastq.gz
+bash /path/to/PhytoPipe/scripts/mapRead2Ref.sh /path/to/PhytoPipe/scripts ref.fasta sampleA /workDir/cleaned/sampleA_R1.pathogen.fastq.gz /workDir/cleaned/sampleA_R2.pathogen.fastq.gz
 ```
 
 The default mapping tool is BWA. Bowtie2 can be enabled in the script.
@@ -585,7 +591,7 @@ The default mapping tool is BWA. Bowtie2 can be enabled in the script.
 There are several options for two mapping tools.
 ```
 bwaOption=" -k 12 -A 1 -B 3 -O 1 -E 1 " # good for read length <=100, Viral-NGS use it.
-bwaOption=" -B 4 " #default bwa options. it's good for read length >=150
+bwaOption=" -B 4 " #default bwa options. it's good for read length >=150 or paired-end
 bwaOption=" -B 9 -O 16 " #BWA strict mapping
 bowtieOption=" --mp 20  --score-min L,-0.1,-0.1 " #read almost exactly match to the reference. It's good for mapping very similar virus genomes
 bowtieOption=" --very-sensitive-local -k 100 --score-min L,20,1.0 " #mapping reads with mismatches. Pathoscope2 used it. 
