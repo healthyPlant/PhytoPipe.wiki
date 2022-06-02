@@ -27,7 +27,7 @@ High speed CPU and multiple cores will allow more operations to be run in parall
 
 ## Dependencies
 
-* JAVA is required for some programs. If errors are in open-jdk, please install [Oracle Java](https://www.oracle.com/java/technologies/javase-downloads.html).
+* JAVA is required for some programs. If errors occur with open-jdk, please install [Oracle Java](https://www.oracle.com/java/technologies/javase-downloads.html).
 
 * [Conda](https://conda.io/en/latest/index.html)
  can be downloaded as part of the [Anaconda](https://www.anaconda.com/) or the [Miniconda](https://conda.io/en/latest/miniconda.html) platforms (Python 3.7). We recommend installing miniconda3. 
