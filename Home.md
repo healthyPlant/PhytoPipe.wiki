@@ -1,0 +1,593 @@
+## PhytoPipe: A Phytosanitary Pipeline for plant pathogen discovery using RNA-seq data
+
+Welcome to the PhytoPipe wiki!  Here you will learn to install dependencies, set up databases, run the pipeline, and understand outputs.
+
+
+## Table of Contents
+1. [System Requirements](#system-requirements)
+2. [Dependencies](#dependencies)
+3. [Databases](#databases)
+4. [Configuration](#configuration)
+5. [Run PhytoPipe](#run-PhytoPipe)
+6. [Test installation](#test-installation)
+7. [Output](#output)
+8. [Detailed output description](#detailed-output-description)
+9. [Frequently asked questions](#faq)
+
+## System Requirements
+The following minimum specifications for running PhytoPipe:
+```
+Linux operating system or Mac OS
+>=300 GB RAM (Kraken2 requirement, RAM depend on Kraken2 database size)
+multiple core CPU (>=32 cores better)
+1 TB fast storage
+```
+High speed CPU and multiple cores will allow more operations to be run in parallel.
+
+
+## Dependencies
+
+* [Oracle Java](https://www.oracle.com/java/technologies/javase-downloads.html) is required for some programs. Make sure the default java is Oracle java. Please do not use open-jdk for java.
+
+* [Conda](https://conda.io/en/latest/index.html)
+ can be downloaded as part of the [Anaconda](https://www.anaconda.com/) or the [Miniconda](https://conda.io/en/latest/miniconda.html) platforms (Python 3.7). We recommend installing miniconda3. 
+
+```shell
+$ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+$ bash Miniconda3-latest-Linux-x86_64.sh
+```
+
+* [BBTools](https://jgi.doe.gov/data-and-tools/bbtools/)
+ is a suite of fast, multithreaded bioinformatics tools designed for the analysis of DNA and RNA sequence data. Four programs are used in the pipeline:
+ ```
+  bbduk.sh is used for removing host ribosomal RNA reads.
+  clumpify.sh is used for removing duplicate reads.
+  bbsplit.sh is used for removing control ex. Phix174 reads.
+  reformat.sh is used for selecting >200bp contigs.
+```
+
+BBTools can be installed using the following commands.
+```shell
+$ cd [software_dir]
+$ wget https://sourceforge.net/projects/bbmap/files/BBMap_38.90.tar.gz
+$ tar -xvzf BBMap_38.90.tar.gz
+#export PATH=$PATH:[software_dir]/bbmap
+#link files to a bin folder in $PATH
+$ ln -s [software_dir]/bbmap/*.sh ~/bin
+```
+
+* [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic)
+ is a flexible read trimming tool for Illumina NGS data.
+```shell
+$ cd [software_dir]
+$ wget http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/Trimmomatic-0.39.zip
+$ unzip Trimmomatic-0.39.zip
+#trimmomatic is located in [software_dir]/Trimmomatic-0.39. This path should be in the config.yaml file.
+```
+
+After the Conda environment is installed, a PhytoPipe environment can be created and activated using the following commands:
+```shell
+(base)$ conda create -n PhytoPipe 
+(base)$ conda activate PhytoPipe
+```
+The environment is located in [anaconda3_path]/envs/PhytoPipe.
+
+* [Snakemake](https://snakemake.readthedocs.io/en/stable/)
+ is a text-based workflow system. It is a tool to create reproducible and scalable data analyses. 
+You can install the latest version snakemake under the PhytoPipe prompt through its [Github page](https://snakemake.readthedocs.io/en/stable/). The snakemake version must be higher than v5.13. The current conda snakemake version is 5.3. Please do not use it.
+```shell
+(PhytoPipe)$ git clone https://github.com/snakemake/snakemake.git
+(PhytoPipe)$ python setup.py install
+(PhytoPipe)$ snakemake -v
+```
+
+All other dependencies can be installed under the PhytoPipe environment using Conda install or follow the instruction on their web.
+```shell
+conda install -c bioconda fastqc quast multiqc spades kraken2 kaiju diamond bwa bcftools samtools bedtools seqtk bowtie2 entrez-direct
+conda install -c conda-forge biopython parallel
+conda install -c bioconda mummer4
+conda install -c bioconda blast>=2.10.1
+conda install -c bioconda krona
+#ktUpdateTaxonomy.sh 
+```
+
+Missing python packages can be installed through pip or conda. Note: using pip to install packages in a conda enviroment could cause some freezing errors.
+```shell
+#pip install pandas matplotlib
+conda install -c anaconda cython
+conda install -c anaconda pandas
+conda install -c conda-forge matplotlib
+conda install -c bioconda pysam
+```
+
+To quit the PhytoPipe environment, simply run:
+```shell
+conda deactivate
+```
+
+To remove the PhytoPipe environment, simply run:
+```shell
+conda remove --name PhytoPipe --all
+```
+
+Here is an alternative way to install each dependency using Conda install command. They also can be installed using the instruction on their websites and put the executable in the PATH or create a symbolic link into ~/bin. For example,
+```shell
+ln -s [blast_path]/blastdbcmd ~/bin/blastdbcmd
+```
+
+#### QC tools
+* [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+ is a quality control tool for high throughput sequence data.
+```shell
+conda install -c bioconda fastqc
+```
+
+* [QUAST](http://quast.sourceforge.net/quast)
+ evaluates genome assemblies.
+```shell
+conda install -c bioconda quast
+```
+
+* [Multiqc](https://multiqc.info/)
+ is a modular tool to aggregate results from bioinformatics analyses across many samples into a single report.
+```shell
+conda install -c bioconda multiqc
+```
+
+#### Assembly tools
+
+* [SPAdes](https://github.com/ablab/spades)
+  (St. Petersburg genome assembler) is an assembly toolkit for bacterial (both single-cell MDA and standard isolates), fungal and other small genomes.
+```shell
+conda install -c bioconda spades
+```
+
+* [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki)
+ assembles transcript sequences from Illumina RNA-Seq data.
+The default assembly tool in the pipeline is Spades. Trinity is an option. 
+```shell
+conda install -c bioconda trinity
+```
+If Jellyfish is missing
+```shell
+conda install -c conda-forge jellyfish
+```
+If Salmon is missing
+```shell
+conda install -c bioconda salmon
+```
+
+#### Read classification tools
+* [Kraken2](http://ccb.jhu.edu/software/kraken2/)
+ is a taxonomic classification system using exact k-mer matches to achieve high accuracy and fast classification speeds. 
+
+```shell
+conda install -c bioconda kraken2
+```
+
+* [Kaiju](http://kaiju.binf.ku.dk/)
+ is a program for the taxonomic classification of high-throughput sequencing reads. Reads are directly assigned to taxa using the NCBI taxonomy and a reference database of protein sequences from microbial and viral genomes.
+
+```shell
+conda install -c bioconda kaiju
+```
+
+* [Krona](https://github.com/marbl/Krona/wiki)
+ allows hierarchical data to be explored with zooming, multi-layered pie charts.
+
+```shell
+conda install -c bioconda krona
+```
+
+#### Annotation tools
+* [NCBI Blast+](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastDocs)
+ finds regions of similarity between biological sequences. 
+
+```shell
+conda install -c bioconda blast>=2.10
+```
+
+* [DIAMOND](https://github.com/bbuchfink/diamond)
+ is a fast and sensitive protein sequence aligner.
+
+```shell
+conda install -c bioconda diamond
+```
+
+#### Other tools
+
+* [BWA](https://github.com/lh3/bwa)
+ is a software package for mapping DNA sequences against a reference genome.
+```shell
+conda install -c bioconda bwa
+```
+
+* [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml)
+ is an ultrafast and memory-efficient tool for aligning sequencing reads to reference sequences. 
+The default mapping tool is BWA. Bowtie2 is an option.
+```shell
+conda install -c bioconda bowtie2
+```
+
+* [Biopython](https://biopython.org/)
+ is a set of freely available tools for biological computation written in Python.
+```shell
+conda install -c conda-forge biopython
+```
+
+* [BCFtools](https://github.com/samtools/bcftools)
+ is a set of utilities for variant calling and manipulating VCFs and BCFs.
+```shell
+conda install -c bioconda bcftools
+```
+
+* [Samtools](https://github.com/samtools/samtools)
+ is a set of utilities for handling SAM, BAM, CRAM.
+```shell
+conda install -c bioconda samtools
+```
+
+* [Bedtools](https://bedtools.readthedocs.io/en/latest/)
+ is a fast, flexible toolset for genome arithmetic.
+```shell
+conda install -c bioconda bedtools
+```
+
+* [MUMmer4](https://mummer4.github.io/)
+ is a fast and versatile genome alignment system. To use orderOreint.py in Viral-NGS, mummer4 must be installed by conda.
+```shell
+conda install -c bioconda mummer4
+```
+
+* [Seqtk](https://github.com/lh3/seqtk)
+ is a fast and lightweight tool for processing sequences in the FASTA or FASTQ format.
+```shell
+conda install -c bioconda seqtk
+```
+
+* [GNU parallel](https://www.gnu.org/software/parallel/) is a shell tool for executing jobs in parallel using one or more computers.
+```shell
+conda install -c conda-forge parallel
+```
+* **assembly.py order_and_orient** in Broadinstitute [Viral-NGS](https://github.com/broadinstitute/viral-ngs) is used to generate pseudo-contigs. It is integrated with the pipeline.
+
+* **extract_kraken_reads.py** in [KrakenTools](http://ccb.jhu.edu/software/krakentools) is used to remove host reads (not completely). It is integrated with the pipeline.
+
+## Databases
+* [NCBI blastdb nt database](https://ftp.ncbi.nlm.nih.gov/blast/documents/blastdb.html)
+ can be retrieved automatically with update_blastdb.pl, which is part of the BLAST+ suite.
+
+```shell
+mkdir -p [database_dir]/NCBI_nt
+cd [database_dir]/NCBI_nt
+update_blastdb.pl --decompress nt
+```
+
+* [NCBI nr data](https://ftp.ncbi.nlm.nih.gov/blast/documents/blastdb.html)
+ can be downloaded from NCBI and made as a [diamond](https://github.com/bbuchfink/diamond/wiki) database format.
+```shell
+cd [database_dir]
+wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/nr.gz
+diamond makedb --in nr.gz -d nr
+```
+
+* [Kraken2 NCBI nt database](https://github.com/DerrickWood/kraken2/wiki/Manual#custom-databases)
+ can be built using the following command. If you have limited memory, you can create a custom database following [kraken2 instruction](https://ccb.jhu.edu/software/kraken/MANUAL.html#custom-databases). 
+
+**If you update kraken_db, please use a different folder, ex. kraken_db1, in case of a failure. When the new database is built, the old one can be deleted**
+```shell
+kraken2-build --download-taxonomy --threads 16 --db [database_dir]/kraken_db
+kraken2-build --download-library nt --db [database_dir]/kraken_db
+kraken2-build --build --db [database_dir]/kraken_db
+```
+
+
+* [Kaiju nr+euk database](http://kaiju.binf.ku.dk/server)
+ includes 103M protein sequences from nr: Bacteria, Archaea, Viruses, Fungi and microbial eukaryotes.
+```shell
+wget http://kaiju.binf.ku.dk/database/kaiju_db_nr_euk_2021-02-24.tgz
+tar -xvzf kaiju_db_nr_euk_2021-02-24.tgz
+```
+
+* [Viral reference](https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/)
+ can be downloaded from NCBI refseq and made as a blast db
+```shell
+wget https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.1.1.genomic.fna.gz
+wget https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.2.1.genomic.fna.gz
+wget https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.3.1.genomic.fna.gz
+
+zcat viral.1.1.genomic.fna.gz viral.2.1.genomic.fna.gz viral.3.1.genomic.fna.gz > refseq_viral_genomic.fa
+
+makeblastdb -in refseq_viral_genomic.fa -dbtype nucl
+```
+
+* [Reference Viral Database (RVDB-prot)](https://rvdb-prot.pasteur.fr/)
+ were developed by Thomas Bigot in Marc Eloit’s Pathogen Discovery group in collaboration with Center of Bioinformatics, Biostatistics and Integrative Biology (C3BI) at Institut Pasteur, for enhancing virus detection using next-generation sequencing (NGS) technologies. They are based on the (Reference Viral DataBase)[https://rvdb.dbi.udel.edu/].
+```shell
+wget https://rvdb-prot.pasteur.fr/files/U-RVDBv21.0-prot.fasta.xz
+xz --decompress U-RVDBv21.0-prot.fasta.xz
+ln -s U-RVDBv21.0-prot.fasta RVDB.fasta
+diamond makedb --in RVDB.fasta -d rvdb
+```
+
+* [Eukaryote ribosomal RNA database](https://github.com/biocore/sortmerna/tree/master/data/rRNA_databases)
+ can be downloaded from the sortmerna website. Ribosomal RNA removal is implemented in the sample preparation procedure. It's better to remove them in the QC step.
+```shell
+wget https://github.com/biocore/sortmerna/blob/master/data/rRNA_databases/silva-euk-18s-id95.fasta
+wget https://github.com/biocore/sortmerna/blob/master/data/rRNA_databases/silva-euk-28s-id98.fasta
+
+cat silva-euk-* > silva-euk_combined_rRNA.fasta
+```
+
+* Virus name abbreviation(s)
+ can be extracted from [ICTV Virus Metadata Repository (VMR)](https://talk.ictvonline.org/taxonomy/vmr/m/vmr-file-repository) file ex. VMR 010820 MSL35.xlsx. Just copy columns "Species" and "Virus name abbreviation(s)" to a text file named "ICTV_virus_acronym.txt"
+
+* Work with [NCBI Taxnomy](https://ftp.ncbi.nih.gov/pub/taxonomy/taxdump_readme.txt)
+
+After install Krona, please update taxonomy
+```shell
+updateTaxonomy.sh
+updateAccessions.sh
+```
+If you these two scripts are not in the path, please find them by
+```shell
+find [your Krona folder or conda folder] -name updateAccessions.sh
+```
+
+Download NCBI taxonomy and generate RVDB and viral reference taxon files.
+```shell
+mkdir -p [database_dir]/taxonomy
+cd [database_dir]/taxonomy
+wget https://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz
+tar -xvzf taxdump.tar.gz
+
+wget https://ftp.ncbi.nih.gov/pub/taxonomy/accession2taxid/prot.accession2taxid.gz
+gunzip prot.accession2taxid.gz
+
+wget https://ftp.ncbi.nih.gov/pub/taxonomy/accession2taxid/nucl_gb.accession2taxid.gz
+gunzip nucl_gb.accession2taxid.gz
+
+#get RVDB accession taxonomy using kaiju-addTaxonNames
+grep ">" ../RVDB.fasta | cut -d "|" -f 3 > RVDB-prot.id.txt
+parallel -k --pipepart -a prot.accession2taxid --block 100M fgrep -F -f RVDB-prot.id.txt | cut -f 2,3 > RVDB-prot.taxonId.txt
+awk -v FS='\t' -v OFS='\t'  '{print "C",$1,$2}'  RVDB-prot.taxonId.txt > RVDB-prot.kaiju.out 
+kaiju-addTaxonNames -t nodes.dmp -n names.dmp -i RVDB-prot.kaiju.out -o RVDB-prot.gb_taxon1.txt -p
+cut -f 2- RVDB-prot.gb_taxon1.txt > rvdb.gb_taxon.txt
+rm -f RVDB-prot.id.txt
+rm -f RVDB-prot.taxonId.txt
+rm -f RVDB-prot.gb_taxon1.txt
+rm -f RVDB-prot.kaiju.out
+
+#get viral reference taxonomy using kaiju-addTaxonNames
+grep ">" ../refseq_viral_genomic.fa | cut -d " " -f 1 | sed 's/>//g' > refseq_viral_genomic.id.txt
+parallel -k --pipepart -a nucl_gb.accession2taxid --block 100M fgrep -F -f refseq_viral_genomic.id.txt | cut -f 2,3 > refseq_viral_genomic.taxonId.txt
+awk -v FS='\t' -v OFS='\t'  '{print "C",$1,$2}'  refseq_viral_genomic.taxonId.txt > refseq_viral_genomic.kaiju.out 
+kaiju-addTaxonNames -t nodes.dmp -n names.dmp -i refseq_viral_genomic.kaiju.out -o refseq_viral_genomic.gb_taxon1.txt -p
+cut -f 2- refseq_viral_genomic.gb_taxon1.txt > refseq_viral.gb_taxon.txt
+rm -f refseq_viral_genomic.id.txt
+rm -f refseq_viral_genomic.taxonId.txt
+rm -f refseq_viral_genomic.gb_taxon1.txt
+rm -f refseq_viral_genomic.kaiju.out
+```
+
+Blastn against NCBI nt is slow. Shrinking database to microbial(bacteria, fungi) and viruses can speed up blastn.
+Get microbial taxon id using get_species_taxids.sh in [entrez-direct](https://anaconda.org/bioconda/entrez-direct).
+```shell
+get_species_taxids.sh -t 2 > bacteria.tids
+get_species_taxids.sh -t 10239 > viruses.tids
+get_species_taxids.sh -t 4751 > fungi.tids
+get_species_taxids.sh -t 4762 > oomycetes.tids
+cat fungi.tids bacteria.tids viruses.tids oomycetes.tids > microbial.tids
+```
+
+**Important: please frequently update databases to the latest version.**
+
+
+## Configuration
+To run the snakemake pipeline, we need to modify the config file config.yaml containing information on parameters for the analysis in yaml-format. 
+The required keys/value pairs are: 
+```
+seq_type: 'se'  #'se' for single-end, 'pe' for paired-end  
+strand1: ''  #'' for single-end file name without R1, 'R1' for single-end or paired-end file name having R1
+strand2: 'R2'  #for pair-end, keep it even for single-end
+
+input_format: 'fastq.gz' #can be 'fq.gz', but must be gz file
+
+#trimmomatic and its adapters
+trimmomatic: /path/to/softare/Trimmomatic-0.39/trimmomatic-0.39.jar
+adapters: /path/to/softare/Trimmomatic-0.39/adapters/TruSeq3-SE.fa
+
+#databases
+control: /path/to/database/phi-X174.fasta #change to any control fasta sequence. If no control, please use phi-X174.fasta.
+krakenDb: /path/to/database/kraken_db
+kaijuDb: /path/to/database/kaiju_db/kaiju_db_nr_euk.fmi
+blastnDb: /path/to/database/ncbi_nt/nt
+blastxDb: /path/to/database/nr.dmnd
+blastnViralDb: /path/to/database/refseq_viral_genomic.fa
+blastnViralTaxonDb: /path/to/database/taxonomy/refseq_viral.gb_taxon.txt
+blastxViralDb: /path/to/database/rvdb.dmnd
+blastxViralTaxonDb: /path/to/database/taxonomy/rvdb.gb_taxon.txt
+euk_rRNA: /path/to/database/silva-euk_combined_rRNA.fasta
+taxDb: /path/to/database/taxonomy
+acronymDb: /path/to/database/ICTV_virus_acronym.txt
+microbialTaxon: /path/to/database/microbial.tids
+```
+
+## Run PhytoPipe
+
+Download PhytoPipe from github
+```shell
+cd [software_dir]
+git clone https://github.com/healthyPlant/PhytoPipe.git
+```
+
+The fastq files need to follow a specific naming convention:
+
+For single-end reads:
+```
+sampleName_R1_001.fastq.gz #Illumina default output
+sampleName_R1.fastq.gz
+sampleName.fastq.gz
+```
+
+For paired-end reads:
+```
+sampleName_R1_001.fastq.gz, sampleName_R2_001.fastq.gz #Illumina default output
+sampleName_R1.fastq.gz, sampleName_R2.fastq.gz
+```
+**Important: Please do not use "_R1", "_R2", ".", "_S1" and other "_S#" in the sampleName.**
+
+**Important: Please do not mix paired-end and single-end files in the same fastq folder.**
+
+After setting all necessary paths in the config file, PhytoPipe can be run as the input is a fastq folder (contains fastq.gz files) or an Illumina run folder.
+
+For a fastq folder input:
+```shell
+conda activate PhytoPipe
+snakemake  --configfile /path/to/PhytoPipe/config.yaml -s /path/to/PhytoPipe/Snakefile --config workDir=/path/to/output/folder fastqDir=/path/to/input/fastq/folder --cores [number of cores ex. 8]
+```
+
+For a raw Illumina run folder input:
+```shell
+conda activate PhytoPipe
+snakemake  --configfile /path/to/PhytoPipe/config.yaml -s /path/to/PhytoPipe/Snakefile --config workDir=/path/to/output/folder flowCellDir=/path/to/Illumina/run --cores [number of cores ex. 8]
+#Note: Illumina bcl2fastq must be installed and in $PATH for convert Binary Base Call (BCL) files to fastq files.
+```
+
+## Test installation
+The Illumina sequencing data (GenBank BioProject PRJNA562540) published by [Wright et al., 2020](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0227669) can be used to test. They can be downloaded using fastq-dump in the NCBI tool [sratoolkit](https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/).
+```shell
+cd mydata
+fastq-dump --split-files --defline-seq '@$ac:$sl:$si:$sn:$si $ri:N:0:$sg' --defline-qual '+'  --gzip SRX6762507
+fastq-dump --split-files --defline-seq '@$ac:$sl:$si:$sn:$si $ri:N:0:$sg' --defline-qual '+'  --gzip SRX6762511
+
+#rename files
+mv SRX6762507_1.fastq.gz SRX6762507_R1.fastq.gz
+mv SRX6762507_2.fastq.gz SRX6762507_R2.fastq.gz
+mv SRX6762511_1.fastq.gz SRX6762511_R1.fastq.gz
+mv SRX6762511_2.fastq.gz SRX6762511_R2.fastq.gz
+
+#modify config file: /path/to/PhytoPipe/config.yaml
+seq_type: 'pe'  
+strand1: 'R1'  
+strand2: 'R2'  
+
+#run PhytoPipe
+conda activate PhytoPipe
+nohup snakemake  --configfile /path/to/PhytoPipe/config.yaml -s /path/to/PhytoPipe/Snakefile --config workDir=/path/to/test fastqDir=/path/to/mydata --cores 32 &
+# The result is in the folder /path/to/test. The summary files are in the folder /path/to/test/report.
+```
+
+The example report files are in [the test_report folder](https://github.com/healthyPlant/PhytoPipe/tree/main/doc/test_report). Please download them and view.
+
+## Output
+
+The pipeline run will create a folder-structure containing results from each part of the analysis in the given workDir.
+
+### workDir/  
+- raw/
+  - fastq files or soft links for fastq files
+- qc/
+  - FastqQC, multiQC, and assembly evaluation quast results
+- trimmed/
+  - reads after removing rRNAs, duplicates, controls, and low quality bases 
+- classification/
+   - Kraken2 and Kaiju classification results 
+- cleaned/
+   - possible pathogen reads by Kraken2, include classified microbial and viral reads, and unclassified reads
+- assembly/
+  - output from assembler ex. Spades or Trinity
+- annotation/
+  - Output from blast contigs. The file .blastn.txt is from blastn against the viral references. The file .blastx.txt is from diamond-blastx against RVDB. The file .blast.nx.txt is a merged file for .blastn.txt and .blastx.txt. The file .blastnr.txt is from diamond-blastx against NCBI nr. The file .blastnt.txt is from blastn against NCBI nt.
+- mapping/
+  - Output from mapping reads to a virus genome. The bam file, consensus sequence, and coverage graphs are in the subfolder map2Ref. 
+- novelVirus/
+  - If a possible novel virus is discovered, its final contig (either a contig or pseudoContig from Viral-NGS) and its mapping files (bam file, coverage graph) are in the subfolder map2Contig.
+- report/
+  - report files: report.txt and report.html with all hyperlinked files
+- logs/ 
+  - Individual log files for each tool
+
+## Detailed output description
+
+### qcReadNumber.txt 
+This file contains read numbers at each QC step. The fields in the file are:
+```
+    1. Sample
+    2. RawReads 
+    3. RawYield(Mbases) 
+    4. Percent>=Q30Bases 
+    5. RawMeanQualityScore 
+    6. RibosomalRNA(%) 
+    7. ReadsAfterRemoveDuplicates 
+    8. ControlReads 
+    9. ReadsAfterTrim 
+    10. PossiblePathogenReads #include classified microbial and viral reads, and unclassified reads
+```
+### report.txt
+This file contains five parts: read number, virus taxon information, mapping, blast, and sequence.
+```
+    1. Read number: ReadLength, TotalReads, CleanReadLength, CleanReads(Read# after trimming)
+    2. Virus taxon information: RefId, TaxonId, Species, Taxonomy, Acronym
+    3. Mapping: RefTitle, RefLen, MappedReads, RPKM, PercentMappedreads, PercentGenomeCovered, MeanCoverage
+    4. Blast: BlastType (consensus.blastn for a known virus; contig.blastn for a novel virus), BlastEvalue, BlastIdentity, BlastDescription
+    5. Sequnece: Consensus for a known virus; contig or pseudoContig for a novel virus
+```
+All mapping data are based on a known viral reference. If the virus is novel, BlastIdentity is low (usually < 80%) and MappedReads is low. But contig or pseudoContig is generated.
+
+RPKM calculation:  MappedReads / ( RefLen/1000 * CleanReads/1,000,000 )
+
+### report.html
+This file contains a read fastQC report, Krona report for Kraken2 and Kaiju classification, tables for top blast results, and virus coverage graphs.
+
+The main report (report.txt and report.html) summarizes viruses at the species level.
+
+## <a name="faq"></a> Frequently asked questions (FAQs)
+
+1. [How to discovery a novel virus?](#novel)
+2. [How to identify different viral strains?](#strains)
+3. [How to map reads to a reference genome?](#map)
+
+#### <a name="novel"></a>1. How to discover a novel virus?
+The pipeline uses two criteria to identify a novel virus.
+```
+Identity of a contig Blastn against the closet viral reference < 80%
+E-value of a contig Blastx against the closet viral protein < 1e-100
+``` 
+You can use the .blastnx.txt file in the annotation folder to apply different criteria.
+
+These thresholds can be changed in scripts/selectCondidate.py.
+```
+evalue_cutoff_blastx = 1e-100
+identity_cutoff = 80
+```
+
+#### <a name="strains"></a>2. How to identify different viral strains?
+If you're interested in virus strains or bacteria, fungi, please setup blastDbTye as 'all' in config.yaml. 
+
+The result files .blastnt.txt and .blastnr.txt are in the annotation folder. The file .blastnt.txt is integrated NCBI blast nt and Kraken2 pathogen results. The file .blastnr.txt is integrated NCBI blast nr and Kaiju tables. 
+
+The file .blastnt.txt contains viral strain information.
+
+
+#### <a name="map"></a>3. How to map reads to a reference genome?
+The bash script mapRead2Ref.sh in the scripts folder can be used to map reads to the reference and draw a coverage graph.
+```
+/path/to/PhytoPipe/scripts/mapRead2Ref.sh [script directory] [viral reference fasta file]  [sample name] [read1] [read2]
+```
+For example,
+```
+/path/to/PhytoPipe/scripts/mapRead2Ref.sh /path/to/PhytoPipe/scripts ref.fasta sampleA /workDir/cleaned/sampleA_R1.pathogen.fastq.gz /workDir/cleaned/sampleA_R2.pathogen.fastq.gz
+```
+
+The default mapping tool is BWA. Bowtie2 can be enabled in the script.
+
+There are several options for two mapping tools.
+```
+bwaOption=" -k 12 -A 1 -B 3 -O 1 -E 1 " # good for read length <=100, Viral-NGS use it.
+bwaOption=" -B 4 " #default bwa options. it's good for read length >=150
+bwaOption=" -B 9 -O 16 " #BWA strict mapping
+bowtieOption=" --mp 20  --score-min L,-0.1,-0.1 " #read almost exactly match to the reference. It's good for mapping very similar virus genomes
+bowtieOption=" --very-sensitive-local -k 100 --score-min L,20,1.0 " #mapping reads with mismatches. Pathoscope2 used it. 
+```
+
