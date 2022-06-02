@@ -67,7 +67,7 @@ $ unzip Trimmomatic-0.39.zip
 
 After the Conda environment is installed, a PhytoPipe environment can be created and activated using the following commands:
 ```shell
-(base)$ conda create -n phytopipe 
+(base)$ conda create -n phytopipe python=3.7
 (base)$ conda activate phytopipe
 ```
 The environment is located in [anaconda3_path]/envs/phytopipe.
@@ -76,16 +76,15 @@ The environment is located in [anaconda3_path]/envs/phytopipe.
  is a text-based workflow system. It is a tool to create reproducible and scalable data analyses. 
 You can install the latest version snakemake under the PhytoPipe prompt through its [Github page](https://snakemake.readthedocs.io/en/stable/). The snakemake version must be higher than v5.13. 
 ```shell
-(PhytoPipe)$ git clone https://github.com/snakemake/snakemake.git
-(PhytoPipe)$ python setup.py install
-(PhytoPipe)$ snakemake -v
+(phytopipe)$ git clone https://github.com/snakemake/snakemake.git
+(phytopipe)$ python setup.py install
+(phytopipe)$ snakemake -v
 ```
 
 All other dependencies can be installed under the PhytoPipe environment using Conda install or follow the instruction on their web.
 ```shell
-conda install -c bioconda fastqc quast multiqc spades kraken2 kaiju diamond bwa bcftools samtools bedtools seqtk bowtie2 entrez-direct
+conda install -c bioconda fastqc quast multiqc spades trinity jellyfish salmon kraken2 kaiju diamond bwa bcftools samtools bedtools seqtk bowtie2 entrez-direct mummer4
 conda install -c conda-forge biopython parallel
-conda install -c bioconda mummer4
 conda install -c bioconda blast>=2.10.1
 conda install -c bioconda krona
 ```
