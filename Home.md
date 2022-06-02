@@ -27,14 +27,14 @@ High speed CPU and multiple cores will allow more operations to be run in parall
 
 ## Dependencies
 
-* [Oracle Java](https://www.oracle.com/java/technologies/javase-downloads.html) is required for some programs. Make sure the default java is Oracle java. Please do not use open-jdk for java.
+* JAVA is required for some programs. If errors are in open-jdk, please install [Oracle Java](https://www.oracle.com/java/technologies/javase-downloads.html).
 
 * [Conda](https://conda.io/en/latest/index.html)
  can be downloaded as part of the [Anaconda](https://www.anaconda.com/) or the [Miniconda](https://conda.io/en/latest/miniconda.html) platforms (Python 3.7). We recommend installing miniconda3. 
 
 ```shell
-$ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
-$ bash Miniconda3-latest-Linux-x86_64.sh
+$ wget https://repo.anaconda.com/miniconda/Miniconda3-py37_4.12.0-Linux-x86_64.sh
+$ bash Miniconda3-py37_4.12.0-Linux-x86_64.sh
 ```
 
 * [BBTools](https://jgi.doe.gov/data-and-tools/bbtools/)
