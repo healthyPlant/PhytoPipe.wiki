@@ -107,7 +107,7 @@ To remove the PhytoPipe environment, simply run:
 conda remove --name phytopipe --all
 ```
 
-Here is an alternative way to install each dependency using Conda install command. They also can be installed using the instruction on their websites and put the executable in the PATH or create a symbolic link into ~/bin. For example,
+Here is an alternative way to install each dependency using Conda install command. They also can be installed by using the instructions on their websites and putting the executable in the PATH or creating a symbolic link into ~/bin. For example,
 ```shell
 ln -s [blast_path]/blastdbcmd ~/bin/blastdbcmd
 ```
