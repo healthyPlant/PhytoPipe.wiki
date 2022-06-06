@@ -74,7 +74,7 @@ The environment is located in [anaconda3_path]/envs/phytopipe.
 
 * [Snakemake](https://snakemake.readthedocs.io/en/stable/)
  is a text-based workflow system. It is a tool to create reproducible and scalable data analyses. 
-You can install the latest version snakemake under the PhytoPipe prompt through its [Github page](https://snakemake.readthedocs.io/en/stable/). The snakemake version must be higher than v5.13. 
+You can install the latest version of snakemake under the PhytoPipe prompt through its [Github page](https://snakemake.readthedocs.io/en/stable/). The snakemake version must be higher than v5.13. 
 ```shell
 (phytopipe)$ git clone https://github.com/snakemake/snakemake.git
 (phytopipe)$ python setup.py install
