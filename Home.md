@@ -329,7 +329,7 @@ After installing Krona, please update taxonomy
 updateTaxonomy.sh
 updateAccessions.sh
 ```
-If you these two scripts are not in the path, please find them by
+If these two scripts are not in the path, please find them by
 ```shell
 find [your Krona folder or conda folder] -name updateAccessions.sh
 ```
