@@ -324,7 +324,7 @@ cat silva-euk-* > silva-euk_combined_rRNA.fasta
 
 * Work with [NCBI Taxnomy](https://ftp.ncbi.nih.gov/pub/taxonomy/taxdump_readme.txt)
 
-After install Krona, please update taxonomy
+After installing Krona, please update taxonomy
 ```shell
 updateTaxonomy.sh
 updateAccessions.sh
