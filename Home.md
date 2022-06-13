@@ -422,7 +422,7 @@ cd [software_dir]
 git clone https://github.com/healthyPlant/PhytoPipe.git
 ```
 
-The fastq files need to follow a specific naming convention:
+The fastq files need to follow one of the following specific naming conventions:
 
 For single-end reads:
 ```
@@ -436,8 +436,7 @@ For paired-end reads:
 sampleName_R1_001.fastq.gz, sampleName_R2_001.fastq.gz #Illumina default output
 sampleName_R1.fastq.gz, sampleName_R2.fastq.gz
 ```
-**Important: Please do not use "_R1", "_R2", ".", "_S1" and other "_S#" in the sampleName.**
-
+**Important: Please do not include any "_R1", "_R2", ".", "_S1" or other "_S#" in the sampleName.**
 **Important: Please do not mix paired-end and single-end files in the same fastq folder.**
 
 After setting all necessary paths in the config file, PhytoPipe can be run as the input is a fastq folder (contains fastq.gz files) or an Illumina run folder.
