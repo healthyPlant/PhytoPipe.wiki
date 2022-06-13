@@ -587,12 +587,12 @@ bash /path/to/PhytoPipe/scripts/mapRead2Ref.sh /path/to/PhytoPipe/scripts ref.fa
 
 The default mapping tool is BWA. Bowtie2 can be enabled in the script.
 
-There are several options for two mapping tools.
+There are several options for both mapping tools.
 ```
 bwaOption=" -k 12 -A 1 -B 3 -O 1 -E 1 " # good for read length <=100, Viral-NGS use it.
-bwaOption=" -B 4 " #default bwa options. it's good for read length >=150 or paired-end
+bwaOption=" -B 4 " #default bwa options. It's good for read length >=150 or paired-end
 bwaOption=" -B 9 -O 16 " #BWA strict mapping
-bowtieOption=" --mp 20  --score-min L,-0.1,-0.1 " #read almost exactly match to the reference. It's good for mapping very similar virus genomes
+bowtieOption=" --mp 20  --score-min L,-0.1,-0.1 " #reads almost exactly match to the reference. It's good for mapping very similar virus genomes
 bowtieOption=" --very-sensitive-local -k 100 --score-min L,20,1.0 " #mapping reads with mismatches. Pathoscope2 used it. 
 ```
 
