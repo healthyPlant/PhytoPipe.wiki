@@ -141,7 +141,7 @@ conda install -c bioconda spades
 
 * [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki)
  assembles transcript sequences from Illumina RNA-Seq data.
-The default assembly tool in the pipeline is Spades. Trinity is an option. 
+The default assembly tool in the pipeline is Spades. Trinity is optional. 
 ```shell
 conda install -c bioconda trinity
 ```
@@ -201,7 +201,7 @@ conda install -c bioconda bwa
 
 * [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml)
  is an ultrafast and memory-efficient tool for aligning sequencing reads to reference sequences. 
-The default mapping tool is BWA. Bowtie2 is an option.
+The default mapping tool is BWA. Bowtie2 is an optional.
 ```shell
 conda install -c bioconda bowtie2
 ```
