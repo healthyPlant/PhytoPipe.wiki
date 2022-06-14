@@ -271,7 +271,7 @@ diamond makedb --in nr.gz -d nr
 * [Kraken2 NCBI nt database](https://github.com/DerrickWood/kraken2/wiki/Manual#custom-databases)
  can be built using the following command. If you have limited memory, you can create a custom database following [kraken2 instruction](https://ccb.jhu.edu/software/kraken/MANUAL.html#custom-databases). 
 
-**If you update kraken_db, please use a different folder, ex. kraken_db1, in case of a failure. When the new database is built, the old one can be deleted**
+**If you update kraken_db, please use a different folder, ex. [database_dir]/kraken_db1, in case of a failure. When the new database is built, you may delete the old one**
 ```shell
 kraken2-build --download-taxonomy --threads 16 --db [database_dir]/kraken_db
 kraken2-build --download-library nt --db [database_dir]/kraken_db
