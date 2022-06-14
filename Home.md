@@ -547,7 +547,7 @@ The main report (report.txt and report.html) summarizes viruses at the species l
 
 ## <a name="faq"></a> Frequently asked questions (FAQs)
 
-1. [How to discovery a novel virus?](#novel)
+1. [How to discover a novel virus?](#novel)
 2. [How to identify different viral strains?](#strains)
 3. [How to map reads to a reference genome?](#map)
 
