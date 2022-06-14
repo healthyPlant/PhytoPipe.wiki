@@ -81,7 +81,7 @@ You can install the latest version of snakemake under the PhytoPipe prompt throu
 (phytopipe)$ snakemake -v
 ```
 
-All other dependencies can be installed under the PhytoPipe environment using Conda install or follow the instruction on their web.
+All other dependencies can be installed under the PhytoPipe environment using Conda install or by following the instructions on their website.
 ```shell
 conda install -c bioconda fastqc quast multiqc spades trinity jellyfish salmon kraken2 kaiju diamond bwa bcftools samtools bedtools seqtk bowtie2 entrez-direct mummer4
 conda install -c conda-forge biopython parallel
@@ -107,7 +107,7 @@ To remove the PhytoPipe environment, simply run:
 conda remove --name phytopipe --all
 ```
 
-Here is an alternative way to install each dependency using Conda install command. They also can be installed by using the instructions on their websites and putting the executable in the PATH or creating a symbolic link into ~/bin. For example,
+Here is an alternative way to install each dependency besides using the Conda install command. Dependencies can also be installed by using the instructions on their websites and putting the executable in the PATH or creating a symbolic link into ~/bin. For example,
 ```shell
 ln -s [blast_path]/blastdbcmd ~/bin/blastdbcmd
 ```
