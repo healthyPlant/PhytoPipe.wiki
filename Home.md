@@ -442,6 +442,8 @@ sampleName_R1.fastq.gz, sampleName_R2.fastq.gz
 
 After setting all necessary paths in the config file, PhytoPipe can be run as the input is a fastq folder (contains fastq.gz files) or an Illumina run folder.
 
+**Important:** For workDir and fastqDir paths, full paths must be used.
+
 For a fastq folder input:
 ```shell
 conda activate PhytoPipe
