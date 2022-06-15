@@ -440,7 +440,7 @@ sampleName_R1.fastq.gz, sampleName_R2.fastq.gz
 
 **Important: Please do not mix paired-end and single-end files in the same fastq folder.**
 
-After setting all necessary paths in the config file, PhytoPipe can be run as the input is a fastq folder (contains fastq.gz files) or an Illumina run folder.
+After setting all necessary paths in the config file, PhytoPipe can be run as the input as a fastq folder (contains fastq.gz files) or an Illumina run folder.
 
 **Important:** For workDir and fastqDir paths, full paths must be used.
 
