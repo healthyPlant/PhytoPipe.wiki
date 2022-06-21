@@ -255,8 +255,8 @@ conda install -c conda-forge parallel
  can be retrieved automatically with update_blastdb.pl, which is part of the BLAST+ suite.
 
 ```shell
-mkdir -p [database_dir]/NCBI_nt
-cd [database_dir]/NCBI_nt
+mkdir -p [database_dir]/ncbi_nt
+cd [database_dir]/ncbi_nt
 update_blastdb.pl --decompress nt
 ```
 
