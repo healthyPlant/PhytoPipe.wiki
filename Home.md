@@ -310,8 +310,8 @@ diamond makedb --in RVDB.fasta -d rvdb
 * [Eukaryote ribosomal RNA database](https://github.com/biocore/sortmerna/tree/master/data/rRNA_databases)
  can be downloaded from the sortmerna website. Ribosomal RNA removal is implemented in the sample preparation procedure. It's better to remove them in the QC step.
 ```shell
-wget https://github.com/biocore/sortmerna/blob/master/data/rRNA_databases/silva-euk-18s-id95.fasta
-wget https://github.com/biocore/sortmerna/blob/master/data/rRNA_databases/silva-euk-28s-id98.fasta
+wget https://github.com/biocore/sortmerna/raw/master/data/rRNA_databases/silva-euk-18s-id95.fasta
+wget https://github.com/biocore/sortmerna/raw/master/data/rRNA_databases/silva-euk-28s-id98.fasta
 
 cat silva-euk-* > silva-euk_combined_rRNA.fasta
 ```
