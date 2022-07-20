@@ -439,7 +439,7 @@ For paired-end reads:
 sampleName_R1_001.fastq.gz, sampleName_R2_001.fastq.gz #Illumina default output
 sampleName_R1.fastq.gz, sampleName_R2.fastq.gz
 ```
-**Important: Please do not include any "_R1", "_R2", ".", "_S1" or other "_S#" in the sampleName, if the Illumina default output is not used.**
+**Important: Please do not include any "_R1", "_R2", ".", "_S1" or other "_S#" in the sampleName.**
 
 **Important: Please do not mix paired-end and single-end files in the same fastq folder.**
 
