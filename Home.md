@@ -378,6 +378,9 @@ get_species_taxids.sh -t 10239 > viruses.tids
 get_species_taxids.sh -t 4751 > fungi.tids
 get_species_taxids.sh -t 4762 > oomycetes.tids
 cat fungi.tids bacteria.tids viruses.tids oomycetes.tids > microbial.tids
+
+#please add microbial.tids in the config.yaml file
+#microbialTaxon: /path/to/database/microbial.tids
 ```
 
 **Important: please frequently update databases to the latest version.**
