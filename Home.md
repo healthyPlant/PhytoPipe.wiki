@@ -314,7 +314,7 @@ python [PhytoPipe path]/scripts/createPlantViralDb.py -db /path/to/database/dire
 #the input files are from NCBI taxonomy (see below) and VirusDetect (suppose Plants_248_U95.tar.gz and its annotation files are downloaded)
 #several output files are in the desired database folder: vrl_Plants_248_U95_annotated.fasta and its formated blast database, vrl_Plants_248_U95.gb_taxon.txt, vrl_Plants_248_U95_prot_annotated.fasta and its diamond formatted database: vrl_Plants_248_U95_prot.dmnd, vrl_Plants_248_U95_prot.gb_taxon.txt
 ```
-Please add the above plant virus databases in config.yaml:
+Please use the above plant virus databases to replace Viral reference and RVDB in config.yaml if you prefer the plant viruses:
 ```
 blastnViralDb: /path/to/database/directory/vrl_Plants_248_U95_annotated.fasta
 blastnViralTaxonDb: /path/to/database/directory/vrl_Plants_248_U95.gb_taxon.txt
