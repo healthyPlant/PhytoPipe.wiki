@@ -307,6 +307,21 @@ ln -s U-RVDBv21.0-prot.fasta RVDB.fasta
 diamond makedb --in RVDB.fasta -d rvdb
 ```
 
+* [Plant Viral Database (VirusDetect)](http://virusdetect.feilab.net/cgi-bin/virusdetect/index.cgi) were collected by Cornell University. They can be downloaded from their [ftp server](http://bioinfo.bti.cornell.edu/ftp/program/VirusDetect/virus_database/). The script createPlantViralDb.py can convert VirusDetect database to the PhytoPipe reuired format.
+```shell
+python [PhytoPipe path]/scripts/createPlantViralDb.py -db /path/to/database/directory /path/to/taxonomy/nucl_gb.accession2taxid -p2 /path/to/taxonomy/prot.accession2taxid -nd /path/to/taxonomy/nodes.dmp -nm /path/to/taxonomy/names.dmp -ni /path/to/VirusDetect/Plants_248_U95/vrl_Plants_248_U95 -a /path/to/VirusDetect/Plants_248_U95/vrl_Plants_248_U95_prot5 -g /path/to/VirusDetect/Plants_248_U95/vrl_genbank.info.gz -i /path/to/VirusDetect/Plants_248_U95/vrl_idmapping.gz --nuc_prefix vrl_Plants_248_U95
+--prot_prefix vrl_Plants_248_U95_pro 
+#the input files are from NCBI taxonomy (see below) and VirusDetect (suppose Plants_248_U95.tar.gz and its annotation files are downloaded)
+#several output files are in the desired database folder: vrl_Plants_248_U95_annotated.fasta and its formated blast database, vrl_Plants_248_U95.gb_taxon.txt, vrl_Plants_248_U95_prot_annotated.fasta and its diamond formatted database: vrl_Plants_248_U95_prot.dmnd, vrl_Plants_248_U95_prot.gb_taxon.txt
+```
+Please add the above plant virus databases in config.yaml:
+```
+blastnViralDb: /path/to/database/directory/vrl_Plants_248_U95_annotated.fasta
+blastnViralTaxonDb: /path/to/database/directory/vrl_Plants_248_U95.gb_taxon.txt
+blastxViralDb: /path/to/database/directory/vrl_Plants_248_U95_prot.dmnd
+blastxViralTaxonDb: /path/to/database/directory/taxonomy/vrl_Plants_248_U95_prot.gb_taxon.txt
+```
+
 * [Eukaryote ribosomal RNA database](https://github.com/biocore/sortmerna/tree/master/data/rRNA_databases)
  can be downloaded from the sortmerna website. Ribosomal RNA removal is implemented in the sample preparation procedure. It's better to remove them in the QC step.
 ```shell
