@@ -307,7 +307,7 @@ ln -s U-RVDBv21.0-prot.fasta RVDB.fasta
 diamond makedb --in RVDB.fasta -d rvdb
 ```
 
-* [Plant Viral Database (VirusDetect)](http://virusdetect.feilab.net/cgi-bin/virusdetect/index.cgi) were collected by Cornell University. They can be downloaded from their [ftp server](http://bioinfo.bti.cornell.edu/ftp/program/VirusDetect/virus_database/). The script createPlantViralDb.py can convert VirusDetect database to the PhytoPipe reuired format.
+* [Plant Viral Database (VirusDetect)](http://virusdetect.feilab.net/cgi-bin/virusdetect/index.cgi) were collected by Cornell University. They can be downloaded from their [ftp server](http://bioinfo.bti.cornell.edu/ftp/program/VirusDetect/virus_database/). The script createPlantViralDb.py can convert VirusDetect database to the PhytoPipe required format.
 ```shell
 python [PhytoPipe path]/scripts/createPlantViralDb.py -db /path/to/database/directory /path/to/taxonomy/nucl_gb.accession2taxid -p2 /path/to/taxonomy/prot.accession2taxid -nd /path/to/taxonomy/nodes.dmp -nm /path/to/taxonomy/names.dmp -ni /path/to/VirusDetect/Plants_248_U95/vrl_Plants_248_U95 -a /path/to/VirusDetect/Plants_248_U95/vrl_Plants_248_U95_prot5 -g /path/to/VirusDetect/Plants_248_U95/vrl_genbank.info.gz -i /path/to/VirusDetect/Plants_248_U95/vrl_idmapping.gz --nuc_prefix vrl_Plants_248_U95
 --prot_prefix vrl_Plants_248_U95_pro 
