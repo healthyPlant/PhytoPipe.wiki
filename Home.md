@@ -274,7 +274,7 @@ diamond makedb --in nr.gz -d nr
 
 **If you update kraken_db, please use a different folder, ex. [database_dir]/kraken_db1, in case of a failure. When the new database is built, you can replace the old one.**
 
-**If you kraken2-build (version>2.1) is stuck, please try [v2.0.8-beta](https://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads).**
+**If your kraken2-build (version>2.1) is stuck, please try [v2.0.8-beta](https://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads).**
 ```shell
 kraken2-build --download-taxonomy --threads 16 --db [database_dir]/kraken_db
 kraken2-build --download-library nt --db [database_dir]/kraken_db
