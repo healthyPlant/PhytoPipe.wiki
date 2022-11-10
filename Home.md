@@ -456,6 +456,7 @@ For paired-end reads:
 ```
 sampleName_R1_001.fastq.gz, sampleName_R2_001.fastq.gz #Illumina default output
 sampleName_R1.fastq.gz, sampleName_R2.fastq.gz
+sampleName_1.fq.gz, sampleName_2.fq.gz
 ```
 **Important: Please do not include any "_R1", "_R2", ".", "_S1" or other "_S#" in the sampleName.**
 
