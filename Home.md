@@ -282,12 +282,15 @@ kraken2-build --build --threads 16 --db [database_dir]/kraken_db
 ```
 
 **If you have a memory limitation for kraken2, we can try the following two methods to reduce the memory usage.**
+
 The first method: increasing k-mer length. Run kraken2-build --build with --kmer-len NUM. The default is 35. You may try 37, 39, 41
 ```shell
 kraken2-build --build --threads 16 --kmer-len 39 --db [database_dir]/kraken_db
 ```
 The second method: reducing database contents following [Kraken2 custom database building](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown)
+
 Here are some steps.
+
 **step1**. Download taxonomy
 ```shell
 DBNAME=[database_dir]/kraken_db
