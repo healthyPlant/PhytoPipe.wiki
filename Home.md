@@ -281,6 +281,45 @@ kraken2-build --download-library nt --db [database_dir]/kraken_db
 kraken2-build --build --threads 16 --db [database_dir]/kraken_db
 ```
 
+**If you have a memory limitation for kraken2, we can try the following two methods to reduce the memory usage.
+The first method: increasing k-mer length. Run kraken2-build --build with --kmer-len NUM. The default is 35. You may try 37, 39, 41
+```shell
+kraken2-build --build --threads 16 --kmer-len 39 --db [database_dir]/kraken_db
+```
+The second method: reducing database contents following [Kraken2 custom database building](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown)
+Here are some steps.
+#step1. Download taxonomy
+```shell
+DBNAME=[database_dir]/kraken_db
+kraken2-build --download-taxonomy --db $DBNAME
+```
+
+#step2. Collect taxon id you need
+```shell
+#Bacteria (2), Fungi (4751),  Viruses (10239), Viridiplantae (plant) (33090), Oomycote (4762), Phytomyxea (parasite) (27796069), Protostomia (group of animals, including insects) (33317)
+get_species_taxids.sh -t 2 > bacteria_taxIDs.txt
+get_species_taxids.sh -t 4751 > fungi_taxIDs.txt
+get_species_taxids.sh -t 10239 > viral_taxIDs.txt
+get_species_taxids.sh -t 33090 > plant_taxIDs.txt
+```
+
+#step3. Extract sequences from NCBI blast nt database
+```shell
+nt_db=/my/database/ncbi_nt/nt
+blastdbcmd -db $nt_db -dbtype nucl -taxidlist bacteria_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > bacteria.fasta
+blastdbcmd -db $nt_db -dbtype nucl -taxidlist fungi_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > fungi.fasta
+blastdbcmd -db $nt_db -dbtype nucl -taxidlist viral_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > viral.fasta
+blastdbcmd -db $nt_db -dbtype nucl -taxidlist plant_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > plant.fasta
+```
+
+#step4. Build the database (You can change k-mer size here using --kmer-len NUM)
+```shell
+kraken2-build --add-to-library bacteria.fasta --db $DBNAME
+kraken2-build --add-to-library fungi.fasta --db $DBNAME
+kraken2-build --add-to-library viral.fasta --db $DBNAME
+kraken2-build --add-to-library plant.fasta --db $DBNAME
+```
+
 
 * [Kaiju nr+euk database](http://kaiju.binf.ku.dk/server)
  includes 103M protein sequences from nr: Bacteria, Archaea, Viruses, Fungi and microbial eukaryotes.
