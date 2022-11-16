@@ -281,13 +281,13 @@ kraken2-build --download-library nt --db [database_dir]/kraken_db
 kraken2-build --build --threads 16 --db [database_dir]/kraken_db
 ```
 
-**If you have a memory limitation for kraken2, we can try the following two methods to reduce the memory usage.**
+**If you have a memory limitation for kraken2, you can try the following two methods to reduce the memory usage.**
 
-The first method: increasing k-mer length. Run kraken2-build --build with --kmer-len NUM. The default is 35. You may try 37, 39, 41
+**The first method**: increasing k-mer length. Run kraken2-build --build with --kmer-len NUM. The default is 35. You may try 37, 39, 41
 ```shell
 kraken2-build --build --threads 16 --kmer-len 39 --db [database_dir]/kraken_db
 ```
-The second method: reducing database contents following [Kraken2 custom database building](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown)
+**The second method**: reducing database contents following [Kraken2 custom database building](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown).
 
 Here are some steps.
 
@@ -323,6 +323,14 @@ kraken2-build --add-to-library viral.fasta --db $DBNAME
 kraken2-build --add-to-library plant.fasta --db $DBNAME
 ```
 
+**step5**. Remove fasta files and tax id files
+```shell
+rm plant.fasta
+rm viral.fasta
+rm fungi.fasta
+rm bacteria.fasta
+rm *_taxIDs.txt
+```
 
 * [Kaiju nr+euk database](http://kaiju.binf.ku.dk/server)
  includes 103M protein sequences from nr: Bacteria, Archaea, Viruses, Fungi and microbial eukaryotes.
