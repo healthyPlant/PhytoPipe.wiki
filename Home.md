@@ -281,13 +281,18 @@ kraken2-build --download-library nt --db [database_dir]/kraken_db
 kraken2-build --build --threads 16 --db [database_dir]/kraken_db
 ```
 
-**If you have a memory limitation for kraken2, you can try the following two methods to reduce the memory usage.**
+**If you have a memory limitation for kraken2, you can try the following methods to reduce the memory usage.**
 
 **The first method**: increasing k-mer length. Run kraken2-build --build with --kmer-len NUM. The default is 35. You may try 37, 39, 41
 ```shell
 kraken2-build --build --threads 16 --kmer-len 39 --db [database_dir]/kraken_db
 ```
-**The second method**: reducing database contents following [Kraken2 custom database building](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown).
+
+**The second method**: limiting the database size by --max-db-size 8000000000 (this limits the database to 8GB) 
+
+**The third method**: downloading the [pre-built Kraken2 databases](https://benlangmead.github.io/aws-indexes/k2) 
+
+**The forth method**: reducing database contents following [Kraken2 custom database building](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown).
 
 Here are some steps.
 
