@@ -350,8 +350,9 @@ tar -xvzf kaiju_db_nr_euk_2022-03-10.tgz
 wget https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.1.1.genomic.fna.gz
 wget https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.2.1.genomic.fna.gz
 wget https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.3.1.genomic.fna.gz
+wget https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.4.1.genomic.fna.gz
 
-zcat viral.1.1.genomic.fna.gz viral.2.1.genomic.fna.gz viral.3.1.genomic.fna.gz > refseq_viral_genomic.fa
+zcat viral.1.1.genomic.fna.gz viral.2.1.genomic.fna.gz viral.3.1.genomic.fna.gz viral.4.1.genomic.fna.gz > refseq_viral_genomic.fa
 
 makeblastdb -in refseq_viral_genomic.fa -dbtype nucl
 ```
