@@ -259,6 +259,23 @@ conda install -c conda-forge parallel
 mkdir -p [database_dir]/ncbi_nt
 cd [database_dir]/ncbi_nt
 update_blastdb.pl --decompress nt
+
+#or directly download nt files, suppose ending number is 82. run the following code
+for i in `seq 0 9`
+do
+	echo $i
+	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.0$i.tar.gz
+	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.0$i.tar.gz.md5
+	tar -xvzf nt.0$i.tar.gz
+done
+
+for i in `seq 10 82`
+do
+	echo $i
+	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.$i.tar.gz
+	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.$i.tar.gz.md5
+	tar -xvzf nt.$i.tar.gz
+done
 ```
 
 * [NCBI nr data](https://ftp.ncbi.nlm.nih.gov/blast/documents/blastdb.html)
