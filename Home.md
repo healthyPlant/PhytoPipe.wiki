@@ -408,7 +408,7 @@ cat silva-euk-* > silva-euk_combined_rRNA.fasta
 ```
 
 * Virus name abbreviation(s)
- can be extracted from [ICTV Virus Metadata Repository (VMR)](https://talk.ictvonline.org/taxonomy/vmr/m/vmr-file-repository) file ex. VMR 010820 MSL35.xlsx. Just copy columns "Species" and "Virus name abbreviation(s)" to a text file named "ICTV_virus_acronym.txt". This file is in the db folder now.
+ can be extracted from [ICTV Virus Metadata Repository (VMR)](https://ictv.global/vmr) file ex. VMR 010820 MSL35.xlsx. Just copy columns "Species" and "Virus name abbreviation(s)" to a text file named "ICTV_virus_acronym.txt". This file is in the db folder now.
 
 * Monitor pathogens
  can be found in Kraken2 and Kaiju read classification results even with low reads support if you have some interesting pathogens. Please be cautious about the results with low reads support since low reads support means high false positives. The example file (monitorPathogen.txt) is in the db folder now. National priority pest list can be found in [CAPS website](https://caps.ceris.purdue.edu/pest-surveillance-guidelines/priority-pest-list-excel/2023). Your file can be set up in the config.yaml file.
