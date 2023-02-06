@@ -474,6 +474,51 @@ cat fungi.tids bacteria.tids viruses.tids oomycetes.tids > microbial.tids
 #microbialTaxon: /path/to/database/microbial.tids
 ```
 
+* **Custom blastn database. Except viral reference database and VirusDetect plant virus database, you can build your own virus database. We collected 4989 plant viruses in the [NCBI taxonomy](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi). You can modify the file db/plantvirus_taxon.txt to fit your needs and add suspicious virus sequence accession numbers in the file db/unwantedSeqId.txt. The following codes are used for building the custom database.
+```shell
+#input files
+taxonFile=/path/to/phytopipe/db/plantvirus_taxon.txt
+excludeSeqId=/path/to/phytopipe/db/unwantedSeqId.txt
+nt_db=/my/database/ncbi_nt/nt
+taxonomy_db=/my/database/taxonomy
+
+#go to work directory
+cd /my/database/ncbi
+
+#get virus taxon id
+cut -f1 $taxonFile | sed '/TaxonId/d'> $taxonomy_db/taxIDs
+
+#extract virus sequences from NCBI nt database
+blastdbcmd -db $nt_db -dbtype nucl -taxidlist $taxonomy_db/taxIDs -out plantvirus.0.fasta
+
+#remove unwanted sequences
+/path/to/bbmap/filterbyname.sh ow=t include=f in=plantvirus.0.fasta out=plantvirus.fasta names=$excludeSeqId
+
+#make blastn database
+makeblastdb -in plantvirus.fasta -dbtype nucl
+
+#get sequence taxonomy information
+#get viral reference taxonomy using kaiju-addTaxonNames
+grep ">" plantvirus.fasta | cut -d " " -f 1 | sed 's/>//g' > $taxonomy_db/seqid
+parallel -k --pipepart -a $taxonomy_db/nucl_gb.accession2taxid --block 100M fgrep -F -f $taxonomy_db/seqid | cut -f 2,3 > $taxonomy_db/taxonId.txt
+awk -v FS='\t' -v OFS='\t'  '{print "C",$1,$2}'  $taxonomy_db/taxonId.txt > $taxonomy_db/kaiju.out 
+kaiju-addTaxonNames -t $taxonomy_db/nodes.dmp -n $taxonomy_db/names.dmp -i $taxonomy_db/kaiju.out -o $taxonomy_db/gb_taxon1.txt -p
+cut -f 2- $taxonomy_db/gb_taxon1.txt > $taxonomy_db/plantvirus.gb_taxon.txt
+
+#remove temp files
+rm -rf plantvirus.0.fasta
+rm -rf $taxonomy_db/taxIDs
+rm -f $taxonomy_db/seqid
+rm -f $taxonomy_db/taxonId.txt
+rm -f $taxonomy_db/gb_taxon1.txt
+rm -f $taxonomy_db/kaiju.out
+```
+Please use the above plant virus databases to replace Viral reference in config.yaml if you prefer your own plant viruses:
+```
+blastnViralDb: /my/database/ncbi/plantvirus.fasta
+blastnViralTaxonDb: /my/database/taxonomy/plantvirus.gb_taxon.txt
+```
+
 **Important: please frequently update databases to the latest version.**
 
 
