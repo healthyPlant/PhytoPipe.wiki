@@ -362,7 +362,7 @@ tar -xvzf kaiju_db_nr_euk_2022-03-10.tgz
 ```
 
 * [Viral reference](https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/)
- can be downloaded from NCBI refseq and made as a blast db
+ can be downloaded from NCBI refseq and made as a blast db. Note: If you want the strain level viruses, please use "blastDbType: 'all' " in config.yml or plant virus database or your own database (see below). 
 ```shell
 wget https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.1.1.genomic.fna.gz
 wget https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.2.1.genomic.fna.gz
@@ -474,7 +474,7 @@ blastxViralDb: /path/to/database/directory/vrl_Plants_248_U95_prot.dmnd
 blastxViralTaxonDb: /path/to/database/directory/taxonomy/vrl_Plants_248_U95_prot.gb_taxon.txt
 ```
 
-* **Custom blastn database.** Except viral reference database and VirusDetect plant virus database, you can build your own virus database. We collected 4989 plant viruses in the [NCBI taxonomy](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi). You can modify the file db/plantvirus_taxon.txt to fit your needs and add suspicious virus sequence accession numbers in the file db/unwantedSeqId.txt. The following codes are used for building the custom database.
+* **Custom blastn database.** Except viral reference database and VirusDetect plant virus database, you can build your own virus database. We collected 4989 plant viruses in the [NCBI taxonomy](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi). You can modify the file db/plantvirus_taxon.txt to fit your needs and add suspicious virus sequence accession numbers in the file db/unwantedSeqId.txt, and then build your custom database using the following codes (phytopipipe/scripts/buildBlastnDb.sh).
 ```shell
 #input files
 taxonFile=/path/to/phytopipe/db/plantvirus_taxon.txt
