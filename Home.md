@@ -26,9 +26,9 @@ High speed CPU and multiple cores will allow more operations to be run in parall
 
 
 ## Dependencies
-We have a script (scripts/installTools.sh) to install all tools on the Ubuntu system. The sudo user is required for the installation. 
+We have a script (scripts/installTools.sh) to install all tools on the Ubuntu system. The sudo user (having root privileges) is required for the installation. 
 ```
-bash /path/to/PhytoPipe/scripts/installTools.sh /path/to/softare/folder
+sudo bash /path/to/PhytoPipe/scripts/installTools.sh /path/to/softare/folder
 ```
 
 Here are required tools for PhytoPipe.
