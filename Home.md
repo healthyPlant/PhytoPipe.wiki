@@ -26,7 +26,12 @@ High speed CPU and multiple cores will allow more operations to be run in parall
 
 
 ## Dependencies
+We have a script (scripts/installTools.sh) to install all tools on the Ubuntu system. A sudo account is required for installation. 
+```
+bash scripts/installTools.sh /path/to/softare/folder
+```
 
+Here are required tools for PhytoPipe.
 * JAVA is required for some programs. If errors occur with open-jdk, please install [Oracle Java](https://www.oracle.com/java/technologies/javase-downloads.html).
 
 * [Conda](https://conda.io/en/latest/index.html)
