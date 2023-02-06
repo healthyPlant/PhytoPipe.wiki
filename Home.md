@@ -251,6 +251,8 @@ conda install -c conda-forge parallel
 
 * **extract_kraken_reads.py** in [KrakenTools](http://ccb.jhu.edu/software/krakentools) is used to remove host reads (not completely). It is integrated with the pipeline.
 
+**Our PhytoPipe Docker image** is on the [Docker hub](https://hub.docker.com/repository/docker/xhu556/phytopipe/general) now. You can use it to avoid software installation.
+
 ## Databases
 * [NCBI blastdb nt database](https://ftp.ncbi.nlm.nih.gov/blast/documents/blastdb.html)
  can be retrieved automatically with update_blastdb.pl, which is part of the BLAST+ suite.
