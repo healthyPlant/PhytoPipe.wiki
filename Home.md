@@ -382,11 +382,11 @@ makeblastdb -in refseq_viral_genomic.fa -dbtype nucl
 ```
 
 * [Reference Viral Database (RVDB-prot)](https://rvdb-prot.pasteur.fr/)
- were developed by Thomas Bigot in Marc Eloit’s Pathogen Discovery group in collaboration with Center of Bioinformatics, Biostatistics and Integrative Biology (C3BI) at Institut Pasteur, for enhancing virus detection using next-generation sequencing (NGS) technologies. They are based on the [Reference Viral DataBase](https://rvdb.dbi.udel.edu/).
+ were developed by Thomas Bigot in Marc Eloit’s Pathogen Discovery group in collaboration with Center of Bioinformatics, Biostatistics and Integrative Biology (C3BI) at Institut Pasteur, for enhancing virus detection using next-generation sequencing (NGS) technologies. They are based on the [Reference Viral DataBase](https://rvdb.dbi.udel.edu/). Please find the newest version to download.
 ```shell
-wget https://rvdb-prot.pasteur.fr/files/U-RVDBv24.1-prot.fasta.xz
-xz --decompress U-RVDBv24.1-prot.fasta.xz
-ln -s U-RVDBv24.1-prot.fasta RVDB.fasta
+wget https://rvdb-prot.pasteur.fr/files/U-RVDBv#-prot.fasta.xz  #v25.0
+xz --decompress U-RVDBv#-prot.fasta.xz
+ln -s U-RVDBv#-prot.fasta RVDB.fasta
 diamond makedb --in RVDB.fasta -d rvdb
 ```
 
