@@ -481,7 +481,7 @@ blastxViralDb: /path/to/database/directory/vrl_Plants_248_U95_prot.dmnd
 blastxViralTaxonDb: /path/to/database/directory/taxonomy/vrl_Plants_248_U95_prot.gb_taxon.txt
 ```
 
-* **Custom blastn database.** Except viral reference database and VirusDetect plant virus database, you can build your own virus database. We collected 4989 plant viruses in the [NCBI taxonomy](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi). You can modify the file db/plantvirus_taxon.txt to fit your needs and add suspicious virus sequence accession numbers in the file db/unwantedSeqId.txt, and then build your custom database using the following codes (phytopipipe/scripts/buildBlastnDb.sh).
+* **Custom blastn database.** Except viral reference database and VirusDetect plant virus database, you can build your own virus database. We collected **4989 plant viruses** in the [NCBI taxonomy](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi). You can modify the file db/plantvirus_taxon.txt to fit your needs and add suspicious virus sequence accession numbers in the file db/unwantedSeqId.txt, and then build your custom database using the following codes (phytopipipe/scripts/buildBlastnDb.sh).
 ```shell
 #input files
 taxonFile=/path/to/phytopipe/db/plantvirus_taxon.txt
