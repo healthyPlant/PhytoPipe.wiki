@@ -18,9 +18,9 @@ Welcome to the PhytoPipe wiki!  Here you will learn to install dependencies, set
 The following minimum specifications for running PhytoPipe:
 ```
 Linux operating system or Mac OS, Windows (Docker only)
->=300 GB RAM (Kraken2 requirement, RAM depend on Kraken2 database size)
+>=500 GB RAM (Kraken2 requirement, it depends on the Kraken2 database size)
 multiple core CPU (>=32 cores better)
-1 TB fast storage
+1TB fast storage (SSD better)
 ```
 High speed CPU and multiple cores will allow more operations to be run in parallel.
 
