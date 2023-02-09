@@ -540,9 +540,9 @@ blastnViralTaxonDb: /my/database/taxonomy/plantvirus.gb_taxon.txt
 To run the snakemake pipeline, you need to modify the config file config.yaml containing information on parameters for the analysis in yaml-format. 
 The required keys/value pairs are: 
 ```
-seq_type: 'se'  #'se' for single-end, 'pe' for paired-end  
-strand1: ''  #'' for single-end file name without R1, 'R1' for single-end or paired-end file name end with R1 or R1_001
-strand2: 'R2'  #for pair-end file end with R2 or R2_001, keep it even for single-end
+seq_type: 'se'  #'se' for single-read, 'pe' for paired-end read  
+strand1: ''  #'' for single-read file name without R1, 'R1' for single-read or paired-end read file name end with R1 or R1_001
+strand2: 'R2'  #for pair-end file end with R2 or R2_001, keep it even for single-read
 
 input_format: 'fastq.gz' #can be 'fq.gz', but must be gz file
 
@@ -577,7 +577,7 @@ git clone https://github.com/healthyPlant/PhytoPipe.git
 
 The fastq files need to follow one of the following specific naming conventions:
 
-For single-end reads:
+For single reads:
 ```
 sampleName_R1_001.fastq.gz #Illumina default output
 sampleName_R1.fastq.gz
@@ -592,7 +592,7 @@ sampleName_1.fq.gz, sampleName_2.fq.gz
 ```
 **Important: Please do not include any "_R1", "_R2", ".", "_S1" or other "_S#" in the sampleName.**
 
-**Important: Please do not mix paired-end and single-end files in the same fastq folder.**
+**Important: Please do not mix paired-end and single read files in the same fastq folder.**
 
 After setting all necessary paths in the config file, PhytoPipe can be run as the input as a fastq folder (contains fastq.gz files) or an Illumina run folder.
 
