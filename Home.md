@@ -31,6 +31,8 @@ We have a script (scripts/installTools.sh) to install all tools on the Ubuntu sy
 sudo bash /path/to/PhytoPipe/scripts/installTools.sh /path/to/softare/folder
 ```
 
+**Our PhytoPipe Docker image** is on [Docker hub](https://hub.docker.com/r/xhu556/phytopipe). You can pull it to avoid software installation.
+
 Here are required tools for PhytoPipe.
 * JAVA is required for some programs. If errors occur with open-jdk, please install [Oracle Java](https://www.oracle.com/java/technologies/javase-downloads.html).
 
@@ -256,7 +258,6 @@ conda install -c conda-forge parallel
 
 * **extract_kraken_reads.py** in [KrakenTools](http://ccb.jhu.edu/software/krakentools) is used to remove host reads (not completely). It is integrated with the pipeline.
 
-**Our PhytoPipe Docker image** is on the [Docker hub](https://hub.docker.com/repository/docker/xhu556/phytopipe/general) now. You can use it to avoid software installation.
 
 ## Databases
 * [NCBI blastdb nt database](https://ftp.ncbi.nlm.nih.gov/blast/documents/blastdb.html)
