@@ -407,7 +407,10 @@ cat silva-euk-* > silva-euk_combined_rRNA.fasta
  can be extracted from [ICTV Virus Metadata Repository (VMR)](https://ictv.global/vmr) file ex. VMR 010820 MSL35.xlsx. Just copy columns "Species" and "Virus name abbreviation(s)" to a text file named "ICTV_virus_acronym.txt". This file is in the db folder now.
 
 * Monitor pathogens
- can be found in Kraken2 and Kaiju read classification results even with low reads support if you have some interesting pathogens. Please be cautious about the results with low reads support since low reads support means high false positives. The example file (monitorPathogen.txt) is in the db folder now. National priority pest list can be found in [CAPS website](https://caps.ceris.purdue.edu/pest-surveillance-guidelines/priority-pest-list-excel/2023). Your file can be set up in the config.yaml file.
+ are your targeted pathogens (for example, PCR and ELISA test). The example file (monitorPathogen.txt) is in phytopipe/db folder now. National priority pest list in [CAPS website](https://caps.ceris.purdue.edu/pest-surveillance-guidelines/priority-pest-list-excel/2023) is included. You can modify this file to meet your needs, then set up it in the config.yaml file.
+```
+monitorPathogen: /path/to/phytopipe/db/monitorPathogen.txt
+```
 
 * Work with [NCBI Taxnomy](https://ftp.ncbi.nih.gov/pub/taxonomy/taxdump_readme.txt)
 
@@ -703,6 +706,7 @@ The main report (report.txt and report.html) summarizes viruses at the species l
 1. [How to discover a novel virus?](#novel)
 2. [How to identify different viral strains?](#strains)
 3. [How to map reads to a reference genome?](#map)
+4. [How to find my monitored pathogens?](#monitor)
 
 #### <a name="novel"></a>1. How to discover a novel virus?
 If BlastType is contig.blastn or contig.blastx in report.txt, the virus is possible novel. The mapping graph can be viewed in the tag "Map reads to contigs" in report.html. The mapped read number to a known reference is very low (could be 0) in report.txt, but the one to the contig is high in report.html. The novel virus could be missed in report.txt if you built databases with different version of taxonomy databases. In this circumstance, you can see a virus with high reads (>500) in the Kaiju report, but not in the Kraken2 report. Then you can check sample.blast.nx.txt to find novel contigs and further check the domains using [NCBI Conserved Domain Search](https://www.ncbi.nlm.nih.gov/Structure/cdd/wrpsb.cgi) or [InterPro](https://www.ebi.ac.uk/interpro/search/sequence/) or other tools.
@@ -749,3 +753,5 @@ bowtieOption=" --mp 20  --score-min L,-0.1,-0.1 " #reads almost exactly match to
 bowtieOption=" --very-sensitive-local -k 100 --score-min L,20,1.0 " #mapping reads with mismatches. Pathoscope2 used it. 
 ```
 
+#### <a name="monitor"></a>4. How to find my monitored pathogens?
+The monitored pathogens can be found in Kraken2 and Kaiju read classification results in report.html. Please be cautious about the results with low reads support since low reads support means high false positives. PCR validation is needed for these viruses.  
