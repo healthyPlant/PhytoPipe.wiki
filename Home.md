@@ -707,6 +707,7 @@ The main report (report.txt and report.html) summarizes viruses at the species l
 2. [How to identify different viral strains?](#strains)
 3. [How to map reads to a reference genome?](#map)
 4. [How to find my monitored pathogens?](#monitor)
+5. [How to find bacteria and fungus?](#bacteria)
 
 #### <a name="novel"></a>1. How to discover a novel virus?
 If BlastType is contig.blastn or contig.blastx in report.txt, the virus is possible novel. The mapping graph can be viewed in the tag "Map reads to contigs" in report.html. The mapped read number to a known reference is very low (could be 0) in report.txt, but the one to the contig is high in report.html. The novel virus could be missed in report.txt if you built databases with different version of taxonomy databases. In this circumstance, you can see a virus with high reads (>500) in the Kaiju report, but not in the Kraken2 report. Then you can check sample.blast.nx.txt to find novel contigs and further check the domains using [NCBI Conserved Domain Search](https://www.ncbi.nlm.nih.gov/Structure/cdd/wrpsb.cgi) or [InterPro](https://www.ebi.ac.uk/interpro/search/sequence/) or other tools.
@@ -725,11 +726,12 @@ identity_cutoff = 80
 ```
 
 #### <a name="strains"></a>2. How to identify different viral strains?
-If you're interested in virus strains or bacteria, fungi, please setup blastDbTye as 'all' in config.yaml. 
-
-The result files sample.blastnt.txt and sample.blastnr.txt are in the annotation folder. The file sample.blastnt.txt is integrated NCBI blast nt and Kraken2 pathogen results. The file sample.blastnr.txt is integrated NCBI blast nr and Kaiju tables. 
-
-The file sample.blastnt.txt contains viral strain information.
+If you're interested in virus strains, please use plant virus databases (your custom database or VirusDetect database) and setup blastnViralDb and blastnViralTaxonDb in config.yaml. 
+```
+blastnViralDb: /my/database/ncbi/plantvirus.fasta  #or /path/to/database/vrl_Plants_248_U95_annotated.fasta
+blastnViralTaxonDb: /my/database/taxonomy/plantvirus.gb_taxon.txt #or /path/to/database/vrl_Plants_248_U95.gb_taxon.txt
+```
+If you see a viral segment is missed in report.txt, please check sample.blastnt.txt which contains viral strain and segment information.
 
 
 #### <a name="map"></a>3. How to map reads to a reference genome?
@@ -755,3 +757,8 @@ bowtieOption=" --very-sensitive-local -k 100 --score-min L,20,1.0 " #mapping rea
 
 #### <a name="monitor"></a>4. How to find my monitored pathogens?
 The monitored pathogens can be found in Kraken2 and Kaiju read classification results in report.html. Please be cautious about the results with low reads support since low reads support means high false positives. PCR validation is needed for these viruses.  
+
+#### <a name="bacteria"></a>5. How to find bacteria and fungus?
+The identified bacteria and fungus are in the Kraken2 and Kaiju report in report.html. If you want their sequences, please setup blastDbTye as 'all' in config.yaml. 
+
+The result files sample.blastnt.txt and sample.blastnr.txt in the annotation folder having all contigs annotation. The file sample.blastnt.txt is integrated NCBI blast nt and Kraken2 pathogen results. The file sample.blastnr.txt is integrated NCBI blast nr and Kaiju tables. 
