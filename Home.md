@@ -362,7 +362,7 @@ rm *_taxIDs.txt
 ```
 
 * [Kaiju nr+euk database](http://kaiju.binf.ku.dk/server)
- includes 103M protein sequences from nr: Bacteria, Archaea, Viruses, Fungi and microbial eukaryotes.
+ includes protein sequences from nr: Bacteria, Archaea, Viruses, Fungi and microbial eukaryotes.
 ```shell
 wget http://kaiju.binf.ku.dk/database/kaiju_db_nr_euk_2022-03-10.tgz
 tar -xvzf kaiju_db_nr_euk_2022-03-10.tgz
