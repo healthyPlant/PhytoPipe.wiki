@@ -528,7 +528,7 @@ blastnViralDb: /my/database/ncbi/plantvirus.fasta
 blastnViralTaxonDb: /my/database/taxonomy/plantvirus.gb_taxon.txt
 ```
 
-**Important: please frequently update databases to the latest version.**
+**Important: please frequently update databases to the latest version and use the same taxonomy database. It's better to run all update in the same day.**
 
 
 ## Configuration
@@ -703,14 +703,14 @@ The main report (report.txt and report.html) summarizes viruses at the species l
 3. [How to map reads to a reference genome?](#map)
 
 #### <a name="novel"></a>1. How to discover a novel virus?
-If BlastType is contig.blastn or contig.blastx in report.txt, the virus is possible novel. The mapping graph can be viewed in the tag "Map reads to contigs" in report.html. The Krona pie charts between Kraken2 and Kaiju are also different.
+If BlastType is contig.blastn or contig.blastx in report.txt, the virus is possible novel. The mapping graph can be viewed in the tag "Map reads to contigs" in report.html. The mapped read number to a known reference is very low (could be 0) in "report.txt", but the one to the contig is high in "report.html". The novel virus could be missed in "report.txt" if you built databases with different version of taxonomy databases. In this circumstance, you can see a virus with high reads (>500) in the Kaiju report, but not in the Kraken2 report. Then you can check sample.blast.nx.txt to find novel contigs and further check the domains using [NCBI Conserved Domain Search](https://www.ncbi.nlm.nih.gov/Structure/cdd/wrpsb.cgi) or [InterPro](https://www.ebi.ac.uk/interpro/search/sequence/) or other tools.
  
 The pipeline uses two criteria to identify a novel virus.
 ```
 Identity of a contig Blastn against the closet viral reference < 80%
 E-value of a contig Blastx against the closet viral protein < 1e-100
 ``` 
-You can use the sample.blastnx.txt file in the annotation folder to apply different criteria.
+You can use the sample.blastnx.txt file in the annotation folder to manually apply different criteria.
 
 These thresholds can be changed in scripts/selectCondidate.py.
 ```
