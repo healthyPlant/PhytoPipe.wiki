@@ -120,6 +120,7 @@ Besides using the Conda install command, dependencies can also be installed usin
 ln -s [blast_path]/blastdbcmd ~/bin/blastdbcmd
 ```
 
+Here are tools used in PhytoPipe.
 #### QC tools
 * [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
  is a quality control tool for high throughput sequence data.
