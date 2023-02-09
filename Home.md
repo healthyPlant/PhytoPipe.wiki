@@ -294,7 +294,7 @@ diamond makedb --in nr.gz -d nr
 ```
 
 * [Kraken2 NCBI nt database](https://github.com/DerrickWood/kraken2/wiki/Manual#custom-databases)
- can be built using the following command. If you have limited memory, you can create a custom database following [kraken2 instruction](https://ccb.jhu.edu/software/kraken/MANUAL.html#custom-databases). 
+ can be built using the following command. 
 
 **If you update kraken_db, please use a different folder, ex. [database_dir]/kraken_db1, in case of a failure. When the new database is built, you can replace the old one.**
 
@@ -364,13 +364,9 @@ rm *_taxIDs.txt
 * [Kaiju nr+euk database](http://kaiju.binf.ku.dk/server)
  includes protein sequences from nr: Bacteria, Archaea, Viruses, Fungi and microbial eukaryotes.
 ```shell
-wget http://kaiju.binf.ku.dk/database/kaiju_db_nr_euk_2022-03-10.tgz
-tar -xvzf kaiju_db_nr_euk_2022-03-10.tgz
-```
-Or build the latest nr_euk database by the commands
-```
-mkdir /path/to/kaiju_db
-cd /path/to/kaiju_db
+DBNAME=[database_dir]/kaiju_db
+mkdir $DBNAME
+cd $DBNAME
 nohup /path/to/software/kaiju/bin/kaiju-makedb -s nr_euk &
 ```
 
