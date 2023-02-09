@@ -761,4 +761,4 @@ The monitored pathogens can be found in Kraken2 and Kaiju read classification re
 #### <a name="bacteria"></a>5. How to find bacteria and fungus?
 The identified bacteria and fungus are in the Kraken2 and Kaiju report in report.html. If you want their sequences, please setup blastDbTye as 'all' in config.yaml. 
 
-The result files sample.blastnt.txt and sample.blastnr.txt in the annotation folder having all contigs annotation. The file sample.blastnt.txt is integrated NCBI blast nt and Kraken2 pathogen results. The file sample.blastnr.txt is integrated NCBI blast nr and Kaiju tables. 
+The result files sample.blastnt.txt and sample.blastnr.txt in the annotation folder having all contig annotations. The file sample.blastnt.txt is integrated NCBI blast nt and Kraken2 pathogen results. The file sample.blastnr.txt is integrated NCBI blast nr and Kaiju tables. Simply sorting the read number from Kraken2 or Kaiju, you can see the possible bacteria or fungus in the sample. 
