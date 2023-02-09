@@ -367,6 +367,12 @@ rm *_taxIDs.txt
 wget http://kaiju.binf.ku.dk/database/kaiju_db_nr_euk_2022-03-10.tgz
 tar -xvzf kaiju_db_nr_euk_2022-03-10.tgz
 ```
+Or build the latest nr_euk database by the commands
+```
+mkdir /path/to/kaiju_db
+cd /path/to/kaiju_db
+nohup /path/to/software/kaiju/bin/kaiju-makedb -s nr_euk &
+```
 
 * [Viral reference](https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/)
  can be downloaded from NCBI refseq and made as a blast db. Note: If you want the strain level viruses, please use "blastDbType: 'all' " in config.yml or plant virus database or your own database (see below). 
