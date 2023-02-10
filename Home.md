@@ -270,7 +270,7 @@ This script could take several days to run. Please check nohup log file in your 
 tail nohup.out
 ls -ltr /path/to/my/database
 ```
-If we find the existing kraken_db or kaiju_db, we use the new folder kraken_db.1 or kaiju_db.1 to build the databases. Since it will take several days to build, please make sure the new database works before you rename them
+If the existing kraken_db or kaiju_db are found, the new folder kraken_db.1 or kaiju_db.1 will be used to build the databases. Since it will take several days to build, please make sure the new database works before you rename them
 ```shell
 mv /path/to/my/database/kraken_db.1 /path/to/my/database/kraken_db
 mv /path/to/my/database/kaiju_db.1 /path/to/my/database/kaiju_db
