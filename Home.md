@@ -26,7 +26,7 @@ High speed CPU and multiple cores will allow more operations to be run in parall
 
 
 ## Dependencies
-We have a script (scripts/installTools.sh) to install all tools on the Ubuntu system. The sudo user (having root privileges) is required for the installation. 
+**We have a script (scripts/installTools.sh) to install all tools on the Ubuntu system**. The sudo user (having root privileges) is required for the installation. 
 ```
 sudo bash /path/to/PhytoPipe/scripts/installTools.sh /path/to/softare/folder
 ```
@@ -261,6 +261,42 @@ conda install -c conda-forge parallel
 
 
 ## Databases
+**We have a script (scripts/updateDatabase.sh) to install/update all databases**.  Please find the newest RVDB version from [RVDB database, protein version](https://rvdb-prot.pasteur.fr/) and use the absolute path in the command.
+```
+nohup bash /path/to/PhytoPipe/scripts/updateDatabase.sh /path/to/PhytoPipe /path/to/my/database RVDB_version(ex. v25.0) &
+```
+This script could take several days to run. Please check nohup log file in your running folder for the progress
+```shell
+tail nohup.out
+ls -ltr /path/to/my/database
+```
+If we find the existing kraken_db or kaiju_db, we use the new folder kraken_db.1 or kaiju_db.1 to build the databases. Since it will take several days to build, please make sure the new database works before you rename them
+```shell
+mv /path/to/my/database/kraken_db.1 /path/to/my/database/kraken_db
+mv /path/to/my/database/kaiju_db.1 /path/to/my/database/kaiju_db
+```
+
+After you finish the database building, please update database paths in config.yaml.
+```
+krakenDb: /path/to/my/database/kraken_db"
+kaijuDb: /path/to/my/database/kaiju_db/kaiju_db_nr_euk.fmi"
+blastnDb: /path/to/my/database/ncbi_nt/nt"
+blastxDb: /path/to/my/database/ncbi/nr.dmnd"
+#blastnViralDb: /path/to/my/database/ncbi/refseq_viral_genomic.fa"
+blastnViralDb: /path/to/my/database/ncbi/plantvirus.fa"
+#blastnViralTaxonDb: /path/to/my/database/ncbi/taxonomy/refseq_viral.gb_taxon.txt"
+blastnViralTaxonDb: /path/to/my/database/ncbi/taxonomy/plantvirus.gb_taxon.txt"
+blastxViralDb: /path/to/my/database/ncbi/rvdb.dmnd"
+blastxViralTaxonDb: /path/to/my/database/ncbi/taxonomy/rvdb.gb_taxon.txt"
+euk_rRNA: /path/to/my/database/rRNA/silva-euk_combined_rRNA.fasta"
+taxDb: /path/to/my/database/ncbi/taxonomy"
+microbialTaxon: /path/to/my/database/ncbi/microbial.tids"
+acronymDb: /path/to/PhytoPipe/db/ICTV_virus_acronym2019.txt"
+monitorPathogen: /path/to/PhytoPipe/db//monitorPathogen.txt"
+control: /path/to/PhytoPipe/db/phi-X174.fasta"
+```
+
+
 * [NCBI blastdb nt database](https://ftp.ncbi.nlm.nih.gov/blast/documents/blastdb.html)
  can be retrieved automatically with update_blastdb.pl, which is part of the BLAST+ suite.
 
