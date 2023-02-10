@@ -375,12 +375,9 @@ nohup /path/to/software/kaiju/bin/kaiju-makedb -s nr_euk &
 * [Viral reference](https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/)
  can be downloaded from NCBI refseq and made as a blast db. Note: If you want the strain level viruses, please use "blastDbType: 'all' " in config.yml or plant virus database or your own database (see below). 
 ```shell
-wget https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.1.1.genomic.fna.gz
-wget https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.2.1.genomic.fna.gz
-wget https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.3.1.genomic.fna.gz
-wget https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.4.1.genomic.fna.gz
+wget -r -nd -np -A '*.genomic.fna.gz' ftp://ftp.ncbi.nlm.nih.gov/refseq/release/viral
 
-zcat viral.1.1.genomic.fna.gz viral.2.1.genomic.fna.gz viral.3.1.genomic.fna.gz viral.4.1.genomic.fna.gz > refseq_viral_genomic.fa
+zcat viral.*.genomic.fna.gz > refseq_viral_genomic.fa
 
 makeblastdb -in refseq_viral_genomic.fa -dbtype nucl
 ```
