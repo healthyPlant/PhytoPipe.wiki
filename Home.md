@@ -400,7 +400,7 @@ rm *_taxIDs.txt
 ```
 
 * [Kaiju nr+euk database](http://kaiju.binf.ku.dk/server)
- includes protein sequences from nr: Bacteria, Archaea, Viruses, Fungi and microbial eukaryotes.
+ includes protein sequences from nr: Bacteria, Archaea, Viruses, Fungi and microbial eukaryotes. You can download the pre-built database from the [Kaiju server](https://kaiju.binf.ku.dk/server) or build the newest one by following the below commands.
 ```shell
 DBNAME=[database_dir]/kaiju_db
 mkdir $DBNAME
