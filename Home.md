@@ -296,7 +296,7 @@ monitorPathogen: /path/to/PhytoPipe/db//monitorPathogen.txt"
 control: /path/to/PhytoPipe/db/phi-X174.fasta"
 ```
 
-Here are all databases and the commands to build them.
+Here are all databases and the commands to build them separately.
 * [NCBI blastdb nt database](https://ftp.ncbi.nlm.nih.gov/blast/documents/blastdb.html)
  can be retrieved automatically with update_blastdb.pl, which is part of the BLAST+ suite.
 
