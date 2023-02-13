@@ -33,7 +33,7 @@ sudo bash /path/to/PhytoPipe/scripts/installTools.sh /path/to/softare/folder
 
 **Our PhytoPipe Docker image** is on [Docker hub](https://hub.docker.com/r/xhu556/phytopipe). You can pull it to avoid software installation.
 
-Here are required tools for PhytoPipe.
+Here are required tools for PhytoPipe, you can install them according to your needs.
 * JAVA is required for some programs. If errors occur with open-jdk, please install [Oracle Java](https://www.oracle.com/java/technologies/javase-downloads.html).
 
 * [Conda](https://conda.io/en/latest/index.html)
@@ -270,10 +270,9 @@ This script could take several days to run. Please check nohup log file in your 
 tail nohup.out
 ls -ltr /path/to/my/database
 ```
-If the existing kraken_db or kaiju_db are found, the new folder kraken_db.1 or kaiju_db.1 will be used to build the databases. Since it will take several days to build, please make sure the new database works before you rename them
+If the existing kraken_db are found, the new folder kraken_db.1 will be used to build the databases. Since it will take several days to build, please make sure the new database works before you rename them
 ```shell
 mv /path/to/my/database/kraken_db.1 /path/to/my/database/kraken_db
-mv /path/to/my/database/kaiju_db.1 /path/to/my/database/kaiju_db
 ```
 
 After you finish the database building, please update database paths in config.yaml.
