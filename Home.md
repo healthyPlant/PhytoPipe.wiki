@@ -278,22 +278,22 @@ mv /path/to/my/database/kaiju_db.1 /path/to/my/database/kaiju_db
 
 After you finish the database building, please update database paths in config.yaml.
 ```
-krakenDb: /path/to/my/database/kraken_db"
-kaijuDb: /path/to/my/database/kaiju_db/kaiju_db_nr_euk.fmi"
-blastnDb: /path/to/my/database/ncbi_nt/nt"
-blastxDb: /path/to/my/database/ncbi/nr.dmnd"
-#blastnViralDb: /path/to/my/database/ncbi/refseq_viral_genomic.fa"
-blastnViralDb: /path/to/my/database/ncbi/plantvirus.fa"
-#blastnViralTaxonDb: /path/to/my/database/ncbi/taxonomy/refseq_viral.gb_taxon.txt"
-blastnViralTaxonDb: /path/to/my/database/ncbi/taxonomy/plantvirus.gb_taxon.txt"
-blastxViralDb: /path/to/my/database/ncbi/rvdb.dmnd"
-blastxViralTaxonDb: /path/to/my/database/ncbi/taxonomy/rvdb.gb_taxon.txt"
-euk_rRNA: /path/to/my/database/rRNA/silva-euk_combined_rRNA.fasta"
-taxDb: /path/to/my/database/ncbi/taxonomy"
-microbialTaxon: /path/to/my/database/ncbi/microbial.tids"
-acronymDb: /path/to/PhytoPipe/db/ICTV_virus_acronym2019.txt"
-monitorPathogen: /path/to/PhytoPipe/db//monitorPathogen.txt"
-control: /path/to/PhytoPipe/db/phi-X174.fasta"
+krakenDb: /path/to/my/database/kraken_db
+kaijuDb: /path/to/my/database/kaiju_db/kaiju_db_nr_euk.fmi
+blastnDb: /path/to/my/database/ncbi_nt/nt
+blastxDb: /path/to/my/database/ncbi/nr.dmnd
+#blastnViralDb: /path/to/my/database/ncbi/refseq_viral_genomic.fa
+blastnViralDb: /path/to/my/database/ncbi/plantvirus.fa
+#blastnViralTaxonDb: /path/to/my/database/ncbi/taxonomy/refseq_viral.gb_taxon.txt
+blastnViralTaxonDb: /path/to/my/database/ncbi/taxonomy/plantvirus.gb_taxon.txt
+blastxViralDb: /path/to/my/database/ncbi/rvdb.dmnd
+blastxViralTaxonDb: /path/to/my/database/ncbi/taxonomy/rvdb.gb_taxon.txt
+euk_rRNA: /path/to/my/database/rRNA/silva-euk_combined_rRNA.fasta
+taxDb: /path/to/my/database/ncbi/taxonomy
+microbialTaxon: /path/to/my/database/ncbi/microbial.tids
+acronymDb: /path/to/PhytoPipe/db/ICTV_virus_acronym2019.txt
+monitorPathogen: /path/to/PhytoPipe/db//monitorPathogen.txt
+control: /path/to/PhytoPipe/db/phi-X174.fasta
 ```
 
 Here are all databases and the commands to build them separately.
