@@ -404,7 +404,7 @@ rm *_taxIDs.txt
 DBNAME=[database_dir]/kaiju_db
 mkdir $DBNAME
 cd $DBNAME
-nohup /path/to/software/kaiju/bin/kaiju-makedb -s nr_euk &
+nohup /path/to/software/kaiju/bin/kaiju-makedb -t 16 -s nr_euk &
 ```
 
 * [Viral reference](https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/)
