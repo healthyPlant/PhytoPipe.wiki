@@ -444,7 +444,7 @@ cat silva-euk-* > silva-euk_combined_rRNA.fasta
  can be extracted from [ICTV Virus Metadata Repository (VMR)](https://ictv.global/vmr) file ex. VMR 010820 MSL35.xlsx. Just copy columns "Species" and "Virus name abbreviation(s)" to a text file named "ICTV_virus_acronym.txt". This file is in the db folder now.
 
 * Monitor pathogens
- are your targeted pathogens (for example, PCR and ELISA test). The example file (monitorPathogen.txt) is in phytopipe/db folder now. National priority pest list in [CAPS website](https://caps.ceris.purdue.edu/pest-surveillance-guidelines/priority-pest-list-excel/2023) is included. You can modify this file to meet your needs, then set up it in the config.yaml file.
+ are your targeted pathogens (for example, PCR and ELISA test). The example file (monitorPathogen.txt) is in phytopipe/db folder now. National priority pest list in [CAPS website](https://caps.ceris.purdue.edu/pest-surveillance-guidelines/priority-pest-list-excel/2023) is included. You can modify this file based on your interests, then set it up in config.yaml file.
 ```
 monitorPathogen: /path/to/phytopipe/db/monitorPathogen.txt
 ```
