@@ -72,7 +72,12 @@ $ unzip Trimmomatic-0.39.zip
 #trimmomatic is located in [software_dir]/Trimmomatic-0.39. This path should be in the config.yaml file.
 ```
 
-After the Conda environment is installed, a PhytoPipe environment can be created and activated using the following commands:
+After Conda is installed, a PhytoPipe Conda environment can be created and tools can be installed using the following command:
+```
+conda env create -f /path/to/PhytoPipe/environment.yaml
+```
+
+If the above command gets stuck, you can create a PhytoPipe environment and install tools following the below steps:
 ```shell
 (base)$ conda create -n phytopipe python=3.7
 (base)$ conda activate phytopipe
@@ -291,7 +296,7 @@ euk_rRNA: /path/to/my/database/rRNA/silva-euk_combined_rRNA.fasta
 taxDb: /path/to/my/database/ncbi/taxonomy
 microbialTaxon: /path/to/my/database/ncbi/microbial.tids
 acronymDb: /path/to/PhytoPipe/db/ICTV_virus_acronym2019.txt
-monitorPathogen: /path/to/PhytoPipe/db//monitorPathogen.txt
+monitorPathogen: /path/to/PhytoPipe/db/monitorPathogen.txt
 control: /path/to/PhytoPipe/db/phi-X174.fasta
 ```
 
