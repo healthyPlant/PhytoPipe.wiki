@@ -26,7 +26,7 @@ High speed CPU and multiple cores will allow more operations to be run in parall
 
 
 ## Dependencies
-**We have a script (scripts/installTools.sh) to install all tools on the Ubuntu system**. The sudo user (having root privileges) is required for the installation. 
+**We have a script (scripts/installTools.sh) to install all tools on a Ubuntu system**. The sudo user (having root privileges) is required for the installation. 
 ```
 sudo bash /path/to/PhytoPipe/scripts/installTools.sh /path/to/softare/folder
 ```
@@ -34,15 +34,9 @@ sudo bash /path/to/PhytoPipe/scripts/installTools.sh /path/to/softare/folder
 **Our PhytoPipe Docker image** is on [Docker hub](https://hub.docker.com/r/xhu556/phytopipe). You can pull it to avoid software installation.
 
 Here are required tools for PhytoPipe, you can install them according to your needs.
-* JAVA is required for some programs. If errors occur with open-jdk, please install [Oracle Java](https://www.oracle.com/java/technologies/javase-downloads.html).
+* Python3 is required for PhytoPipe.
 
-* [Conda](https://conda.io/en/latest/index.html)
- can be downloaded as part of the [Anaconda](https://www.anaconda.com/) or the [Miniconda](https://conda.io/en/latest/miniconda.html) platforms (Python 3.7). We recommend installing miniconda3. 
-
-```shell
-$ wget https://repo.anaconda.com/miniconda/Miniconda3-py37_4.12.0-Linux-x86_64.sh
-$ bash Miniconda3-py37_4.12.0-Linux-x86_64.sh
-```
+* JAVA is required for some programs. If errors occur with [open-jdk](https://openjdk.org/), please install [Oracle Java](https://www.oracle.com/java/technologies/javase-downloads.html). Openjdk 11.0.13 is tested on Ubuntu.
 
 * [BBTools](https://jgi.doe.gov/data-and-tools/bbtools/)
  is a suite of fast, multithreaded bioinformatics tools designed for the analysis of DNA and RNA sequence data. Four programs are used in the pipeline:
@@ -55,94 +49,58 @@ $ bash Miniconda3-py37_4.12.0-Linux-x86_64.sh
 
 BBTools can be installed using the following commands.
 ```shell
-$ cd [software_dir]
-$ wget https://sourceforge.net/projects/bbmap/files/BBMap_38.90.tar.gz
-$ tar -xvzf BBMap_38.90.tar.gz
-#export PATH=$PATH:[software_dir]/bbmap
+cd /path/to/software
+wget https://sourceforge.net/projects/bbmap/files/BBMap_39.01.tar.gz
+tar -xvzf BBMap_39.01.tar.gz
 #link files to a bin folder in $PATH
-$ ln -s [software_dir]/bbmap/*.sh ~/bin
+ln -s /path/to/software/bbmap/*.sh ~/bin
 ```
 
 * [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic)
  is a flexible read trimming tool for Illumina NGS data.
 ```shell
-$ cd [software_dir]
-$ wget http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/Trimmomatic-0.39.zip
-$ unzip Trimmomatic-0.39.zip
-#trimmomatic is located in [software_dir]/Trimmomatic-0.39. This path should be in the config.yaml file.
+cd /path/to/software
+wget http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/Trimmomatic-0.39.zip
+unzip Trimmomatic-0.39.zip
+#trimmomatic is located in /path/to/software/Trimmomatic-0.39. This path should be in the config.yaml file.
 ```
-
-After Conda is installed, a PhytoPipe Conda environment can be created and tools can be installed using the following command:
-```
-conda env create -f /path/to/PhytoPipe/environment.yaml
-```
-
-If the above command gets stuck, you can create a PhytoPipe environment and install tools following the below steps:
-```shell
-(base)$ conda create -n phytopipe python=3.7
-(base)$ conda activate phytopipe
-```
-The environment is located in [anaconda3_path]/envs/phytopipe.
 
 * [Snakemake](https://snakemake.readthedocs.io/en/stable/)
  is a text-based workflow system. It is a tool to create reproducible and scalable data analyses. 
-You can install the latest version of snakemake under the PhytoPipe prompt through its [Github page](https://snakemake.readthedocs.io/en/stable/). The snakemake version must be higher than v5.13. 
+You can install the latest version of snakemake (v7.18.0) through its [Github page](https://github.com/snakemake/snakemake). 
 ```shell
-(phytopipe)$ git clone https://github.com/snakemake/snakemake.git
-(phytopipe)$ cd snakemake
-(phytopipe)$ python setup.py install
-(phytopipe)$ snakemake -v
+cd /path/to/software
+git clone https://github.com/snakemake/snakemake.git
+cd snakemake
+python setup.py install
+snakemake -v
 ```
 
-All other dependencies can be installed under the PhytoPipe environment using Conda install or by following the instructions on their website.
-```shell
-conda install -c bioconda fastqc quast multiqc spades trinity jellyfish salmon kraken2 kaiju diamond bwa bcftools samtools bedtools seqtk bowtie2 entrez-direct mummer4
-conda install -c conda-forge biopython parallel
-conda install -c bioconda blast>=2.10.1
-conda install -c bioconda krona
-```
-
-Missing python packages can be installed through pip or conda. Note: using pip to install packages in a conda enviroment could cause some freezing errors.
-```shell
-conda install -c anaconda cython
-conda install -c anaconda pandas
-conda install -c conda-forge matplotlib
-conda install -c bioconda pysam
-```
-
-To quit the PhytoPipe environment, simply run:
-```shell
-conda deactivate
-```
-
-To remove the PhytoPipe environment, simply run:
-```shell
-conda remove --name phytopipe --all
-```
-
-Besides using the Conda install command, dependencies can also be installed using the instructions on their websites and putting the executable in the PATH or creating a symbolic link into ~/bin. For example,
-```shell
-ln -s [blast_path]/blastdbcmd ~/bin/blastdbcmd
-```
-
-#### Here are tools used in PhytoPipe.
 #### QC tools
 * [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
  is a quality control tool for high throughput sequence data.
 ```shell
-conda install -c bioconda fastqc
+cd /path/to/software
+wget https://www.bioinformatics.babraham.ac.uk/projects/fastqc/fastqc_v0.11.9.zip 
+unzip fastqc_v0.11.9.zip
+chmod 755 /path/to/software/FastQC/fastqc 
+ln -s /path/to/software/FastQC/fastqc ~/bin
 ```
 
 * [QUAST](http://quast.sourceforge.net/quast)
  evaluates genome assemblies.
 ```shell
-conda install -c bioconda quast
+cd /path/to/software
+wget https://github.com/ablab/quast/releases/download/quast_5.2.0/quast-5.2.0.tar.gz 
+tar -xvzf quast-5.2.0.tar.gz 
+cd quast-5.2.0
+python setup.py install
 ```
 
 * [Multiqc](https://multiqc.info/)
  is a modular tool to aggregate results from bioinformatics analyses across many samples into a single report.
 ```shell
-conda install -c bioconda multiqc
+pip install multiqc
 ```
 
 #### Assembly tools
@@ -150,22 +108,70 @@ conda install -c bioconda multiqc
 * [SPAdes](https://github.com/ablab/spades)
   (St. Petersburg genome assembler) is an assembly toolkit for bacterial (both single-cell MDA and standard isolates), fungal and other small genomes.
 ```shell
-conda install -c bioconda spades
+cd /path/to/software
+wget http://cab.spbu.ru/files/release3.15.5/SPAdes-3.15.5-Linux.tar.gz
+tar -xzf SPAdes-3.15.5-Linux.tar.gz
+ln -s /path/to/software/SPAdes-3.15.5-Linux/bin/spades.py ~/bin/spades.py
 ```
 
 * [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki)
  assembles transcript sequences from Illumina RNA-Seq data.
-The default assembly tool in the pipeline is Spades. Trinity is optional. 
+
+To install Trinity required [jellyfish](https://github.com/gmarcais/Jellyfish)
 ```shell
-conda install -c bioconda trinity
+cd /path/to/software
+wget https://github.com/gmarcais/Jellyfish/releases/download/v2.3.0/jellyfish-2.3.0.tar.gz
+tar -zxvf jellyfish-2.3.0.tar.gz
+cd jellyfish-2.3.0
+./configure –prefix=/path/to/software/Jellyfish2.3.0
+make
+make install
 ```
-If Jellyfish is missing
+
+To install Trinity required [salmon](https://github.com/COMBINE-lab/salmon)
 ```shell
-conda install -c conda-forge jellyfish
+cd /path/to/software
+wget https://github.com/COMBINE-lab/salmon/releases/download/v1.9.0/salmon-1.9.0_linux_x86_64.tar.gz
+tar -zxvf salmon-1.9.0_linux_x86_64.tar.gz
+ln -s /path/to/software/salmon-1.9.0_linux_x86_64/bin/salmon ~/bin/salmon
 ```
-If Salmon is missing
+
+To install Cmake
 ```shell
-conda install -c bioconda salmon
+cd /path/to/software
+wget https://github.com/Kitware/CMake/releases/download/v3.25.2/cmake-3.25.2-linux-x86_64.tar.gz
+tar -xvzf cmake-3.25.2-linux-x86_64.tar.gz
+cd cmake-3.25.2-linux-x86_64
+sudo ln -s /path/to/software/cmake-3.25.2-linux-x86_64/bin/* ~/.
+```
+
+To install autoconf-2.69, this version is required by Trinity2.15
+```shell
+cd /path/to/software
+wget ftp://ftp.gnu.org/gnu/autoconf/autoconf-2.69.tar.gz 
+tar zxvf autoconf-2.69.tar.gz
+cd autoconf-2.69
+./configure --prefix=/usr/
+make
+sudo make install  #sudo account is required
+```
+
+To install Cython
+```shell
+pip install Cython
+```
+
+To install Trinity
+```shell
+cd /path/to/software
+wget https://github.com/trinityrnaseq/trinityrnaseq/releases/download/Trinity-v2.15.0/trinityrnaseq-v2.15.0.FULL.tar.gz 
+tar -xvzf trinityrnaseq-v2.15.0.FULL.tar.gz
+cd trinityrnaseq-v2.15.0 
+sed -i '2 a #include <string>' trinity-plugins/bamsifter/sift_bam_max_cov.cpp 
+sed -i 's/HTSCODECS_VERSION_TEXT/HTSCODECS_VERSION/' trinity-plugins/bamsifter/htslib/htscodecs/htscodecs/htscodecs.c 
+make && make plugins
+#sudo make install
+sudo ln -s /path/to/software/trinityrnaseq-v2.15.0/bin/* ~/.
 ```
 
 #### Read classification tools
@@ -173,21 +179,38 @@ conda install -c bioconda salmon
  is a taxonomic classification system using exact k-mer matches to achieve high accuracy and fast classification speeds. 
 
 ```shell
-conda install -c bioconda kraken2
+cd /path/to/software
+git clone https://github.com/DerrickWood/kraken2.git
+cd kraken2
+./install_kraken2.sh /path/to/software/kraken2.1.2
+ln -s /path/to/software/kraken2.1.2/kraken2* ~/bin/
+cd ..
+rm -rf kraken2
 ```
 
 * [Kaiju](http://kaiju.binf.ku.dk/)
  is a program for the taxonomic classification of high-throughput sequencing reads. Reads are directly assigned to taxa using the NCBI taxonomy and a reference database of protein sequences from microbial and viral genomes.
 
 ```shell
-conda install -c bioconda kaiju
+cd /path/to/software
+git clone https://github.com/bioinformatics-centre/kaiju.git
+cd kaiju/src
+make
+ln -s cd /path/to/software/kaiju/bin/* ~/bin
 ```
 
 * [Krona](https://github.com/marbl/Krona/wiki)
  allows hierarchical data to be explored with zooming, multi-layered pie charts.
 
 ```shell
-conda install -c bioconda krona
+cd /path/to/software
+wget https://github.com/marbl/Krona/releases/download/v2.8.1/KronaTools-2.8.1.tar
+tar -xvf KronaTools-2.8.1.tar
+cd KronaTools-2.8.1
+./install.pl -prefix=/path/to/software/KronaTools-2.8.1
+ln -s /path/to/software/KronaTools-2.8.1/bin/* ~/bin
+ln -s /path/to/software/KronaTools-2.8.1/updateAccessions.sh ~/bin/updateAccessions.sh
+ln -s /path/to/software/KronaTools-2.8.1/updateTaxonomy.sh ~/bin/updateTaxonomy.sh
 ```
 
 #### Annotation tools
@@ -195,14 +218,22 @@ conda install -c bioconda krona
  finds regions of similarity between biological sequences. 
 
 ```shell
-conda install -c bioconda blast>=2.10
+cd /path/to/software
+wget https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/ncbi-blast-2.13.0+-x64-linux.tar.gz
+tar -xvzf ncbi-blast-2.13.0+-x64-linux.tar.gz
+ln -s /path/to/software/ncbi-blast-2.13.0+/bin/* ~/bin/.
 ```
 
 * [DIAMOND](https://github.com/bbuchfink/diamond)
  is a fast and sensitive protein sequence aligner.
 
 ```shell
-conda install -c bioconda diamond
+cd /path/to/software
+wget https://github.com/bbuchfink/diamond/releases/download/v2.1.1/diamond-linux64.tar.gz
+tar -xvzf diamond-linux64.tar.gz
+mkdir diamond2.1.1
+mv diamond diamond2.1.1/
+ln -s /path/to/software/diamond2.1.1/diamond ~/bin/diamond
 ```
 
 #### Other tools
@@ -210,56 +241,131 @@ conda install -c bioconda diamond
 * [BWA](https://github.com/lh3/bwa)
  is a software package for mapping DNA sequences against a reference genome.
 ```shell
-conda install -c bioconda bwa
+cd /path/to/software
+git clone https://github.com/lh3/bwa.git
+cd bwa 
+make
+sudo ln -s /path/to/software/bwa/bwa ~/bin/bwa
 ```
 
 * [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml)
  is an ultrafast and memory-efficient tool for aligning sequencing reads to reference sequences. 
 The default mapping tool is BWA. Bowtie2 is an optional.
 ```shell
-conda install -c bioconda bowtie2
+cd /path/to/software
+wget https://sourceforge.net/projects/bowtie-bio/files/bowtie2/2.4.2/bowtie2-2.4.2-sra-linux-x86_64.zip
+unzip bowtie2-2.4.2-sra-linux-x86_64.zip
+mv bowtie2-2.4.2-sra-linux-x86_64 bowtie2-2.4.2
+ln -s /path/to/software/bowtie2-2.4.2/bowtie2* ~/bin/.
 ```
 
 * [Biopython](https://biopython.org/)
  is a set of freely available tools for biological computation written in Python.
 ```shell
-conda install -c conda-forge biopython
+pip install biopython
 ```
 
 * [BCFtools](https://github.com/samtools/bcftools)
  is a set of utilities for variant calling and manipulating VCFs and BCFs.
 ```shell
-conda install -c bioconda bcftools
+cd /path/to/software
+wget https://github.com/samtools/bcftools/releases/download/1.16/bcftools-1.16.tar.bz2
+tar -xvjf bcftools-1.16.tar.bz2
+cd bcftools-1.16
+autoheader 
+autoconf -Wno-syntax 
+./configure --prefix=/path/to/software/bcftools1.16
+make 
+make install
+cd ..
+ln -s /path/to/software/bcftools1.16/bin/bcftools ~/bin/bcftools
+rm -rf bcftools-1.16
 ```
 
 * [Samtools](https://github.com/samtools/samtools)
  is a set of utilities for handling SAM, BAM, CRAM.
 ```shell
-conda install -c bioconda samtools
+cd /path/to/software
+wget https://github.com/samtools/samtools/releases/download/1.16.1/samtools-1.16.1.tar.bz2
+tar -xvjf samtools-1.16.1.tar.bz2
+cd samtools-1.16.1
+autoheader 
+autoconf -Wno-syntax 
+./configure --prefix=/path/to/software/samtools1.16.1
+make 
+make install
+cd ..
+ln -s /path/to/software/samtools1.16.1/bin/samtools ~/bin/samtools
+rm -rf samtools-1.16.1
 ```
 
 * [Bedtools](https://bedtools.readthedocs.io/en/latest/)
  is a fast, flexible toolset for genome arithmetic.
 ```shell
-conda install -c bioconda bedtools
+cd /path/to/software
+mkdir bedtools2
+cd bedtools2
+wget https://github.com/arq5x/bedtools2/releases/download/v2.30.0/bedtools.static.binary
+mv bedtools.static.binary bedtools
+chmod a+x bedtools
+cd ..
+ln -s /path/to/software/bedtools2/bedtools ~/bin/bedtools
 ```
 
 * [MUMmer4](https://mummer4.github.io/)
  is a fast and versatile genome alignment system. To use orderOreint.py in Viral-NGS, mummer4 must be installed by conda.
 ```shell
-conda install -c bioconda mummer4
+cd /path/to/software
+wget https://github.com/mummer4/mummer/releases/download/v4.0.0rc1/mummer-4.0.0rc1.tar.gz
+tar -xvzf mummer-4.0.0rc1.tar.gz
+cd mummer-4.0.0rc1
+./configure --prefix=/path/to/software/mummer4.0.0rc1
+make
+make install
+cd ..
+ln -s /path/to/software/mummer4.0.0rc1/bin/* ~/bin/.
+rm -rf mummer-4.0.0rc1
+ldconfig
 ```
 
 * [Seqtk](https://github.com/lh3/seqtk)
  is a fast and lightweight tool for processing sequences in the FASTA or FASTQ format.
 ```shell
-conda install -c bioconda seqtk
+cd /path/to/software
+git clone https://github.com/lh3/seqtk.git
+cd seqtk
+make
+ln -s /path/to/software/seqtk/seqtk ~/bin/seqtk
 ```
 
 * [GNU parallel](https://www.gnu.org/software/parallel/) is a shell tool for executing jobs in parallel using one or more computers.
 ```shell
-conda install -c conda-forge parallel
+cd /path/to/software
+wget http://ftp.gnu.org/gnu/parallel/parallel-latest.tar.bz2
+tar xjf parallel-latest.tar.bz2
+cd parallel-yyyymmdd #parallel-20230122
+./configure --prefix=/path/to/software/parallel
+make
+make install
+cd ..
+ln -s /path/to/software/parallel/parallel ~/bin/parallel
+rm -rf parallel-yyyymmdd #parallel-20230122
 ```
+
+* The NCBI [Entrez Programming Utilities](https://www.ncbi.nlm.nih.gov/books/NBK25500/) 
+are a set of eight server-side programs that provide a stable interface into the Entrez query and database system at the NCBI.
+```shell
+cd /path/to/software
+wget ftp://ftp.ncbi.nlm.nih.gov/entrez/entrezdirect/edirect.tar.gz
+gunzip -c edirect.tar.gz | tar xf -
+cd edirect
+./nquire -dwn ftp.ncbi.nlm.nih.gov entrez/entrezdirect xtract.Linux.gz
+gunzip -f xtract.Linux.gz
+chmod +x xtract.Linux
+cd ..
+find /path/to/software/edirect -type f -executable -exec ln -s {} ~/bin/ \;
+```
+
 * **assembly.py order_and_orient** in Broadinstitute [Viral-NGS](https://github.com/broadinstitute/viral-ngs) is used to generate pseudo-contigs. It is integrated with the pipeline.
 
 * **extract_kraken_reads.py** in [KrakenTools](http://ccb.jhu.edu/software/krakentools) is used to remove host reads (not completely). It is integrated with the pipeline.
