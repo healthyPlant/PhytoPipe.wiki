@@ -17,7 +17,7 @@ Welcome to the PhytoPipe wiki!  Here you will learn to install dependencies, set
 ## System Requirements
 The following minimum specifications for running PhytoPipe:
 ```
-Linux operating system or Mac OS, Windows (Docker only)
+Linux, Mac OS, or Windows(Docker only) operating system
 >=500 GB RAM (Kraken2 requirement, it depends on the Kraken2 database size)
 multiple core CPU (>=32 cores better)
 1TB fast storage (SSD better)
@@ -46,6 +46,19 @@ pip install Cython
 
 * JAVA is required for some programs. If errors occur with [open-jdk](https://openjdk.org/), please install [Oracle Java](https://www.oracle.com/java/technologies/javase-downloads.html). Openjdk 11.0.13 is tested on Ubuntu.
 
+
+* [Snakemake](https://snakemake.readthedocs.io/en/stable/)
+ is a text-based workflow system. It is a tool to create reproducible and scalable data analyses. 
+You can install the latest version of snakemake (v7.18.0) through its [Github page](https://github.com/snakemake/snakemake). 
+```shell
+cd /path/to/software
+git clone https://github.com/snakemake/snakemake.git
+cd snakemake
+python setup.py install
+snakemake -v
+```
+
+#### QC tools
 * [BBTools](https://jgi.doe.gov/data-and-tools/bbtools/)
  is a suite of fast, multithreaded bioinformatics tools designed for the analysis of DNA and RNA sequence data. Four programs are used in the pipeline:
  ```
@@ -73,18 +86,6 @@ unzip Trimmomatic-0.39.zip
 #trimmomatic is located in /path/to/software/Trimmomatic-0.39. This path should be in the config.yaml file.
 ```
 
-* [Snakemake](https://snakemake.readthedocs.io/en/stable/)
- is a text-based workflow system. It is a tool to create reproducible and scalable data analyses. 
-You can install the latest version of snakemake (v7.18.0) through its [Github page](https://github.com/snakemake/snakemake). 
-```shell
-cd /path/to/software
-git clone https://github.com/snakemake/snakemake.git
-cd snakemake
-python setup.py install
-snakemake -v
-```
-
-#### QC tools
 * [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
  is a quality control tool for high throughput sequence data.
 ```shell
@@ -166,7 +167,7 @@ make
 sudo make install  #sudo account is required
 ```
 
-To install Trinity
+To install [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki)
 ```shell
 cd /path/to/software
 wget https://github.com/trinityrnaseq/trinityrnaseq/releases/download/Trinity-v2.15.0/trinityrnaseq-v2.15.0.FULL.tar.gz 
@@ -244,8 +245,7 @@ mv diamond diamond2.1.1/
 ln -s /path/to/software/diamond2.1.1/diamond ~/bin/diamond
 ```
 
-#### Other tools
-
+#### Mapping tools
 * [BWA](https://github.com/lh3/bwa)
  is a software package for mapping DNA sequences against a reference genome.
 ```shell
@@ -301,6 +301,8 @@ ln -s /path/to/software/samtools1.16.1/bin/samtools ~/bin/samtools
 rm -rf samtools-1.16.1
 ```
 
+
+#### Other tools
 * [Bedtools](https://bedtools.readthedocs.io/en/latest/)
  is a fast, flexible toolset for genome arithmetic.
 ```shell
