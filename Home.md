@@ -34,7 +34,15 @@ sudo bash /path/to/PhytoPipe/scripts/installTools.sh /path/to/softare/folder
 **Our PhytoPipe Docker image** is on [Docker hub](https://hub.docker.com/r/xhu556/phytopipe). You can pull it to avoid software installation.
 
 Here are required tools for PhytoPipe, you can install them according to your needs.
-* Python3 is required for PhytoPipe.
+* Python3 is required for PhytoPipe. Python packages can be installed using pip
+```shell
+pip install versioneer
+pip install biopython
+pip install pandas
+pip install pysam
+pip install matplotlib
+pip install Cython
+```
 
 * JAVA is required for some programs. If errors occur with [open-jdk](https://openjdk.org/), please install [Oracle Java](https://www.oracle.com/java/technologies/javase-downloads.html). Openjdk 11.0.13 is tested on Ubuntu.
 
@@ -126,6 +134,8 @@ cd jellyfish-2.3.0
 ./configure –prefix=/path/to/software/Jellyfish2.3.0
 make
 make install
+cd ..
+rm -rf jellyfish-2.3.0
 ```
 
 To install Trinity required [salmon](https://github.com/COMBINE-lab/salmon)
@@ -136,7 +146,7 @@ tar -zxvf salmon-1.9.0_linux_x86_64.tar.gz
 ln -s /path/to/software/salmon-1.9.0_linux_x86_64/bin/salmon ~/bin/salmon
 ```
 
-To install Cmake
+To install [Cmake](https://cmake.org/)
 ```shell
 cd /path/to/software
 wget https://github.com/Kitware/CMake/releases/download/v3.25.2/cmake-3.25.2-linux-x86_64.tar.gz
@@ -156,11 +166,6 @@ make
 sudo make install  #sudo account is required
 ```
 
-To install Cython
-```shell
-pip install Cython
-```
-
 To install Trinity
 ```shell
 cd /path/to/software
@@ -171,7 +176,7 @@ sed -i '2 a #include <string>' trinity-plugins/bamsifter/sift_bam_max_cov.cpp
 sed -i 's/HTSCODECS_VERSION_TEXT/HTSCODECS_VERSION/' trinity-plugins/bamsifter/htslib/htscodecs/htscodecs/htscodecs.c 
 make && make plugins
 #sudo make install
-sudo ln -s /path/to/software/trinityrnaseq-v2.15.0/bin/* ~/.
+ln -s /path/to/software/trinityrnaseq-v2.15.0/bin/* ~/.
 ```
 
 #### Read classification tools
@@ -193,10 +198,13 @@ rm -rf kraken2
 
 ```shell
 cd /path/to/software
-git clone https://github.com/bioinformatics-centre/kaiju.git
-cd kaiju/src
+wget https://github.com/bioinformatics-centre/kaiju/archive/refs/tags/v1.9.2.tar.gz
+tar -xvzf v1.9.2.tar.gz
+rm -rf v1.9.2.tar.gz
+cd kaiju-1.9.2/src
 make
-ln -s cd /path/to/software/kaiju/bin/* ~/bin
+cd ../..
+ln -s /path/to/software/kaiju-1.9.2/bin/* ~/bin
 ```
 
 * [Krona](https://github.com/marbl/Krona/wiki)
@@ -208,7 +216,7 @@ wget https://github.com/marbl/Krona/releases/download/v2.8.1/KronaTools-2.8.1.ta
 tar -xvf KronaTools-2.8.1.tar
 cd KronaTools-2.8.1
 ./install.pl -prefix=/path/to/software/KronaTools-2.8.1
-ln -s /path/to/software/KronaTools-2.8.1/bin/* ~/bin
+ln -s /path/to/software/KronaTools-2.8.1/bin/* ~/bin/.
 ln -s /path/to/software/KronaTools-2.8.1/updateAccessions.sh ~/bin/updateAccessions.sh
 ln -s /path/to/software/KronaTools-2.8.1/updateTaxonomy.sh ~/bin/updateTaxonomy.sh
 ```
@@ -257,12 +265,6 @@ wget https://sourceforge.net/projects/bowtie-bio/files/bowtie2/2.4.2/bowtie2-2.4
 unzip bowtie2-2.4.2-sra-linux-x86_64.zip
 mv bowtie2-2.4.2-sra-linux-x86_64 bowtie2-2.4.2
 ln -s /path/to/software/bowtie2-2.4.2/bowtie2* ~/bin/.
-```
-
-* [Biopython](https://biopython.org/)
- is a set of freely available tools for biological computation written in Python.
-```shell
-pip install biopython
 ```
 
 * [BCFtools](https://github.com/samtools/bcftools)
@@ -372,11 +374,11 @@ find /path/to/software/edirect -type f -executable -exec ln -s {} ~/bin/ \;
 
 
 ## Databases
-**We have a script (scripts/updateDatabase.sh) to install/update all databases**.  Please find the newest RVDB version from [RVDB database, protein version](https://rvdb-prot.pasteur.fr/) and use the absolute path in the command.
+**We have a script (scripts/updateDatabase.sh) to install/update all databases**.  Please find the newest RVDB version from [RVDB database, protein version](https://rvdb-prot.pasteur.fr/) and use the full path in the command.
 ```
 nohup bash /path/to/PhytoPipe/scripts/updateDatabase.sh /path/to/PhytoPipe /path/to/my/database RVDB_version(ex. v25.0) &
 ```
-This script could take several days to run. Please check nohup log file in your running folder for the progress
+This script could take several days to run Kraken2 database building. Please check nohup log file in your running folder for the progress
 ```shell
 tail nohup.out
 ls -ltr /path/to/my/database
@@ -411,8 +413,8 @@ Here are all databases and the commands to build them separately.
  can be retrieved automatically with update_blastdb.pl, which is part of the BLAST+ suite.
 
 ```shell
-mkdir -p [database_dir]/ncbi_nt
-cd [database_dir]/ncbi_nt
+mkdir -p /path/to/my/database/ncbi_nt
+cd /path/to/my/database/ncbi_nt
 update_blastdb.pl --decompress nt
 
 #or directly download nt files, suppose ending number is 82. run the following code
@@ -436,7 +438,7 @@ done
 * [NCBI nr data](https://ftp.ncbi.nlm.nih.gov/blast/documents/blastdb.html)
  can be downloaded from NCBI and made as a [diamond](https://github.com/bbuchfink/diamond/wiki) database format.
 ```shell
-cd [database_dir]
+cd /path/to/my/database/ncbi
 wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/nr.gz
 diamond makedb --in nr.gz -d nr
 ```
@@ -448,16 +450,16 @@ diamond makedb --in nr.gz -d nr
 
 **If your kraken2-build has errors, please try its [Github version](https://github.com/DerrickWood/kraken2).**
 ```shell
-kraken2-build --download-taxonomy --threads 16 --db [database_dir]/kraken_db
-kraken2-build --download-library nt --db [database_dir]/kraken_db
-kraken2-build --build --threads 16 --db [database_dir]/kraken_db
+kraken2-build --download-taxonomy --threads 16 --db /path/to/my/database/kraken_db
+kraken2-build --download-library nt --db /path/to/my/database/kraken_db
+kraken2-build --build --threads 16 --db /path/to/my/database/kraken_db
 ```
 
 **If you have a memory limitation for kraken2, you can try the following methods to reduce the memory usage.**
 
 **The first method**: increasing k-mer length. Run kraken2-build --build with --kmer-len NUM. The default is 35. You may try 37, 39, 41
 ```shell
-kraken2-build --build --threads 16 --kmer-len 39 --db [database_dir]/kraken_db
+kraken2-build --build --threads 16 --kmer-len 39 --db /path/to/my/database/kraken_db
 ```
 
 **The second method**: limiting the database size by --max-db-size 8000000000 (this limits the database to 8GB) 
@@ -470,7 +472,7 @@ Here are some steps.
 
 **step1**. Download taxonomy
 ```shell
-DBNAME=[database_dir]/kraken_db
+DBNAME=/path/to/my/database/kraken_db
 kraken2-build --download-taxonomy --db $DBNAME
 ```
 
@@ -485,7 +487,7 @@ get_species_taxids.sh -t 33090 > plant_taxIDs.txt
 
 **step3**. Extract sequences from NCBI blast nt database
 ```shell
-nt_db=/my/database/ncbi_nt/nt
+nt_db=/path/to/my/database/ncbi_nt/nt
 blastdbcmd -db $nt_db -dbtype nucl -taxidlist bacteria_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > bacteria.fasta
 blastdbcmd -db $nt_db -dbtype nucl -taxidlist fungi_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > fungi.fasta
 blastdbcmd -db $nt_db -dbtype nucl -taxidlist viral_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > viral.fasta
@@ -512,7 +514,7 @@ rm *_taxIDs.txt
 * [Kaiju nr+euk database](http://kaiju.binf.ku.dk/server)
  includes protein sequences from nr: Bacteria, Archaea, Viruses, Fungi and microbial eukaryotes. You can download the pre-built database from the [Kaiju server](https://kaiju.binf.ku.dk/server) or build the newest one by following the below commands.
 ```shell
-DBNAME=[database_dir]/kaiju_db
+DBNAME=/path/to/my/database/kaiju_db
 mkdir $DBNAME
 cd $DBNAME
 nohup /path/to/software/kaiju/bin/kaiju-makedb -t 16 -s nr_euk &
@@ -521,6 +523,8 @@ nohup /path/to/software/kaiju/bin/kaiju-makedb -t 16 -s nr_euk &
 * [Viral reference](https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/)
  can be downloaded from NCBI refseq and made as a blast db. Note: If you want the strain level viruses, please use "blastDbType: 'all' " in config.yml or plant virus database or your own database (see below). 
 ```shell
+cd /path/to/my/database/ncbi
+
 wget -r -nd -np -A '*.genomic.fna.gz' ftp://ftp.ncbi.nlm.nih.gov/refseq/release/viral
 
 zcat viral.*.genomic.fna.gz > refseq_viral_genomic.fa
@@ -531,6 +535,7 @@ makeblastdb -in refseq_viral_genomic.fa -dbtype nucl
 * [Reference Viral Database (RVDB-prot)](https://rvdb-prot.pasteur.fr/)
  were developed by Thomas Bigot in Marc Eloit’s Pathogen Discovery group in collaboration with Center of Bioinformatics, Biostatistics and Integrative Biology (C3BI) at Institut Pasteur, for enhancing virus detection using next-generation sequencing (NGS) technologies. They are based on the [Reference Viral DataBase](https://rvdb.dbi.udel.edu/). Please find the newest version to download.
 ```shell
+cd /path/to/my/database/ncbi
 wget https://rvdb-prot.pasteur.fr/files/U-RVDBv#-prot.fasta.xz  #v25.0
 xz --decompress U-RVDBv#-prot.fasta.xz
 ln -s U-RVDBv#-prot.fasta RVDB.fasta
@@ -540,6 +545,7 @@ diamond makedb --in RVDB.fasta -d rvdb
 * [Eukaryote ribosomal RNA database](https://github.com/biocore/sortmerna/tree/master/data/rRNA_databases)
  can be downloaded from the sortmerna website. Ribosomal RNA removal is implemented in the sample preparation procedure. It's better to remove them in the QC step.
 ```shell
+cd /path/to/my/database/rRNA
 wget https://github.com/biocore/sortmerna/raw/master/data/rRNA_databases/silva-euk-18s-id95.fasta
 wget https://github.com/biocore/sortmerna/raw/master/data/rRNA_databases/silva-euk-28s-id98.fasta
 
@@ -547,10 +553,13 @@ cat silva-euk-* > silva-euk_combined_rRNA.fasta
 ```
 
 * Virus name abbreviation(s)
- can be extracted from [ICTV Virus Metadata Repository (VMR)](https://ictv.global/vmr) file ex. VMR 010820 MSL35.xlsx. Just copy columns "Species" and "Virus name abbreviation(s)" to a text file named "ICTV_virus_acronym.txt". This file is in the db folder now.
+ can be extracted from [ICTV Virus Metadata Repository (VMR)](https://ictv.global/vmr) file ex. VMR 010820 MSL35.xlsx. Just copy columns "Species" and "Virus name abbreviation(s)" to a text file named "ICTV_virus_acronym.txt". This file is in the /path/to/phytopipe/db folder now. You can edit or make your own one and set it up in config.yaml file
+```
+acronymDb: /path/to/phytopipe/db/ICTV_virus_acronym.txt
+```
 
 * Monitor pathogens
- are your targeted pathogens (for example, PCR and ELISA test). The example file (monitorPathogen.txt) is in phytopipe/db folder now. National priority pest list in [CAPS website](https://caps.ceris.purdue.edu/pest-surveillance-guidelines/priority-pest-list-excel/2023) is included. You can modify this file based on your interests, then set it up in config.yaml file.
+ are your targeted pathogens (for example, PCR and ELISA test). The example file (monitorPathogen.txt) is in /path/to/phytopipe/db folder now. National priority pest list in [CAPS website](https://caps.ceris.purdue.edu/pest-surveillance-guidelines/priority-pest-list-excel/2023) is included. You can modify this file based on your interests, then set it up in config.yaml file.
 ```
 monitorPathogen: /path/to/phytopipe/db/monitorPathogen.txt
 ```
@@ -569,8 +578,8 @@ find [your Krona folder or conda folder] -name updateAccessions.sh
 
 Download NCBI taxonomy and generate RVDB and viral reference taxon files.
 ```shell
-mkdir -p [database_dir]/taxonomy
-cd [database_dir]/taxonomy
+mkdir -p /path/to/my/database/ncbi/taxonomy
+cd /path/to/my/database/ncbi/taxonomy
 wget https://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz
 tar -xvzf taxdump.tar.gz
 
@@ -606,6 +615,7 @@ rm -f refseq_viral_genomic.kaiju.out
 Blastn against NCBI nt is slow. Shrinking database to microbial(bacteria, fungi) and viruses can speed up blastn.
 Get microbial taxon id using get_species_taxids.sh in [entrez-direct](https://anaconda.org/bioconda/entrez-direct).
 ```shell
+cd /path/to/my/database/ncbi
 get_species_taxids.sh -t 2 > bacteria.tids
 get_species_taxids.sh -t 10239 > viruses.tids
 get_species_taxids.sh -t 4751 > fungi.tids
@@ -613,7 +623,7 @@ get_species_taxids.sh -t 4762 > oomycetes.tids
 cat fungi.tids bacteria.tids viruses.tids oomycetes.tids > microbial.tids
 
 #please add microbial.tids in the config.yaml file
-#microbialTaxon: /path/to/database/microbial.tids
+#microbialTaxon: /path/to/my/database/ncbi/microbial.tids
 ```
 
 * [Plant Viral Database (VirusDetect)](http://virusdetect.feilab.net/cgi-bin/virusdetect/index.cgi) were collected by Cornell University. They can be downloaded from their [ftp server](http://bioinfo.bti.cornell.edu/ftp/program/VirusDetect/virus_database/). The script createPlantViralDb.py can convert VirusDetect database to the PhytoPipe required format.
@@ -631,16 +641,16 @@ blastxViralDb: /path/to/database/directory/vrl_Plants_248_U95_prot.dmnd
 blastxViralTaxonDb: /path/to/database/directory/taxonomy/vrl_Plants_248_U95_prot.gb_taxon.txt
 ```
 
-* **Custom blastn database.** Except viral reference database and VirusDetect plant virus database, you can build your own virus database. We collected **4989 plant viruses** in the [NCBI taxonomy](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi). You can modify the file db/plantvirus_taxon.txt to fit your needs and add suspicious virus sequence accession numbers in the file db/unwantedSeqId.txt, and then build your custom database using the following codes (phytopipipe/scripts/buildBlastnDb.sh).
+* **Custom blastn database.** Except viral reference database and VirusDetect plant virus database, you can build your own virus database. We collected **4989 plant viruses** in the [NCBI taxonomy](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi). You can modify the file [PhytoPipe]/db/plantvirus_taxon.txt to fit your needs and add suspicious virus sequence accession numbers in the file db/unwantedSeqId.txt (they will be excluded), and then build your custom database using the following codes or our script [PhytoPipe]/scripts/buildBlastnDb.sh.
 ```shell
 #input files
 taxonFile=/path/to/phytopipe/db/plantvirus_taxon.txt
 excludeSeqId=/path/to/phytopipe/db/unwantedSeqId.txt
-nt_db=/my/database/ncbi_nt/nt
-taxonomy_db=/my/database/taxonomy
+nt_db=/path/to/my/database/ncbi_nt/nt
+taxonomy_db=/path/to/my/database/ncbi/taxonomy
 
 #go to work directory
-cd /my/database/ncbi
+cd /path/to/my/database/ncbi
 
 #get virus taxon id
 cut -f1 $taxonFile | sed '/TaxonId/d'> $taxonomy_db/taxIDs
@@ -672,8 +682,8 @@ rm -f $taxonomy_db/kaiju.out
 ```
 Please use the above plant virus databases to replace Viral reference in config.yaml if you prefer your own plant viruses:
 ```
-blastnViralDb: /my/database/ncbi/plantvirus.fasta
-blastnViralTaxonDb: /my/database/taxonomy/plantvirus.gb_taxon.txt
+blastnViralDb: /path/to/my/database/ncbi/plantvirus.fasta
+blastnViralTaxonDb: /path/to/my/database/ncbi/taxonomy/plantvirus.gb_taxon.txt
 ```
 
 **Important: please frequently update databases to the latest version and use the same taxonomy database. It's better to run all update in the same day.**
@@ -683,38 +693,130 @@ blastnViralTaxonDb: /my/database/taxonomy/plantvirus.gb_taxon.txt
 To run the snakemake pipeline, you need to modify the config file config.yaml containing information on parameters for the analysis in yaml-format. 
 The required keys/value pairs are: 
 ```
-seq_type: 'se'  #'se' for single-read, 'pe' for paired-end read  
-strand1: ''  #'' for single-read file name without R1, 'R1' for single-read or paired-end read file name end with R1 or R1_001
-strand2: 'R2'  #for pair-end file end with R2 or R2_001, keep it even for single-read
+#For single-read file, please uncomment the following three lines
+#seq_type: 'se'  #'se' for single-readd, 'pe' for paired-end  
+#strand1: ''  #'' for single-read file name without R1, 'R1' for single-read file name end with R1 or R1_001
+#strand2: 'R2'  # keep it even no pair R2 file
 
-input_format: 'fastq.gz' #can be 'fq.gz', but must be gz file
+#For paired-end file, please comment the above three lines for single-read files
+seq_type: 'pe'  #'se' for single-read, 'pe' for paired-end  
+strand1: 'R1'  # for pair-end file name with R1 and R2 or R1_001 and R2_001
+strand2: 'R2'   #for R2 or R2_001
 
-#trimmomatic and its adapters
-trimmomatic: /path/to/softare/Trimmomatic-0.39/trimmomatic-0.39.jar
-adapters: /path/to/softare/Trimmomatic-0.39/adapters/TruSeq3-SE.fa
+#here is your fastq file extension
+input_format: 'fastq.gz'  #read file format. 'fq.gz' is an option 
 
-#databases
-control: /path/to/database/phi-X174.fasta #change to any control fasta sequence. If no control, please use phi-X174.fasta.
-krakenDb: /path/to/database/kraken_db
-kaijuDb: /path/to/database/kaiju_db/kaiju_db_nr_euk.fmi
-blastnDb: /path/to/database/ncbi_nt/nt
-blastxDb: /path/to/database/nr.dmnd
-blastnViralDb: /path/to/database/refseq_viral_genomic.fa
-blastnViralTaxonDb: /path/to/database/taxonomy/refseq_viral.gb_taxon.txt
-blastxViralDb: /path/to/database/rvdb.dmnd
-blastxViralTaxonDb: /path/to/database/taxonomy/rvdb.gb_taxon.txt
-euk_rRNA: /path/to/database/silva-euk_combined_rRNA.fasta
-taxDb: /path/to/database/taxonomy
-acronymDb: /path/to/database/ICTV_virus_acronym.txt
-microbialTaxon: /path/to/database/microbial.tids
-monitorPathogen: /path/to/PhytoPipe/db/monitorPathogen.txt
+##number of computer cores or threads
+number_of_threads: 16 
+
+#please check wiki to see how to build the databases
+#kraken2 database folder
+krakenDb: /path/to/my/database/ncbi/kraken_db
+#kaiju database file
+kaijuDb: /path/to/my/database/kaiju_db/kaiju_db_nr_euk.fmi
+#NCBI blastn nt database downloaded from NCBI
+blastnDb: /path/to/my/database/ncbi_nt/nt
+#NCBI nr database made by Diamond
+blastxDb: /path/to/my/database/ncbi/nr.dmnd
+#RVDB viral protein database made by Diamond
+blastxViralDb: /path/to/my/database/ncbi/rvdb.dmnd
+#RVDB viral protein sequences taxonomy information
+blastxViralTaxonDb: /path/to/my/database/ncbi/taxonomy/rvdb.gb_taxon.txt
+#SILVA 18S and 28S Eukaryote ribosomal RNA database
+euk_rRNA: /path/to/my/database/rRNA/silva-euk_combined_rRNA.fasta
+#NCBI taxonomy database
+taxDb: /path/to/my/database/ncbi/taxonomy
+#microbial taxon ids
+microbialTaxon: /path/to/my/database/ncbi/microbial.tids
+
+#you have three options to choose viral blastn database, if you use one, please comment the other ones
+#First: plant virus database made by us or you, it's good for the strain level viruses
+blastnViralDb: /path/to/my/database/ncbi/plantvirus.fa
+#viral reference taxonomy onformation
+blastnViralTaxonDb: /path/to/my/database/ncbi/taxonomy/plantvirus.gb_taxon.txt
+
+#Second: viral reference database
+#blastnViralDb: /path/to/my/database/ncbi/refseq_viral_genomic.fa
+#blastnViralTaxonDb: /path/to/my/database/ncbi/taxonomy/refseq_viral.gb_taxon.txt
+
+#third: VirusDetect plant viruses
+#blastnViralDb: /path/to/database/directory/vrl_Plants_248_U95_annotated.fasta
+#blastnViralTaxonDb: /path/to/database/directory/vrl_Plants_248_U95.gb_taxon.txt
+#blastxViralDb: /path/to/database/directory/vrl_Plants_248_U95_prot.dmnd
+#blastxViralTaxonDb: /path/to/database/directory/taxonomy/vrl_Plants_248_U95_prot.gb_taxon.txt
+
+#spike-in or contorl's sequence file 
+control: /path/to/phytopipe/db/phi-X174.fasta
+
+#Virus acronym from ICTV
+acronymDb: /path/to/phytopipe/db/ICTV_virus_acronym.txt
+
+#your monitored pathogens, if you don't have them, leave the file empty
+#the file is a tab delimited
+#column titles are:TaxonId Species
+#each line have a taxonomy ID and species name
+monitorPathogen: /path/to/phytopipe/db/monitorPathogen.txt
+
+#Blast database type
+#'virus' is for blasting against RVDB and viral references.
+#'all' is for blasting NCBI nt and nr. It could take a long time to finish
+blastDbType: virus # or 'all' 
+
+#Blast E-value cutoff 
+blastEvalue: 1e-10
+
+#reads used for assembly or mapping to a reference
+#'trimmed' is for all trimmed reads including host reads
+#'clean' is for all possible pathogen reads. host reads are supposed to be removed
+mapReadType: 'clean' #'trimmed'
+
+#trimmomatic, its adapters and parameters
+trimmomatic: /path/to/software/Trimmomatic-0.39/trimmomatic-0.39.jar
+adapters: /path/to/software/Trimmomatic-0.39/adapters/TruSeq3-SE.fa
+trimmomatic_param: " LEADING:3 TRAILING:3 SLIDINGWINDOW:4:20 MINLEN:36 "
+
+#de novo genome assembly tool
+#'Trinity' or 'Spades'
+assembler: Trinity # 'Spades'
+#Spades parameters. Different kmers (k) may generate different results. 
+spades_param: " --only-assembler --phred-offset 33 -k 21,51,71,91 "
+
+#mapping tool
+#'bwa' or 'bowtie'
+mappingTool: bwa # 'bowtie2'
+#mapping tool parameters
+bwa_param: " -B 4 "  #default bwa setting #" -k 12 -A 1 -B 3 -O 1 -E 1 " #bwa loose mapping; 
+bowtie2_param: " --very-sensitive-local -k 100 --score-min L,20,1.0 " #bowtie2 sensitive mapping; " --mp 20  --score-min L,-0.1,-0.1 " #bowtie2 very stringent mapping
+
+#clumpify parameters
+clumpify_param: "dedupe=t subs=0 passes=2 " #dupedist=40 optical=t # These parameters identify reads as duplicated only if they are an exact match (i.e., no substitution allowed).
+
+#gobal variables, please do not change
+#they can be changed in the command line
+fastqDir: ""
+flowCellDir: ""
+workDir: ""
+samples: ""
+
+run_info:
+  raw: raw                                #raw fastq file directoy
+  log: logs                               #log files diretory
+  qc: qc                                  #fastqc and multiqc directory
+  trim: trimmed                           #trimmed directory
+  clean: cleaned                          #clean reads after host, control ex. Phx174, duplicates removal
+  assemble: assembly                      #assemble directory
+  classify: classification                #read classification directory
+  annotate: annotation                    #blast annotation directory  
+  map: mapping                            #mapping reads directory   
+  report: report                          #report directory    
+  novel: novelVirus                       #novelVirus directory      
 ```
 
 ## Run PhytoPipe
 
 Download PhytoPipe from github
 ```shell
-cd [software_dir]
+cd /path/to/software
 git clone https://github.com/healthyPlant/PhytoPipe.git
 ```
 
@@ -737,27 +839,32 @@ sampleName_1.fq.gz, sampleName_2.fq.gz
 
 **Important: Please do not mix paired-end and single read files in the same fastq folder.**
 
-After setting all necessary paths in the config file, PhytoPipe can be run as the input as a fastq folder (contains fastq.gz files) or an Illumina run folder.
+After setting up sequence file type and database paths in config.yaml file, PhytoPipe can be run as the input as a fastq folder (contains fastq.gz files) or an Illumina run folder.
 
 **Important:** For workDir and fastqDir paths, full paths must be used.
 
 For a fastq folder input:
 ```shell
-conda activate PhytoPipe
-snakemake  --configfile /path/to/PhytoPipe/config.yaml -s /path/to/PhytoPipe/Snakefile --config workDir=/path/to/output/folder fastqDir=/path/to/input/fastq/folder --cores [number of cores ex. 32]
+snakemake  --configfile /path/to/software/PhytoPipe/config.yaml -s /path/to/software/PhytoPipe/Snakefile --config workDir=/path/to/output/folder fastqDir=/path/to/input/fastq/folder --cores [number of cores ex. 32]
 ```
 
 For a raw Illumina run folder input:
 ```shell
-conda activate PhytoPipe
-snakemake  --configfile /path/to/PhytoPipe/config.yaml -s /path/to/PhytoPipe/Snakefile --config workDir=/path/to/output/folder flowCellDir=/path/to/Illumina/run --cores [number of cores ex. 32]
+snakemake  --configfile /path/to/software/PhytoPipe/config.yaml -s /path/to/software/PhytoPipe/Snakefile --config workDir=/path/to/output/folder flowCellDir=/path/to/Illumina/run --cores [number of cores ex. 32]
 #Note: Illumina bcl2fastq must be installed and in $PATH for convert Binary Base Call (BCL) files to fastq files.
 ```
 
 ## Test installation
-The Illumina sequencing data (GenBank BioProject PRJNA562540) published by [Wright et al., 2020](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0227669) can be used to test. They can be downloaded using fastq-dump in the NCBI tool [sratoolkit](https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/).
+You can just test the virus detection by following our [test notebook](test/quick_test.ipynb). It could be done in a few hours. 
+
+If you're interested in bacteria, fungi and viruses, you can use the Illumina sequencing data (GenBank BioProject PRJNA562540) published by [Wright et al., 2020](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0227669) to test. They can be downloaded using fastq-dump in the NCBI tool [sratoolkit](https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/).
 ```shell
-cd mydata
+#make a work directory
+myworkdir=/my/phytopipe/test
+mkdir -p $myworkdir/raw
+
+#download files from NCBI and put all fastq.gz files in $myworkdir/raw folder
+cd $myworkdir/raw
 fastq-dump --split-files --defline-seq '@$ac:$sl:$si:$sn:$si $ri:N:0:$sg' --defline-qual '+'  --gzip SRX6762507
 fastq-dump --split-files --defline-seq '@$ac:$sl:$si:$sn:$si $ri:N:0:$sg' --defline-qual '+'  --gzip SRX6762511
 
@@ -767,15 +874,29 @@ mv SRX6762507_2.fastq.gz SRX6762507_R2.fastq.gz
 mv SRX6762511_1.fastq.gz SRX6762511_R1.fastq.gz
 mv SRX6762511_2.fastq.gz SRX6762511_R2.fastq.gz
 
-#modify config file: /path/to/PhytoPipe/config.yaml
+ls -al $myworkdir/raw
+#you should see four fastq.gz files
+
+#modify the config file: /path/to/software/PhytoPipe/config.yaml
+nano /path/to/software/PhytoPipe/config.yaml
+
+#change the following lines
 seq_type: 'pe'  
 strand1: 'R1'  
 strand2: 'R2'  
 
+#Blast database type
+blastDbType: 'all' 
+
 #run PhytoPipe
-conda activate phytopipe
-nohup snakemake  --configfile /path/to/PhytoPipe/config.yaml -s /path/to/PhytoPipe/Snakefile --config workDir=/path/to/test fastqDir=/path/to/mydata --cores 32 &
-# The result is in the folder /path/to/test. The summary files are in the folder /path/to/test/report.
+#first dry-run
+snakemake  --configfile /path/to/software/PhytoPipe/config.yaml -s /path/to/software/PhytoPipe/Snakefile --config workDir=$myworkdir --cores 32 -n
+#if no errors in the above dry-run, then
+nohup snakemake  --configfile /path/to/software/PhytoPipe/config.yaml -s /path/to/software/PhytoPipe/Snakefile --config workDir=$myworkdir --cores 32 &
+# It could take several days to run since blastn against NCBI nt is so slow. The result is in the folder /my/phytopipe/test. The report files are in the folder /my/phytopipe/test/report.
+
+#you can check the progress by viewing nohup.log file
+tail nohup.log
 ```
 
 The example report files are in [the test_report folder](https://github.com/healthyPlant/PhytoPipe/tree/main/doc/test_report.zip). Please download them and view.
