@@ -33,7 +33,7 @@ sudo bash /path/to/PhytoPipe/scripts/installTools.sh /path/to/softare
 
 **Our PhytoPipe Docker image** is on [Docker hub](https://hub.docker.com/r/xhu556/phytopipe). You can pull it to avoid software installation.
 
-***Here are required tools for PhytoPipe, you can install them according to your needs.***
+==Here are required tools for PhytoPipe, you can install them according to your needs.==
 * Python3 is required for PhytoPipe. Python packages can be installed using pip
 ```shell
 pip install versioneer
@@ -410,7 +410,7 @@ monitorPathogen: /path/to/PhytoPipe/db/monitorPathogen.txt
 control: /path/to/PhytoPipe/db/phi-X174.fasta
 ```
 
-***Here are all databases and the commands to build them separately.***
+==Here are all databases and the commands to build them separately.==
 * [NCBI blastdb nt database](https://ftp.ncbi.nlm.nih.gov/blast/documents/blastdb.html)
  can be retrieved automatically with update_blastdb.pl, which is part of the BLAST+ suite.
 
