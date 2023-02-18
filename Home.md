@@ -855,7 +855,7 @@ snakemake  --configfile /path/to/software/PhytoPipe/config.yaml -s /path/to/soft
 ```
 
 ## Test installation
-You can just test the virus detection by following our [test notebook](test/quick_test.ipynb). It could be done in a few hours. 
+You can just test the virus detection by following our [test notebook](https://github.com/healthyPlant/PhytoPipe/blob/main/test/quick_test.ipynb). It could be done in a few hours. 
 
 If you're interested in bacteria, fungi and viruses, you can use the Illumina sequencing data (GenBank BioProject PRJNA562540) published by [Wright et al., 2020](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0227669) to test. They can be downloaded using fastq-dump in the NCBI tool [sratoolkit](https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/).
 ```shell
