@@ -898,7 +898,7 @@ nohup snakemake  --configfile /path/to/software/PhytoPipe/config.yaml -s /path/t
 # It could take several days to run since blastn against NCBI nt is so slow. The result is in the folder /my/phytopipe/test. The report files are in the folder /my/phytopipe/test/report.
 
 #you can check the progress by viewing nohup.log file
-tail nohup.log
+tail nohup.out
 ```
 
 The example report files are in [the test_report folder](https://github.com/healthyPlant/PhytoPipe/tree/main/doc/test_report.zip). Please download them and view.
