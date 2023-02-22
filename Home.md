@@ -67,6 +67,7 @@ snakemake -v
   clumpify.sh is used for removing duplicate reads.
   bbsplit.sh is used for removing control ex. Phix174 reads.
   reformat.sh is used for selecting >200bp contigs.
+  filterbyname.sh is used for filtering sequences by id
 ```
 
 BBTools can be installed using the following commands.
