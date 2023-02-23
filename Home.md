@@ -1027,7 +1027,7 @@ bowtieOption=" --very-sensitive-local -k 100 --score-min L,20,1.0 " #mapping rea
 ```
 
 #### <a name="monitor"></a>4. How to find my monitored pathogens?
-The monitored pathogens can be found in Kraken2 and Kaiju read classification results in report.html. Please be cautious about the results with low reads support since low reads support means high false positives. PCR validation is needed for these viruses.  
+The monitored pathogens can be found in Kraken2 and Kaiju read classification results in report.html. Please be cautious about the results with low reads support since low reads support means high false positives. PCR validation is needed for these pathogens.  
 
 #### <a name="bacteria"></a>5. How to find bacteria and fungus?
 The identified bacteria and fungi can be viewed in the Kraken2 and Kaiju Krona pie chart in report.html. If you want their sequences, please setup blastDbTye as 'all' in config.yaml. 
