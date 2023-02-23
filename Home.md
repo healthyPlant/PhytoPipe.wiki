@@ -977,9 +977,11 @@ The main report (report.txt and report.html) summarizes viruses at the species l
 3. [How to map reads to a reference genome?](#map)
 4. [How to find my monitored pathogens?](#monitor)
 5. [How to find bacteria and fungus?](#bacteria)
+6. [What's the difference between contig and consensus in report.txt?](#sequence)
+7. [How to choose viral databases?](#database)
 
 #### <a name="novel"></a>1. How to discover a novel virus?
-If BlastType is contig.blastn or contig.blastx in report.txt, the virus is possible novel. The mapping graph can be viewed in the tag "Map reads to contigs" in report.html. The mapped read number to a known reference is very low (could be 0) in report.txt, but the one to the contig is high in report.html. The novel virus could be missed in report.txt if you built databases with different version of taxonomy databases. In this circumstance, you can see a virus with high reads (>500) in the Kaiju report, but not in the Kraken2 report. Then you can check sample.blast.nx.txt to find novel contigs and further check the domains using [NCBI Conserved Domain Search](https://www.ncbi.nlm.nih.gov/Structure/cdd/wrpsb.cgi) or [InterPro](https://www.ebi.ac.uk/interpro/search/sequence/) or other tools.
+If BlastType is contig.blastx in report.txt, the virus is possible novel. The mapping graph can be viewed in the tag "Map reads to contigs" in report.html. The mapped read number to a known reference is very low (could be 0) in report.txt, but the one to the contig is high in report.html. The novel virus could be missed in report.txt if you built databases with different version of taxonomy databases. In this circumstance, you can see a virus with high reads (>500) in the Kaiju report, but not in the Kraken2 report. Then you can check sample.blast.nx.txt to find novel contigs and further check the domains using [NCBI Conserved Domain Search](https://www.ncbi.nlm.nih.gov/Structure/cdd/wrpsb.cgi) or [InterPro](https://www.ebi.ac.uk/interpro/search/sequence/) or other tools.
  
 The pipeline uses two criteria to identify a novel virus.
 ```
@@ -1031,3 +1033,9 @@ The monitored pathogens can be found in Kraken2 and Kaiju read classification re
 The identified bacteria and fungi can be viewed in the Kraken2 and Kaiju Krona pie chart in report.html. If you want their sequences, please setup blastDbTye as 'all' in config.yaml. 
 
 The result files sample.blastnt.txt and sample.blastnr.txt in the annotation folder having all contig annotations. The file sample.blastnt.txt is integrated NCBI blast nt and Kraken2 pathogen results. The file sample.blastnr.txt is integrated NCBI blast nr and Kaiju tables. Simply sorting the read number from Kraken2 or Kaiju in the file, you can see the possible bacteria or fungi in the sample. The file sample.blastnt.summary.txt summarizes read number and contig number for each taxon id at the nucleotide level. Since most bacterial and fungal sequences are rRNAs, you can get more accurate taxon information in this file. The file sample.blastnr.summary.txt summarizes read number and contig number for each taxon id at the protien level. This file is good for novel pathogen discovery.    
+
+#### <a name="sequence"></a>6. What's the difference between contig and consensus in report.txt?
+A contig is from de novo assembly or a pseudocontig from order_and_orient using MUMmer4 in Broadinstitute [Viral-NGS](https://github.com/broadinstitute/viral-ngs). A consensus sequence is from mapping reads to a reference. The pipeline compare two sequences for the same reference, if the contig length is longer than the consensus sequence length (without N) 90%, the contig is reported. Otherwise the consensus is reported, which is for viruses have several short contigs. You can get all contigs and their annotations from sample.blastnx.txt or sample.blastnt.txt and sample.blastnr.txt if you setup "blastDbType: 'all' " in config.yaml.
+
+#### <a name="database"></a>6. How to choose viral databases?
+If you want to know what's viruses in the sample, please use NCBI viral reference sequences (refseq_viral_genomic.fa). If you want to know different viral strains, please use VirusDetect plant virus database (ex. vrl_Plants_248_U95*) or our plant virus database plantvirus.fa or your own database.
