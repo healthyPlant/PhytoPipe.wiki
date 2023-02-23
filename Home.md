@@ -180,8 +180,8 @@ cd trinityrnaseq-v2.15.0
 sed -i '2 a #include <string>' trinity-plugins/bamsifter/sift_bam_max_cov.cpp 
 sed -i 's/HTSCODECS_VERSION_TEXT/HTSCODECS_VERSION/' trinity-plugins/bamsifter/htslib/htscodecs/htscodecs/htscodecs.c 
 make && make plugins
-#sudo make install
-ln -s /path/to/software/trinityrnaseq-v2.15.0/bin/* ~/.
+#sudo make install  #for sudo user to install executable files under /usr/local/bin
+ln -s /path/to/software/trinityrnaseq-v2.15.0/bin/* ~/.   #setup softlinks in user bin
 ```
 
 #### Read classification tools
