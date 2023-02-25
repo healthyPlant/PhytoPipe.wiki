@@ -455,7 +455,7 @@ diamond makedb --in nr.gz -d nr
 
 **While updating kraken_db, please use a different folder, ex. [database_dir]/kraken_db1, in case of a failure. When the new database is built, you can replace the old one.**
 
-**If your kraken2-build has errors, please try its [Github version](https://github.com/DerrickWood/kraken2):**
+**Please use [kraken2 Github version](https://github.com/DerrickWood/kraken2). If the step "kraken2-build --build" is stuck, please try [v2.0.8-beta](https://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads) to run this step**
 ```shell
 kraken2-build --download-taxonomy --threads 16 --db /path/to/my/database/kraken_db
 kraken2-build --download-library nt --db /path/to/my/database/kraken_db
@@ -516,6 +516,11 @@ rm viral.fasta
 rm fungi.fasta
 rm bacteria.fasta
 rm *_taxIDs.txt
+```
+
+**step6**. Build the database
+```shell
+kraken2-build --build --threads 16 --db $DBNAME
 ```
 
 * [Kaiju nr+euk database](http://kaiju.binf.ku.dk/server)
