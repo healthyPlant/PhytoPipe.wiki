@@ -31,7 +31,7 @@ High speed CPU and multiple cores will allow more operations to be run in parall
 sudo bash /path/to/PhytoPipe/scripts/installTools.sh /path/to/software
 ```
 
-**Our PhytoPipe Docker image** is on [Docker hub](https://hub.docker.com/r/xhu556/phytopipe). You can pull it to avoid manually installing software.
+**Our PhytoPipe Docker image** is on [Docker hub](https://hub.docker.com/r/healthyplant/phytopipe). You can pull it to avoid manually installing software.
 
 ---
 Below are the required tools for PhytoPipe, you can install them according to your needs.
