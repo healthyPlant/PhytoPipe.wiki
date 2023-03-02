@@ -26,7 +26,8 @@ High speed CPU and multiple cores will allow more operations to be run in parall
 
 
 ## Dependencies
-**We have a script (scripts/installTools.sh) to install all tools on a Ubuntu system**. The sudo user (having root privileges) is required for the installation. 
+**We have a script (scripts/installTools.sh) to install all tools on an Ubuntu system**. The sudo user (having root privileges) is required for the installation. For other Linux or Mac systems, please install compiling required libraries and comment these libraries in installTools.sh, then run
+
 ```
 sudo bash /path/to/PhytoPipe/scripts/installTools.sh /path/to/software
 ```
