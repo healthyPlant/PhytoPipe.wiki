@@ -533,6 +533,18 @@ cd $DBNAME
 nohup /path/to/software/kaiju/bin/kaiju-makedb -t 16 -s nr_euk &
 ```
 
+If you're just interested in viruses and your computer memory is small (<300G), you can download the RVDB database from [Kaiju server](https://kaiju.binf.ku.dk/server)
+```shell
+cd $DBNAME
+wget https://kaiju.binf.ku.dk/database/kaiju_db_rvdb_2022-04-07.tgz
+tar -xvzf kaiju_db_rvdb_2022-04-07.tgz
+```
+You also need to set up new kaijuDb up in config.yaml file.
+```
+#kaiju database file
+kaijuDb: /path/to/my/database/kaiju_db/kaiju_db_rvdb.fmi
+```
+
 * [Viral reference](https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/)
  can be downloaded from NCBI refseq and made into a blast db. Note: If you want the strain level viruses, please use "blastDbType: 'all' " in config.yml or plant virus database or your own database (see below). 
 ```shell
