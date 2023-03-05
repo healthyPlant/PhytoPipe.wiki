@@ -34,6 +34,36 @@ sudo bash /path/to/PhytoPipe/scripts/installTools.sh /path/to/software
 
 **Our PhytoPipe Docker image** is on [Docker hub](https://hub.docker.com/r/healthyplant/phytopipe). You can pull it to avoid manually installing software.
 
+If you'd like to run PhytoPipe in a [Conda](https://www.anaconda.com/products/distribution) environment. [Miniconda](https://docs.conda.io/en/latest/miniconda.html) and [Mamba](https://mamba.readthedocs.io/en/latest/installation.html) are recommended. You can use the file environment.yml to create the PhytoPipe environment. Since Kraken2.1.2 can't be installed by conda, please check the Kraken2 installation below to follow. Here are commands to create the environment. Suppose you're in a conda base environment now.
+```shell
+#install Mamba
+conda install -c conda-forge mamba
+
+#create the environment with independencies:
+mamba env create -f /path/to/PhytoPipe/environment.yml
+
+# activate the environment:
+conda activate phytopipe
+
+#to quit the Phytopipe environment:
+#conda deactivate phytopipe
+
+#to remove PhytoPipe
+#conda env remove --name phytopipe
+
+#your Krona is installed in [miniconda3 folder]/envs/phytopipe/opt/krona, set up softlinks for updateAccessions.sh and updateTaxonomy.sh
+ln -s [miniconda3 folder]/envs/phytopipe/opt/krona/updateAccessions.sh ~/bin/updateAccessions.sh
+ln -s [miniconda3 folder]/envs/phytopipe/opt/krona/updateTaxonomy.sh ~/bin/updateTaxonomy.sh
+
+#update Krona taxonomy
+updateTaxonomy.sh
+updateAccessions.sh
+
+#Install Kraken2.1.1
+#see below
+```
+
+
 ---
 Below are the required tools for PhytoPipe, you can install them according to your needs.
 
