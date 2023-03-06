@@ -415,7 +415,7 @@ find /path/to/software/edirect -type f -executable -exec ln -s {} ~/bin/ \;
 
 
 ## Databases
-**We have a script (scripts/updateDatabase.sh) to install/update all databases**.  Please find and download the newest RVDB version from [RVDB database, protein version](https://rvdb-prot.pasteur.fr/) and use the full path in the command.
+**We have a script (scripts/updateDatabase.sh) to install/update all databases**.  Please find the newest RVDB version from [RVDB database, protein version](https://rvdb-prot.pasteur.fr/) and use the full paths in the following command.
 ```
 nohup bash /path/to/PhytoPipe/scripts/updateDatabase.sh /path/to/PhytoPipe /path/to/my/database RVDB_version(ex. v25.0) &
 ```
