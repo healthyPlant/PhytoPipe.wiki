@@ -34,12 +34,12 @@ sudo bash /path/to/PhytoPipe/scripts/installTools.sh /path/to/software
 
 **Our PhytoPipe Docker image** is on [Docker hub](https://hub.docker.com/r/healthyplant/phytopipe). You can pull it to avoid manually installing software.
 
-**For a Conda user**, [Mamba](https://mamba.readthedocs.io/en/latest/installation.html) is recommended for installing dependencies. The PhytoPipe environment can be created through the file environment.yml. Since Kraken2.1.2 can't be installed by conda, please check the Kraken2 installation below to follow. Suppose you're in a conda base environment, here are commands to create the environment.
+**For a Conda user**, [Mamba](https://mamba.readthedocs.io/en/latest/installation.html) is recommended for installing dependencies. The PhytoPipe environment can be created through the file environment.yml. Since Kraken2.1.2 can't be installed by Conda, please follow the Kraken2 installation below to install it. Suppose you're in a Conda base environment, here are commands to create the environment.
 ```shell
 #install Mamba
 conda install -c conda-forge mamba
 
-#create the environment with independencies:
+#create a phytopipe environment with independencies:
 mamba env create -f /path/to/PhytoPipe/environment.yml
 
 # activate the environment:
@@ -63,7 +63,7 @@ ln -s [conda folder]/envs/phytopipe/opt/krona/updateTaxonomy.sh ~/bin/updateTaxo
 #see below
 ```
 Trimmomatic is in the folder [conda folder]/envs/phytopipe/share/trimmomatic-0.39-2.
-You can edit Trimmomatic in contig.yaml.
+You can edit the trimmomatic variable values in config.yaml.
 ``` 
 trimmomatic: [conda folder]/envs/phytopipe/share/trimmomatic-0.39-2/trimmomatic.jar
 adapters: [conda folder]/envs/phytopipe/share/trimmomatic-0.39-2/adapters/TruSeq3-SE.fa
