@@ -55,15 +55,19 @@ conda activate phytopipe
 ln -s [conda folder]/envs/phytopipe/opt/krona/updateAccessions.sh ~/bin/updateAccessions.sh
 ln -s [conda folder]/envs/phytopipe/opt/krona/updateTaxonomy.sh ~/bin/updateTaxonomy.sh
 
-#update Krona taxonomy
-updateTaxonomy.sh
-updateAccessions.sh
+#update Krona taxonomy when you install/update databases
+#updateTaxonomy.sh
+#updateAccessions.sh
 
 #Install Kraken2.1.2
 #see below
 ```
-
-
+Trimmomatic is in the folder [conda folder]/envs/phytopipe/share/trimmomatic-0.39-2
+You can edit Trimmomatic in contig.yaml.
+``` 
+trimmomatic: [conda folder]/envs/phytopipe/share/trimmomatic-0.39-2/trimmomatic.jar
+adapters: [conda folder]/envs/phytopipe/share/trimmomatic-0.39-2/adapters/TruSeq3-SE.fa
+```
 ---
 Below are the required tools for PhytoPipe, you can install them according to your needs.
 
