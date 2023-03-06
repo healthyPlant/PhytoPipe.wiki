@@ -62,7 +62,7 @@ ln -s [conda folder]/envs/phytopipe/opt/krona/updateTaxonomy.sh ~/bin/updateTaxo
 #Install Kraken2.1.2
 #see below
 ```
-Trimmomatic is in the folder [conda folder]/envs/phytopipe/share/trimmomatic-0.39-2
+Trimmomatic is in the folder [conda folder]/envs/phytopipe/share/trimmomatic-0.39-2.
 You can edit Trimmomatic in contig.yaml.
 ``` 
 trimmomatic: [conda folder]/envs/phytopipe/share/trimmomatic-0.39-2/trimmomatic.jar
