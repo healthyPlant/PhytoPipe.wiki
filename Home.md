@@ -536,7 +536,7 @@ blastdbcmd -db $nt_db -dbtype nucl -taxidlist viral_taxIDs -outfmt ">%a|kraken:t
 blastdbcmd -db $nt_db -dbtype nucl -taxidlist plant_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > plant.fasta
 ```
 
-**step4**. Build the database (You can change k-mer size here using --kmer-len NUM)
+**step4**. Add sequences to library (You can change k-mer size here using --kmer-len NUM)
 ```shell
 kraken2-build --add-to-library bacteria.fasta --db $DBNAME
 kraken2-build --add-to-library fungi.fasta --db $DBNAME
