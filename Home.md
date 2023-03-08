@@ -573,7 +573,7 @@ cd $DBNAME
 wget https://kaiju.binf.ku.dk/database/kaiju_db_rvdb_2022-04-07.tgz
 tar -xvzf kaiju_db_rvdb_2022-04-07.tgz
 ```
-You also need to set up the new kaijuDb in config.yaml file.
+You also need to set up the new kaijuDb value in config.yaml file.
 ```
 #kaiju database file
 kaijuDb: /path/to/my/database/kaiju_db/kaiju_db_rvdb.fmi
