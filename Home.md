@@ -520,10 +520,11 @@ kraken2-build --download-taxonomy --db $DBNAME
 
 **step2**. Collect taxon id you need
 ```shell
-#Bacteria (2), Fungi (4751),  Viruses (10239), Viridiplantae (plant) (33090), Oomycote (4762), Phytomyxea (parasite) (27796069), Protostomia (group of animals, including insects) (33317)
+#Bacteria (2), Fungi (4751),  Viruses (10239), Viridiplantae (plant) (33090), Oomycota (4762), Phytomyxea (parasite) (27796069), Protostomia (group of animals, including insects) (33317)
 get_species_taxids.sh -t 2 > bacteria_taxIDs.txt
 get_species_taxids.sh -t 4751 > fungi_taxIDs.txt
 get_species_taxids.sh -t 10239 > viral_taxIDs.txt
+get_species_taxids.sh -t 4762 > oomycota_taxIDs.txt
 get_species_taxids.sh -t 33090 > plant_taxIDs.txt
 ```
 
@@ -533,6 +534,7 @@ nt_db=/path/to/my/database/ncbi_nt/nt
 blastdbcmd -db $nt_db -dbtype nucl -taxidlist bacteria_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > bacteria.fasta
 blastdbcmd -db $nt_db -dbtype nucl -taxidlist fungi_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > fungi.fasta
 blastdbcmd -db $nt_db -dbtype nucl -taxidlist viral_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > viral.fasta
+blastdbcmd -db $nt_db -dbtype nucl -taxidlist oomycota_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > oomycota.fasta
 blastdbcmd -db $nt_db -dbtype nucl -taxidlist plant_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > plant.fasta
 ```
 
@@ -541,6 +543,7 @@ blastdbcmd -db $nt_db -dbtype nucl -taxidlist plant_taxIDs -outfmt ">%a|kraken:t
 kraken2-build --add-to-library bacteria.fasta --db $DBNAME
 kraken2-build --add-to-library fungi.fasta --db $DBNAME
 kraken2-build --add-to-library viral.fasta --db $DBNAME
+kraken2-build --add-to-library oomycota.fasta --db $DBNAME
 kraken2-build --add-to-library plant.fasta --db $DBNAME
 ```
 
@@ -548,6 +551,7 @@ kraken2-build --add-to-library plant.fasta --db $DBNAME
 ```shell
 rm plant.fasta
 rm viral.fasta
+rm oomycota.fasta
 rm fungi.fasta
 rm bacteria.fasta
 rm *_taxIDs.txt
