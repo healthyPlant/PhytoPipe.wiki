@@ -209,14 +209,12 @@ sudo make install  #sudo account is required
 To install [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki)
 ```shell
 cd /path/to/software
-wget https://github.com/trinityrnaseq/trinityrnaseq/releases/download/Trinity-v2.15.0/trinityrnaseq-v2.15.0.FULL.tar.gz 
-tar -xvzf trinityrnaseq-v2.15.0.FULL.tar.gz
-cd trinityrnaseq-v2.15.0 
-sed -i '2 a #include <string>' trinity-plugins/bamsifter/sift_bam_max_cov.cpp 
-sed -i 's/HTSCODECS_VERSION_TEXT/HTSCODECS_VERSION/' trinity-plugins/bamsifter/htslib/htscodecs/htscodecs/htscodecs.c 
+wget https://github.com/trinityrnaseq/trinityrnaseq/releases/download/Trinity-v2.15.1/trinityrnaseq-v2.15.1.FULL.tar.gz
+tar -xvzf trinityrnaseq-v2.15.1.FULL.tar.gz
+cd trinityrnaseq-v2.15.1 
 make && make plugins
 #sudo make install  #for sudo user to install executable files under /usr/local/bin
-ln -s /path/to/software/trinityrnaseq-v2.15.0/bin/* ~/.   #setup softlinks in user bin
+ln -s /path/to/software/trinityrnaseq-v2.15.1/bin/* ~/.   #setup softlinks in user bin
 ```
 
 #### Read classification tools
@@ -227,8 +225,8 @@ ln -s /path/to/software/trinityrnaseq-v2.15.0/bin/* ~/.   #setup softlinks in us
 cd /path/to/software
 git clone https://github.com/DerrickWood/kraken2.git
 cd kraken2
-./install_kraken2.sh /path/to/software/kraken2.1.2
-ln -s /path/to/software/kraken2.1.2/kraken2* ~/bin/
+./install_kraken2.sh /path/to/software/kraken2.1.3
+ln -s /path/to/software/kraken2.1.3/kraken2* ~/bin/
 cd ..
 rm -rf kraken2
 ```
