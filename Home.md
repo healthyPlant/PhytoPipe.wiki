@@ -422,11 +422,11 @@ This script could take several days to run Kraken2 database building. Please che
 tail nohup.out
 ls -ltr /path/to/my/database
 ```
-If the existing kraken_db are found, the new folder kraken_db.1 will be used to build the databases. Since it will take several days to build, please make sure the new database works before you rename them.  
+If the existing kraken_db are found, the new folder kraken_db.1 will be used to build the database. Since it will take several days to build, please make sure the new database works before you rename them.  
 ```shell
 mv /path/to/my/database/kraken_db.1 /path/to/my/database/kraken_db
 ```
-With the NCBI nt database is increasing, kraken2 database building requires more and more memory. We using the option "--max-db-size 128000000000" to limit the memory usage to 128Gb. You can change it according to your computer memory, such as 256000000000 for 256Gb, 64000000000 for 64Gb, 32000000000 for 32Gb.  
+With the NCBI nt database size is increasing, kraken2 database building requires more and more memory. We use the option "--max-db-size 128000000000" to limit the memory usage to 128Gb. You can change the number according to your computer memory, such as 256000000000 for 256Gb, 64000000000 for 64Gb, 32000000000 for 32Gb.  
 If you meet a memory limitation for Kaiju, we recommend you to directly download the pre-build database nr_euk from [Kaiju server](https://kaiju.binf.ku.dk/server) or build your virus only database (rvdb or viruses).  
 
 After you finish the database building, please update database paths in config.yaml.
@@ -574,13 +574,19 @@ cd $DBNAME
 nohup /path/to/software/kaiju/bin/kaiju-makedb -t 16 -s nr_euk &
 ```
 
-If you're just interested in viruses and your computer memory is small (<300G), you can download the RVDB database from [Kaiju server](https://kaiju.binf.ku.dk/server)
+If you're just interested in viruses and your computer memory is small (<128G), you can download the RVDB database from [Kaiju server](https://kaiju.binf.ku.dk/server)
 ```shell
 cd $DBNAME
 wget https://kaiju.binf.ku.dk/database/kaiju_db_rvdb_2022-04-07.tgz
 tar -xvzf kaiju_db_rvdb_2022-04-07.tgz
 ```
-You also need to set up the new kaijuDb value in config.yaml file.
+Or you can build the newest database
+```shell
+nohup /path/to/software/kaiju/bin/kaiju-makedb -t 16 -s rvdb & #Viral proteins from RVDB-prot
+nohup /path/to/software/kaiju/bin/kaiju-makedb -t 16 -s viruses & #Viral genomes from NCBI RefSeq
+```
+
+After it's done, You also need to set up the new kaijuDb value in config.yaml file.
 ```
 #kaiju database file
 kaijuDb: /path/to/my/database/kaiju_db/kaiju_db_rvdb.fmi
