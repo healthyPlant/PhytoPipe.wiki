@@ -580,16 +580,18 @@ cd $DBNAME
 wget https://kaiju.binf.ku.dk/database/kaiju_db_rvdb_2022-04-07.tgz
 tar -xvzf kaiju_db_rvdb_2022-04-07.tgz
 ```
-Or you can build the newest database
+Or you can build yours
 ```shell
-nohup /path/to/software/kaiju/bin/kaiju-makedb -t 16 -s rvdb & #Viral proteins from RVDB-prot
-nohup /path/to/software/kaiju/bin/kaiju-makedb -t 16 -s viruses & #Viral genomes from NCBI RefSeq
+cd $DBNAME
+/path/to/software/kaiju/bin/kaiju-makedb -t 16 -s rvdb #Viral proteins from RVDB-prot
+/path/to/software/kaiju/bin/kaiju-makedb -t 16 -s viruses #Viral genomes from NCBI RefSeq
 ```
 
 After it's done, You also need to set up the new kaijuDb value in config.yaml file.
 ```
 #kaiju database file
-kaijuDb: /path/to/my/database/kaiju_db/kaiju_db_rvdb.fmi
+kaijuDb: /path/to/my/database/kaiju_db/rvdb/kaiju_db_rvdb.fmi
+#kaijuDb: /path/to/my/database/kaiju_db/viruses/kaiju_db_viruses.fmi  #if you prefer NCBI RefSeq, please uncomment this line by deleting "#" and comment the above line by adding "#" at the beginning.
 ```
 
 * [Viral reference](https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/)
