@@ -502,7 +502,10 @@ kraken2-build --build --threads 16 --db /path/to/my/database/kraken_db
 kraken2-build --build --threads 16 --kmer-len 39 --db /path/to/my/database/kraken_db
 ```
 
-**Second method**: limiting the database size by --max-db-size 8000000000 (this limits the database to 8GB) 
+**Second method**: limiting the kraken2 hash table size by --max-db-size 128000000000 (this limits the database to 128GB) 
+```shell
+kraken2-build --build --threads 32 --db /path/to/my/database/kraken_db --max-db-size 128000000000
+```
 
 **Third method**: downloading the [pre-built Kraken2 databases](https://benlangmead.github.io/aws-indexes/k2) 
 
