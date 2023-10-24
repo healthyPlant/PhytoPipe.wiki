@@ -1158,7 +1158,7 @@ rm *_taxIDs.txt
 ``` 
 
 #### <a name="dbsize"></a>9. What's the best database size for Kraken2?
-With NCBI nt data increasing, building Kraken2 database requires more and more memories. To solve this problem, Kraken2 offers a parameter "--max-db-size" to build the specific size database. If we can build the small database, why we need a large database? To answer this question, we run a simple experiment. We built the Kraken nt databases using different "--max-db-size": 32000000000 (32Gb), 64000000000 (64Gb), 128000000000 (128Gb), 256000000000 (356Gb), and full (around 761Gb). Then we run Kraken2 classification for Dataset_8 (PhytoPipe/test/data) using these different size databases. The following table shows our results.
+With NCBI nt data increasing, building Kraken2 database requires more and more memories. To solve this problem, Kraken2 offers a parameter "--max-db-size" to build the specific size database. If we can build the small database, why we need a large database? To answer this question, we run a simple experiment. We built the Kraken nt databases using different "--max-db-size": 32000000000 (32Gb), 64000000000 (64Gb), 128000000000 (128Gb), 256000000000 (256Gb), and full (around 761Gb). Then we run Kraken2 classification for Dataset_8 (PhytoPipe/test/data) using these different size databases. The following table shows our results.
 
 | Database size (Gb) | Running time | Sequences classified | Sequences unclassified | PFBV sequence | CqMV1 sequence |
 | :--: | :--: | :--: | :--: | :--: | :--: |
