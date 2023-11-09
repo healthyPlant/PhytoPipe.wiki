@@ -72,7 +72,7 @@ adapters: [conda folder]/envs/phytopipe/share/trimmomatic-0.39-2/adapters/TruSeq
 Below are the required tools for PhytoPipe, you can install them according to your needs.
 
 #### General tools
-* Python3 is required for PhytoPipe. Python packages can be installed using pip
+* Python3 (v3.7) is required for PhytoPipe. Python packages can be installed using pip
 ```shell
 pip install versioneer
 pip install biopython
@@ -87,13 +87,9 @@ pip install Cython
 
 * [Snakemake](https://snakemake.readthedocs.io/en/stable/)
  is a text-based workflow system. It is a tool to create reproducible and scalable data analyses. 
-You can install the latest version of snakemake (v7.18.0) through its [Github page](https://github.com/snakemake/snakemake). 
+You can install the latest version of snakemake (v7.18.0) through its [Github page](https://github.com/snakemake/snakemake) or pip. 
 ```shell
-cd /path/to/software
-git clone https://github.com/snakemake/snakemake.git
-cd snakemake
-python setup.py install
-snakemake -v
+pip install snakemake
 ```
 
 #### QC tools
