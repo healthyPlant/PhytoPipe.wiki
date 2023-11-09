@@ -139,6 +139,9 @@ wget https://github.com/ablab/quast/releases/download/quast_5.2.0/quast-5.2.0.ta
 tar -xvzf quast-5.2.0.tar.gz 
 cd quast-5.2.0
 python setup.py install
+
+#or use pip
+pip install quast==5.2
 ```
 
 * [Multiqc](https://multiqc.info/)
