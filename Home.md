@@ -40,7 +40,7 @@ sudo bash /path/to/PhytoPipe/scripts/installTools.sh /path/to/software
 conda install -c conda-forge mamba
 
 #create a phytopipe environment with independencies:
-mamba env create -f /path/to/PhytoPipe/environment.yml
+mamba env create -f /path/to/PhytoPipe/environment.yml python=3.7
 
 # activate the environment:
 conda activate phytopipe
