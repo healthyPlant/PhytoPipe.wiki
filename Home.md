@@ -74,12 +74,11 @@ Below are the required tools for PhytoPipe, you can install them according to yo
 #### General tools
 * Python3 (v3.7) is required for PhytoPipe. Python packages can be installed using pip
 ```shell
-pip install versioneer
-pip install biopython
-pip install pandas
-pip install pysam
-pip install matplotlib
-pip install Cython
+pip install biopython==1.81
+pip install pandas==1.3.5
+pip install pysam==0.2.0
+pip install matplotlib==3.5.2
+pip install Cython==3.0.5
 ```
 
 * JAVA is required for some programs. If errors occur when using [open-jdk](https://openjdk.org/), please install [Oracle Java](https://www.oracle.com/java/technologies/javase-downloads.html) instead. Openjdk 11.0.13 is tested on Ubuntu.
@@ -87,7 +86,7 @@ pip install Cython
 
 * [Snakemake](https://snakemake.readthedocs.io/en/stable/)
  is a text-based workflow system. It is a tool to create reproducible and scalable data analyses. 
-You can install the latest version of snakemake (v7.18.0) through its [Github page](https://github.com/snakemake/snakemake) or pip. 
+You can install snakemake (v7.18.0) through its [Github page](https://github.com/snakemake/snakemake) or pip. 
 ```shell
 pip install snakemake==7.18
 ```
