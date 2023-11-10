@@ -89,7 +89,7 @@ pip install Cython
  is a text-based workflow system. It is a tool to create reproducible and scalable data analyses. 
 You can install the latest version of snakemake (v7.18.0) through its [Github page](https://github.com/snakemake/snakemake) or pip. 
 ```shell
-pip install snakemake
+pip install snakemake==7.18
 ```
 
 #### QC tools
@@ -147,7 +147,7 @@ pip install quast==5.2
 * [Multiqc](https://multiqc.info/)
  is a modular tool to aggregate results from bioinformatics analyses across many samples into a single report.
 ```shell
-pip install multiqc
+pip install multiqc==1.12
 ```
 
 #### Assembly tools
