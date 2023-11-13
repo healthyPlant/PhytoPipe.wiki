@@ -1048,6 +1048,7 @@ The main report (report.txt and report.html) summarizes viruses at the species l
 7. [How to choose viral databases?](#database)
 8. [Could I run PhytoPipe on a computer with a limited memory (e.g., 128Gb)?](#memory)
 9. [What's the best database size for Kraken2?](#dbsize)
+9. [The Python2 is on my Linux system, how can I install PhytoPipe?](#python2) 
 
 #### <a name="novel"></a>1. How to discover a novel virus?
 PhytoPipe discover a novel virus at the protein level based on Kaiju classification and Blastx annotation. In report.txt, if BlastType is contig.blastx, the virus is possibly novel. The mapping graph can be viewed in the tag "Map reads to contigs" in report.html. The mapped read number to a known reference is very low (could be 0) in report.txt, but the one to the contig is high in report.html. The novel virus could be missed in report.txt if you built databases with different versions of taxonomy databases. In this circumstance, you can see a virus with high reads (e.g. >500) in the Kaiju report, but not in the Kraken2 report. Then you can check sample.blast.nx.txt to find novel contigs and further check the domains using [NCBI Conserved Domain Search](https://www.ncbi.nlm.nih.gov/Structure/cdd/wrpsb.cgi) or [InterPro](https://www.ebi.ac.uk/interpro/search/sequence/) or other tools.
