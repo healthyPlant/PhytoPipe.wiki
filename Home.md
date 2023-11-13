@@ -1192,6 +1192,6 @@ pip install quast==5.2
 pip install biopython==1.81
 pip install pandas==1.3.5
 ```
-"pip install" can be used for installing other missed packages and software. We suggest the user to install other software following "Dependencies" and software websites.  
+"pip install" can be used for installing other missed python packages. For other software, we suggest the user to follow the above "Dependencies" and software websites to install.  
 
 
