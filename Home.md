@@ -1173,4 +1173,24 @@ We can see that
 
 So, we recommend to use 256Gb size of database. 
 
- 
+#### <a name="python2"></a>10. The Python2 is on my Linux system, how can I install PhytoPipe? 
+The PhytoPipe codes are written in Python3.7 with the Snakemake pipeline language. If the Linux system only supports Python2, we recommend the user to use our docker image or create a conda environment. Here is an example to create a PhytoPipe environment on RedHat7.
+After Miniconda is installed following the instruction (https://docs.conda.io/projects/miniconda/en/latest/index.html), we can create a conda environment,
+```
+conda create --name phytopipe python=3.7
+```
+Then activate it,
+```
+conda activate phytopipe
+```
+Now we can install python packages using pip,
+```
+pip install snakemake==7.18
+pip install multiqc==1.12
+pip install quast==5.2
+pip install biopython==1.81
+pip install pandas==1.3.5
+```
+"pip install" can be used for installing other missed packages and software. We suggest the user to install other software following "Dependencies" and software websites.  
+
+
