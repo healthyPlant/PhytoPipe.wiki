@@ -206,6 +206,10 @@ sudo make install  #sudo account is required
 
 To install [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki)
 ```shell
+#install perl module DB_file
+sudo apt-get install libdb-dev
+sudo cpanm install DB_File
+
 cd /path/to/software
 wget https://github.com/trinityrnaseq/trinityrnaseq/releases/download/Trinity-v2.15.1/trinityrnaseq-v2.15.1.FULL.tar.gz
 tar -xvzf trinityrnaseq-v2.15.1.FULL.tar.gz
