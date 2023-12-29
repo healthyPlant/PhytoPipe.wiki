@@ -629,6 +629,7 @@ cat silva-euk-* > silva-euk_combined_rRNA.fasta
 ```
 The above Eukaryote rRNA database is old. [Silva](https://www.arb-silva.de/) has the newest rRNA database. Please find the version number in the website and download sequences from [Silva download](https://www.arb-silva.de/no_cache/download/archive/current/Exports). Here are some commands
 ```
+cd /path/to/my/database/rRNA
 silva_version=138.1 #from Silva website
 wget https://www.arb-silva.de/fileadmin/silva_databases/current/Exports/SILVA_${silva_version}_SSURef_NR99_tax_silva.fasta.gz
 wget https://www.arb-silva.de/fileadmin/silva_databases/current/Exports/SILVA_${silva_version}_LSURef_NR99_tax_silva.fasta.gz
