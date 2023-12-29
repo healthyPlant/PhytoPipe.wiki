@@ -627,6 +627,25 @@ wget https://github.com/biocore/sortmerna/raw/master/data/rRNA_databases/silva-e
 
 cat silva-euk-* > silva-euk_combined_rRNA.fasta
 ```
+The Eukaryote rRNA database is old. [Silva](https://www.arb-silva.de/) has the newest rRNA database. Please find the version number in the website and download from [Silva download](https://www.arb-silva.de/no_cache/download/archive/current/Exports). Here are some commands
+```
+silva_version=138.1 #from Silva website
+wget https://www.arb-silva.de/fileadmin/silva_databases/current/Exports/SILVA_${silva_version}_SSURef_NR99_tax_silva.fasta.gz
+wget https://www.arb-silva.de/fileadmin/silva_databases/current/Exports/SILVA_${silva_version}_LSURef_NR99_tax_silva.fasta.gz
+
+#get Eukaryote ribosomal RNA 
+zcat SILVA_${silva_version}_SSURef_NR99_tax_silva.fasta.gz | grep Eukaryota | sed 's/>//' > silva_SSU.names.txt
+zcat SILVA_${silva_version}_LSURef_NR99_tax_silva.fasta.gz | grep Eukaryota | sed 's/>//' > silva_LSU.names.txt
+
+#extract sequences
+seqtk subseq SILVA_${silva_version}_SSURef_NR99_tax_silva.fasta.gz silva_SSU.names.txt > silva-euk_SSU.fasta
+seqtk subseq SILVA_${silva_version}_LSURef_NR99_tax_silva.fasta.gz silva_LSU.names.txt > silva-euk_LSU.fasta
+
+#combine sequences
+cat silva-euk_SSU.fasta silva-euk_LSU.fasta > silva-euk_combined_rRNA.fasta
+```
+  
+
 
 * Virus name abbreviation(s)
  can be extracted from [ICTV Virus Metadata Repository (VMR)](https://ictv.global/vmr) file ex. VMR 010820 MSL35.xlsx. Just copy columns "Species" and "Virus name abbreviation(s)" to a text file named "ICTV_virus_acronym.txt". This file is in the /path/to/phytopipe/db folder now. You can edit or make your own one and set it up in config.yaml file.
