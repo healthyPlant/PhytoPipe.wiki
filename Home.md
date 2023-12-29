@@ -644,6 +644,9 @@ seqtk subseq SILVA_${silva_version}_LSURef_NR99_tax_silva.fasta.gz silva_LSU.nam
 
 #combine sequences
 cat silva-euk_SSU.fasta silva-euk_LSU.fasta > silva-euk_combined_rRNA.fasta
+
+#replace U with T
+sed -i '/^[^>]/s/U/T/g' silva-euk_combined_rRNA.fasta
 ```
   
 
