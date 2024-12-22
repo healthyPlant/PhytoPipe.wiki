@@ -1076,7 +1076,7 @@ The main report (report.txt and report.html) summarizes viruses at the species l
 8. [Could I run PhytoPipe on a computer with a limited memory (e.g., 128Gb)?](#memory)
 9. [What's the best database size for Kraken2?](#dbsize)
 10. [The Python2 is on my Linux system, how can I install PhytoPipe?](#python2) 
-11. [The file nohup.out size for the database build script updateDatabase.sh very big, how can I do?](#databasebuild)
+11. [The file nohup.out size for the database build script updateDatabase.sh is very big, how can I do?](#databasebuild)
 
 #### <a name="novel"></a>1. How to discover a novel virus?
 PhytoPipe discovers a novel virus at the protein level based on Kaiju classification and Blastx annotation. In report.txt, the virus is possibly novel if BlastType is contig.blastx. The mapping graph can be viewed in the tag "Map reads to contigs" in report.html. The mapped read number to a known reference is very low (could be 0) in report.txt, but the one to the contig is high in report.html. The novel virus could be missed in report.txt if you built databases with different versions of taxonomy databases. In this circumstance, you can see a virus with high reads (e.g. >500) in the Kaiju report, but not in the Kraken2 report. Then you can check sample.blast.nx.txt to find novel contigs and further check the domains using [NCBI Conserved Domain Search](https://www.ncbi.nlm.nih.gov/Structure/cdd/wrpsb.cgi) or [InterPro](https://www.ebi.ac.uk/interpro/search/sequence/) or other tools.
@@ -1224,7 +1224,7 @@ pip install pandas==1.3.5
 ```
 "pip install" can be used for installing other missed python packages. For other software, we suggest the user to follow the above "Dependencies" and software websites to install.  
 
-#### <a name="databasebuild"></a>11. The file nohup.out size for the database build script updateDatabase.sh very big, how can I do?
+#### <a name="databasebuild"></a>11. The file nohup.out size for the database build script updateDatabase.sh is very big, how can I do?
 When Kraken2 and Kaiju download the NCBI databases, they keep the downloading progress message. There are no options to remove these messages in commands. You can reduce nohup.out size by removing these messages by running the following command.
 ```
 sed -i '/.......... .......... .......... .......... ........../d' /path/to/nohup.out
