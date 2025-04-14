@@ -789,18 +789,18 @@ blastnViralTaxonDb: /path/to/my/database/ncbi/taxonomy/plantvirus.gb_taxon.txt
 
 
 ## Configuration
-To run the snakemake pipeline, you need to modify the config file config.yaml containing information on parameters for the analysis in yaml-format. 
+To run the snakemake pipeline, you need to modify the config file config.yaml containing information on parameters for the analysis in yaml-format. **Note: this is updated for Phytopipe v2.**
 The required keys/value pairs are: 
 ```
 #For single-read file, please uncomment the following three lines
 #seq_type: 'se'  #'se' for single-readd, 'pe' for paired-end  
-#strand1: ''  #'' for single-read file name without R1, 'R1' for single-read file name end with R1 or R1_001
+#strand1: ''  #'' for single-read file name without R1, 'R1' for single-read file name end with R1, 'R1_001' for single-read file name end with R1_001
 #strand2: 'R2'  # keep it even no pair R2 file
 
 #For paired-end file, please comment the above three lines for single-read files
 seq_type: 'pe'  #'se' for single-read, 'pe' for paired-end  
-strand1: 'R1'  # for pair-end file name with R1 and R2 or R1_001 and R2_001
-strand2: 'R2'   #for R2 or R2_001
+strand1: 'R1'  # 'R1' for pair-end R1 file; 'R1_001' for Illuminar default output R1 file; '1' for NCBI read1
+strand2: 'R2'   #'R2' for pair-end R2 file, or 'R2_001' for Illumina default output R2 file; '2' for NCBI read2
 
 #here is your fastq file extension
 input_format: 'fastq.gz'  #read file format. 'fq.gz' is also an option 
@@ -862,7 +862,7 @@ monitorPathogen: /path/to/phytopipe/db/monitorPathogen.txt
 blastDbType: virus # or 'all' 
 
 #Blast E-value cutoff 
-blastEvalue: 1e-10
+blastEvalue: 1e-20
 
 #reads used for assembly or mapping to a reference
 #'trimmed' is for all trimmed reads including host reads
@@ -876,9 +876,14 @@ trimmomatic_param: " LEADING:3 TRAILING:3 SLIDINGWINDOW:4:20 MINLEN:36 "
 
 #de novo genome assembly tool
 #'Trinity' or 'Spades'
-assembler: Trinity # 'Spades'
+assembler: 'Spades' #Trinity 
 #Spades parameters. Different kmers (k) may generate different results. 
-spades_param: " --only-assembler --phred-offset 33 -k 21,51,71,91 "
+spades_param: "" #" --only-assembler --phred-offset 33 -k 21,51,71,91 "
+
+#to limit blastn (>=v2.15) search in interesting taxons, such as: 2 (bacteria), 10239 (viruses), 4751 (fungi), 4762 (oomycetes)
+includeTaxids: "2,10239,4751,4762"
+#to exclude unwanted taxons in blastn search (>=v2.15), such as 38018 (bacteriophage),  32630 (synthetic construct), 451344 (unclassified archaeal viruses), 12333 (unclassified bacterial viruses), 552364 (unclassified virophages), 186616 (environmental samples)
+excludeTaxids: "38018,32630,451344,12333,552364,186616"
 
 #mapping tool
 #'bwa' or 'bowtie'
