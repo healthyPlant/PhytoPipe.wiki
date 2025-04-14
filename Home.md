@@ -529,12 +529,12 @@ kraken2-build --download-taxonomy --db $DBNAME
 
 **step2**. Collect taxon id you need
 ```shell
-#Bacteria (2), Fungi (4751),  Viruses (10239), Viridiplantae (plant) (33090), Oomycota (4762), Phytomyxea (parasite) (27796069), Protostomia (group of animals, including insects) (33317)
+#Bacteria (2), Fungi (4751),  Viruses (10239), Viridiplantae (plant) (33090), land plants (3193), Oomycota (4762), Phytomyxea (parasite) (27796069), Protostomia (group of animals, including insects) (33317)
 get_species_taxids.sh -t 2 > bacteria_taxIDs.txt
 get_species_taxids.sh -t 4751 > fungi_taxIDs.txt
 get_species_taxids.sh -t 10239 > viral_taxIDs.txt
 get_species_taxids.sh -t 4762 > oomycota_taxIDs.txt
-get_species_taxids.sh -t 33090 > plant_taxIDs.txt
+get_species_taxids.sh -t 3193 > plant_taxIDs.txt
 ```
 
 **step3**. Extract sequences from NCBI blast nt database
@@ -1170,9 +1170,9 @@ kaiju-makedb -s rvdb
 DBNAME=/path/to/my/database/kraken_db_reduced
 kraken2-build --download-taxonomy --db $DBNAME
 
-#2. Collect plant and virus taxon id you need
+#2. Collect land plants (taxon id: 3193) and virus taxon id you need
 get_species_taxids.sh -t 10239 > viral_taxIDs.txt
-get_species_taxids.sh -t 33090 > plant_taxIDs.txt
+get_species_taxids.sh -t 3193 > plant_taxIDs.txt  
 
 #3. Extract sequences from NCBI blast nt database
 nt_db=/path/to/my/database/ncbi_nt/nt  #NCBI nt blast database
@@ -1183,8 +1183,8 @@ blastdbcmd -db $nt_db -dbtype nucl -taxidlist plant_taxIDs -outfmt ">%a|kraken:t
 kraken2-build --add-to-library viral.fasta --db $DBNAME
 kraken2-build --add-to-library plant.fasta --db $DBNAME
 
-#5. Build the database
-kraken2-build --build --threads 16 --db $DBNAME
+#5. Build the database for 64Gb mem
+kraken2-build --build --threads 16 --db $DBNAME --max-db-size 64000000000
 
 #6. Clean files
 rm plant.fasta
