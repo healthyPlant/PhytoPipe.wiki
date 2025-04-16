@@ -63,7 +63,7 @@ ln -s [conda folder]/envs/phytopipe/opt/krona/updateTaxonomy.sh ~/bin/updateTaxo
 #updateTaxonomy.sh
 #updateAccessions.sh
 
-#Install Kraken2.1.2
+#Install Kraken2.1.4
 #see below
 ```
 Trimmomatic is in the folder [conda folder]/envs/phytopipe/share/trimmomatic-0.39-2.
@@ -109,8 +109,8 @@ pip install snakemake==7.18
 BBTools can be installed using the following commands.
 ```shell
 cd /path/to/software
-wget https://sourceforge.net/projects/bbmap/files/BBMap_39.01.tar.gz
-tar -xvzf BBMap_39.01.tar.gz
+wget https://downloads.sourceforge.net/project/bbmap/BBMap_39.19.tar.gz
+tar -xvzf BBMap_39.19.tar.gz
 #link files to a bin folder in $PATH
 ln -s /path/to/software/bbmap/*.sh ~/bin
 ```
@@ -119,7 +119,7 @@ ln -s /path/to/software/bbmap/*.sh ~/bin
  is a flexible read trimming tool for Illumina NGS data.
 ```shell
 cd /path/to/software
-wget http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/Trimmomatic-0.39.zip
+wget https://github.com/usadellab/Trimmomatic/files/5854859/Trimmomatic-0.39.zip
 unzip Trimmomatic-0.39.zip
 #trimmomatic is located in /path/to/software/Trimmomatic-0.39. This path should be used in the config.yaml file.
 ```
@@ -128,8 +128,8 @@ unzip Trimmomatic-0.39.zip
  is a quality control tool for high throughput sequence data.
 ```shell
 cd /path/to/software
-wget https://www.bioinformatics.babraham.ac.uk/projects/fastqc/fastqc_v0.11.9.zip 
-unzip fastqc_v0.11.9.zip
+wget https://www.bioinformatics.babraham.ac.uk/projects/fastqc/fastqc_v0.12.1.zip
+unzip fastqc_v0.12.1.zip
 chmod 755 /path/to/software/FastQC/fastqc 
 ln -s /path/to/software/FastQC/fastqc ~/bin
 ```
@@ -159,9 +159,9 @@ pip install multiqc==1.12
   (St. Petersburg genome assembler) is an assembly toolkit for bacterial (both single-cell MDA and standard isolates), fungal and other small genomes.
 ```shell
 cd /path/to/software
-wget http://cab.spbu.ru/files/release3.15.5/SPAdes-3.15.5-Linux.tar.gz
-tar -xzf SPAdes-3.15.5-Linux.tar.gz
-ln -s /path/to/software/SPAdes-3.15.5-Linux/bin/spades.py ~/bin/spades.py
+wget https://github.com/ablab/spades/releases/download/v4.1.0/SPAdes-4.1.0-Linux.tar.gz
+tar -xzf SPAdes-4.1.0-Linux.tar.gz
+ln -s /path/to/software/SPAdes-4.1.0-Linux/bin/spades.py ~/bin/spades.py
 ```
 
 * [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki)
@@ -170,14 +170,14 @@ ln -s /path/to/software/SPAdes-3.15.5-Linux/bin/spades.py ~/bin/spades.py
 To install Trinity required [jellyfish](https://github.com/gmarcais/Jellyfish)
 ```shell
 cd /path/to/software
-wget https://github.com/gmarcais/Jellyfish/releases/download/v2.3.0/jellyfish-2.3.0.tar.gz
-tar -zxvf jellyfish-2.3.0.tar.gz
-cd jellyfish-2.3.0
-./configure –prefix=/path/to/software/Jellyfish2.3.0
+wget https://github.com/gmarcais/Jellyfish/releases/download/v2.3.1/jellyfish-2.3.1.tar.gz
+tar -zxvf jellyfish-2.3.1.tar.gz
+cd jellyfish-2.3.1
+./configure –prefix=/path/to/software/Jellyfish2.3.1
 make
 make install
 cd ..
-rm -rf jellyfish-2.3.0
+rm -rf jellyfish-2.3.1
 ```
 
 To install Trinity required [salmon](https://github.com/COMBINE-lab/salmon)
@@ -229,12 +229,13 @@ ln -s /path/to/software/trinityrnaseq-v2.15.1/bin/* ~/.   #setup softlinks in us
 
 ```shell
 cd /path/to/software
-git clone https://github.com/DerrickWood/kraken2.git
-cd kraken2
-./install_kraken2.sh /path/to/software/kraken2.1.3
-ln -s /path/to/software/kraken2.1.3/kraken2* ~/bin/
+wget https://github.com/DerrickWood/kraken2/archive/refs/tags/v2.14.tar.gz
+tar -xvzf v2.14.tar.gz
+cd kraken2-2.14
+./install_kraken2.sh /path/to/software/kraken2.14
+ln -s /path/to/software/kraken2.14/kraken2* ~/bin/
 cd ..
-rm -rf kraken2
+rm -rf kraken2-2.14
 ```
 
 * [Kaiju](http://kaiju.binf.ku.dk/)
@@ -242,13 +243,13 @@ rm -rf kraken2
 
 ```shell
 cd /path/to/software
-wget https://github.com/bioinformatics-centre/kaiju/archive/refs/tags/v1.9.2.tar.gz
-tar -xvzf v1.9.2.tar.gz
-rm -rf v1.9.2.tar.gz
-cd kaiju-1.9.2/src
+wget https://github.com/bioinformatics-centre/kaiju/archive/refs/tags/v1.10.1.tar.gz
+tar -xvzf v1.10.1.tar.gz
+cd kaiju-1.10.1/src
 make
 cd ../..
-ln -s /path/to/software/kaiju-1.9.2/bin/* ~/bin
+ln -s /path/to/software/kaiju-1.10.1/bin/* ~/bin
+rm -rf v1.10.1.tar.gz
 ```
 
 * [Krona](https://github.com/marbl/Krona/wiki)
@@ -271,9 +272,9 @@ ln -s /path/to/software/KronaTools-2.8.1/updateTaxonomy.sh ~/bin/updateTaxonomy.
 
 ```shell
 cd /path/to/software
-wget https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/ncbi-blast-2.13.0+-x64-linux.tar.gz
-tar -xvzf ncbi-blast-2.13.0+-x64-linux.tar.gz
-ln -s /path/to/software/ncbi-blast-2.13.0+/bin/* ~/bin/.
+wget https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/ncbi-blast-2.16.0+-x64-linux.tar.gz
+tar -xvzf ncbi-blast-2.16.0+-x64-linux.tar.gz
+ln -s /path/to/software/ncbi-blast-2.16.0+/bin/* ~/bin/.
 ```
 
 * [DIAMOND](https://github.com/bbuchfink/diamond)
@@ -281,11 +282,11 @@ ln -s /path/to/software/ncbi-blast-2.13.0+/bin/* ~/bin/.
 
 ```shell
 cd /path/to/software
-wget https://github.com/bbuchfink/diamond/releases/download/v2.1.1/diamond-linux64.tar.gz
+wget https://github.com/bbuchfink/diamond/releases/download/v2.1.11/diamond-linux64.tar.gz
 tar -xvzf diamond-linux64.tar.gz
-mkdir diamond2.1.1
-mv diamond diamond2.1.1/
-ln -s /path/to/software/diamond2.1.1/diamond ~/bin/diamond
+mkdir diamond2.1.11
+mv diamond diamond2.1.11/
+ln -s /path/to/software/diamond2.1.11/diamond ~/bin/diamond
 ```
 
 #### Mapping tools
@@ -304,44 +305,44 @@ sudo ln -s /path/to/software/bwa/bwa ~/bin/bwa
 The default mapping tool is BWA. Bowtie2 is optional.
 ```shell
 cd /path/to/software
-wget https://sourceforge.net/projects/bowtie-bio/files/bowtie2/2.4.2/bowtie2-2.4.2-sra-linux-x86_64.zip
-unzip bowtie2-2.4.2-sra-linux-x86_64.zip
-mv bowtie2-2.4.2-sra-linux-x86_64 bowtie2-2.4.2
-ln -s /path/to/software/bowtie2-2.4.2/bowtie2* ~/bin/.
+wget https://github.com/BenLangmead/bowtie2/releases/download/v2.5.4/bowtie2-2.5.4-linux-x86_64.zip
+unzip bowtie2-2.5.4-linux-x86_64.zip
+mv bowtie2-2.5.4-linux-x86_64 bowtie2-2.5.4
+ln -s /path/to/software/bowtie2-2.5.4/bowtie2* ~/bin/.
 ```
 
 * [BCFtools](https://github.com/samtools/bcftools)
  is a set of utilities for variant calling and manipulating VCFs and BCFs.
 ```shell
 cd /path/to/software
-wget https://github.com/samtools/bcftools/releases/download/1.16/bcftools-1.16.tar.bz2
-tar -xvjf bcftools-1.16.tar.bz2
-cd bcftools-1.16
+wget https://github.com/samtools/bcftools/releases/download/1.21/bcftools-1.21.tar.bz2
+tar -xvjf bcftools-1.21.tar.bz2
+cd bcftools-1.21
 autoheader 
 autoconf -Wno-syntax 
-./configure --prefix=/path/to/software/bcftools1.16
+./configure --prefix=/path/to/software/bcftools1.21
 make 
 make install
 cd ..
-ln -s /path/to/software/bcftools1.16/bin/bcftools ~/bin/bcftools
-rm -rf bcftools-1.16
+ln -s /path/to/software/bcftools1.21/bin/bcftools ~/bin/bcftools
+rm -rf bcftools-1.21
 ```
 
 * [Samtools](https://github.com/samtools/samtools)
  is a set of utilities for handling SAM, BAM, CRAM.
 ```shell
 cd /path/to/software
-wget https://github.com/samtools/samtools/releases/download/1.16.1/samtools-1.16.1.tar.bz2
-tar -xvjf samtools-1.16.1.tar.bz2
-cd samtools-1.16.1
+wget https://github.com/samtools/samtools/releases/download/1.21/samtools-1.21.tar.bz2
+tar -xvjf samtools-1.21.tar.bz2
+cd samtools-1.21
 autoheader 
 autoconf -Wno-syntax 
-./configure --prefix=/path/to/software/samtools1.16.1
+./configure --prefix=/path/to/software/samtools1.21
 make 
 make install
 cd ..
-ln -s /path/to/software/samtools1.16.1/bin/samtools ~/bin/samtools
-rm -rf samtools-1.16.1
+ln -s /path/to/software/samtools1.21/bin/samtools ~/bin/samtools
+rm -rf samtools-1.21
 ```
 
 
@@ -352,7 +353,7 @@ rm -rf samtools-1.16.1
 cd /path/to/software
 mkdir bedtools2
 cd bedtools2
-wget https://github.com/arq5x/bedtools2/releases/download/v2.30.0/bedtools.static.binary
+wget https://github.com/arq5x/bedtools2/releases/download/v2.31.0/bedtools.static.binary
 mv bedtools.static.binary bedtools
 chmod a+x bedtools
 cd ..
