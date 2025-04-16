@@ -94,6 +94,9 @@ pip install Cython==3.0.5
 You can install snakemake (v7.18.0) through its [Github page](https://github.com/snakemake/snakemake) or pip. 
 ```shell
 pip install snakemake==7.18
+pip install setuptools>=61 
+pip install versioneer[toml]
+pip install pulp==2.7.0  
 ```
 
 #### QC tools
