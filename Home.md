@@ -20,8 +20,8 @@ The following are the minimum specifications for running PhytoPipe:
 Linux, Mac OS, or Windows (Docker only) operating system
 
 >=300 GB RAM (Kraken2 and Kaiju require large memory to handle bacteria, fungi, and viruses). 
-You can build small k-mer databases (<64Gb) using the kraken2 parameter --max-db-size and limiting Kaiju to viruses. 
-Or you can skip read classifications, just run 'Snakefile_runAnnotation'.
+You can build small k-mer databases (<64Gb) using the kraken2 parameter --max-db-size and 
+limiting Kaiju to viruses. Or you can skip read classifications, just run 'Snakefile_runAnnotation'.
  
 multiple core CPU (>=32 cores is best)
 1TB fast storage (SSD is best)
