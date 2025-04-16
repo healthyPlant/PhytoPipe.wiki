@@ -435,7 +435,7 @@ If the existing kraken_db are found, the new folder kraken_db.1 will be used to 
 mv /path/to/my/database/kraken_db.1 /path/to/my/database/kraken_db
 ```
 With the NCBI nt database size is increasing, kraken2 database building requires more and more memory. We use the option "--max-db-size 128000000000" to limit the memory usage to 128Gb. You can change the number according to your computer memory, such as 256000000000 for 256Gb, 64000000000 for 64Gb, 32000000000 for 32Gb.  
-If you meet a memory limitation for Kaiju, we recommend you to directly download the pre-build database nr_euk from [Kaiju server](https://kaiju.binf.ku.dk/server) or build your virus only database (rvdb or viruses).  
+If you meet a memory limitation for Kaiju, we recommend you to directly download the pre-build database nr_euk from [Kaiju server](https://bioinformatics-centre.github.io/kaiju/downloads.html) or build your virus only database (RVDB using kaiju-makedb -s rvdb or the NCBI viral RefSeq database by kaiju-makedb -s viruses).  
 
 After you finish the database building, please update database paths in config.yaml.
 ```
@@ -498,75 +498,14 @@ diamond makedb --in nr.gz -d nr
 
 **While updating kraken_db, please use a different folder, ex. [database_dir]/kraken_db1, in case of a failure. When the new database is built, you can replace the old one.**
 
-**Please use [kraken2 Github version](https://github.com/DerrickWood/kraken2). If the step "kraken2-build --build" is stuck, please try [v2.0.8-beta](https://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads) to run this step**
+**Please use the newest [kraken2 Github version](https://github.com/DerrickWood/kraken2) in case of some errors from old versions.**
 ```shell
 kraken2-build --download-taxonomy --threads 16 --db /path/to/my/database/kraken_db
 kraken2-build --download-library nt --db /path/to/my/database/kraken_db
-kraken2-build --build --threads 16 --db /path/to/my/database/kraken_db
+kraken2-build --build --threads 16 --db /path/to/my/database/kraken_db --max-db-size 256000000000
 ```
 
-**If you have a memory limitation for kraken2, you can try the following methods to reduce the memory usage.**
 
-**First method**: increasing k-mer length. Run kraken2-build --build with --kmer-len NUM. The default is 35. You may try 37, 39, 41
-```shell
-kraken2-build --build --threads 16 --kmer-len 39 --db /path/to/my/database/kraken_db
-```
-
-**Second method**: limiting the kraken2 hash table size by --max-db-size 128000000000 (this limits the database to 128GB) 
-```shell
-kraken2-build --build --threads 32 --db /path/to/my/database/kraken_db --max-db-size 128000000000
-```
-
-**Third method**: downloading the [pre-built Kraken2 databases](https://benlangmead.github.io/aws-indexes/k2) 
-
-**Fourth method**: reducing database contents following [Kraken2 custom database building](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown).
-
-Here are some steps for building a custom Kraken2 database:
-
-**step1**. Download taxonomy
-```shell
-DBNAME=/path/to/my/database/kraken_db
-kraken2-build --download-taxonomy --db $DBNAME
-```
-
-**step2**. Collect taxon id you need
-```shell
-#Bacteria (2), Fungi (4751),  Viruses (10239), Viridiplantae (plant) (33090), land plants (3193), Oomycota (4762), Phytomyxea (parasite) (27796069), Protostomia (group of animals, including insects) (33317)
-get_species_taxids.sh -t 2 > bacteria_taxIDs.txt
-get_species_taxids.sh -t 4751 > fungi_taxIDs.txt
-get_species_taxids.sh -t 10239 > viral_taxIDs.txt
-get_species_taxids.sh -t 4762 > oomycota_taxIDs.txt
-get_species_taxids.sh -t 3193 > plant_taxIDs.txt
-```
-
-**step3**. Extract sequences from NCBI blast nt database
-```shell
-nt_db=/path/to/my/database/ncbi_nt/nt
-blastdbcmd -db $nt_db -dbtype nucl -taxidlist bacteria_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > bacteria.fasta
-blastdbcmd -db $nt_db -dbtype nucl -taxidlist fungi_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > fungi.fasta
-blastdbcmd -db $nt_db -dbtype nucl -taxidlist viral_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > viral.fasta
-blastdbcmd -db $nt_db -dbtype nucl -taxidlist oomycota_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > oomycota.fasta
-blastdbcmd -db $nt_db -dbtype nucl -taxidlist plant_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > plant.fasta
-```
-
-**step4**. Add sequences to library (You can change k-mer size here using --kmer-len NUM)
-```shell
-kraken2-build --add-to-library bacteria.fasta --db $DBNAME
-kraken2-build --add-to-library fungi.fasta --db $DBNAME
-kraken2-build --add-to-library viral.fasta --db $DBNAME
-kraken2-build --add-to-library oomycota.fasta --db $DBNAME
-kraken2-build --add-to-library plant.fasta --db $DBNAME
-```
-
-**step5**. Remove fasta files and tax id files
-```shell
-rm plant.fasta
-rm viral.fasta
-rm oomycota.fasta
-rm fungi.fasta
-rm bacteria.fasta
-rm *_taxIDs.txt
-```
 
 **step6**. Build the database
 ```shell
@@ -574,7 +513,7 @@ kraken2-build --build --threads 16 --db $DBNAME
 ```
 
 * [Kaiju nr+euk database](http://kaiju.binf.ku.dk/server)
- includes protein sequences from nr: Bacteria, Archaea, Viruses, Fungi and microbial eukaryotes. You can download the pre-built database from the [Kaiju server](https://kaiju.binf.ku.dk/server) or build the newest one by following the below commands.
+ includes protein sequences from nr: Bacteria, Archaea, Viruses, Fungi and microbial eukaryotes. You can download the pre-built database from the [Kaiju server](https://bioinformatics-centre.github.io/kaiju/downloads.html) or build the newest one by following the below commands.
 ```shell
 DBNAME=/path/to/my/database/kaiju_db
 mkdir $DBNAME
@@ -582,7 +521,7 @@ cd $DBNAME
 nohup /path/to/software/kaiju/bin/kaiju-makedb -t 16 -s nr_euk &
 ```
 
-If you're just interested in viruses and your computer memory is small (<128G), you can download the RVDB database from [Kaiju server](https://kaiju.binf.ku.dk/server)
+If you're just interested in viruses and your computer memory is small (<128G), you can download the RVDB database from [Kaiju server](https://bioinformatics-centre.github.io/kaiju/downloads.html)
 ```shell
 cd $DBNAME
 wget https://kaiju.binf.ku.dk/database/kaiju_db_rvdb_2022-04-07.tgz
@@ -1088,6 +1027,7 @@ The main report (report.txt and report.html) summarizes viruses at the species l
 9. [What's the best database size for Kraken2?](#dbsize)
 10. [The Python2 is on my Linux system, how can I install PhytoPipe?](#python2) 
 11. [The file nohup.out size for the database build script updateDatabase.sh is very big, how can I do?](#databasebuild)
+12. [How to reduce the Kraken2 database size?](#kraken2dbsize)
 
 #### <a name="novel"></a>1. How to discover a novel virus?
 PhytoPipe discovers a novel virus at the protein level based on Kaiju classification and Blastx annotation. In report.txt, the virus is possibly novel if BlastType is contig.blastx. The mapping graph can be viewed in the tag "Map reads to contigs" in report.html. The mapped read number to a known reference is very low (could be 0) in report.txt, but the one to the contig is high in report.html. The novel virus could be missed in report.txt if you built databases with different versions of taxonomy databases. In this circumstance, you can see a virus with high reads (e.g. >500) in the Kaiju report, but not in the Kraken2 report. Then you can check sample.blast.nx.txt to find novel contigs and further check the domains using [NCBI Conserved Domain Search](https://www.ncbi.nlm.nih.gov/Structure/cdd/wrpsb.cgi) or [InterPro](https://www.ebi.ac.uk/interpro/search/sequence/) or other tools.
@@ -1239,4 +1179,69 @@ pip install pandas==1.3.5
 When Kraken2 and Kaiju download the NCBI databases, they keep the downloading progress message. There are no options to remove these messages in commands. You can reduce nohup.out size by removing these messages by running the following command.
 ```
 sed -i '/.......... .......... .......... .......... ........../d' /path/to/nohup.out
+```
+
+#### <a name="kraken2dbsize"></a>12. How to reduce the Kraken2 database size?
+
+**If you have a memory limitation for kraken2, you can try the following methods to reduce the memory usage.**
+
+**First method**: increasing k-mer length. Run kraken2-build --build with --kmer-len NUM. The default is 35. You may try 37, 39, 41
+```shell
+kraken2-build --build --threads 16 --kmer-len 39 --db /path/to/my/database/kraken_db
+```
+
+**Second method**: limiting the kraken2 hash table size by --max-db-size 128000000000 (this limits the database to 128GB) 
+```shell
+kraken2-build --build --threads 32 --db /path/to/my/database/kraken_db --max-db-size 128000000000
+```
+
+**Third method**: downloading the [pre-built Kraken2 databases](https://benlangmead.github.io/aws-indexes/k2) 
+
+**Fourth method**: reducing database contents following [Kraken2 custom database building](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown).
+
+Here are some steps for building a custom Kraken2 database:
+
+**step1**. Download taxonomy
+```shell
+DBNAME=/path/to/my/database/kraken_db
+kraken2-build --download-taxonomy --db $DBNAME
+```
+
+**step2**. Collect taxon id you need
+```shell
+#Bacteria (2), Fungi (4751),  Viruses (10239), Viridiplantae (plant) (33090), land plants (3193), Oomycota (4762), Phytomyxea (parasite) (27796069), Protostomia (group of animals, including insects) (33317)
+get_species_taxids.sh -t 2 > bacteria_taxIDs.txt
+get_species_taxids.sh -t 4751 > fungi_taxIDs.txt
+get_species_taxids.sh -t 10239 > viral_taxIDs.txt
+get_species_taxids.sh -t 4762 > oomycota_taxIDs.txt
+get_species_taxids.sh -t 3193 > plant_taxIDs.txt
+```
+
+**step3**. Extract sequences from NCBI blast nt database
+```shell
+nt_db=/path/to/my/database/ncbi_nt/nt
+blastdbcmd -db $nt_db -dbtype nucl -taxidlist bacteria_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > bacteria.fasta
+blastdbcmd -db $nt_db -dbtype nucl -taxidlist fungi_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > fungi.fasta
+blastdbcmd -db $nt_db -dbtype nucl -taxidlist viral_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > viral.fasta
+blastdbcmd -db $nt_db -dbtype nucl -taxidlist oomycota_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > oomycota.fasta
+blastdbcmd -db $nt_db -dbtype nucl -taxidlist plant_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > plant.fasta
+```
+
+**step4**. Add sequences to library (You can change k-mer size here using --kmer-len NUM)
+```shell
+kraken2-build --add-to-library bacteria.fasta --db $DBNAME
+kraken2-build --add-to-library fungi.fasta --db $DBNAME
+kraken2-build --add-to-library viral.fasta --db $DBNAME
+kraken2-build --add-to-library oomycota.fasta --db $DBNAME
+kraken2-build --add-to-library plant.fasta --db $DBNAME
+```
+
+**step5**. Remove fasta files and tax id files
+```shell
+rm plant.fasta
+rm viral.fasta
+rm oomycota.fasta
+rm fungi.fasta
+rm bacteria.fasta
+rm *_taxIDs.txt
 ```
