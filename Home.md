@@ -505,13 +505,6 @@ kraken2-build --download-library nt --db /path/to/my/database/kraken_db
 kraken2-build --build --threads 16 --db /path/to/my/database/kraken_db --max-db-size 256000000000
 ```
 
-
-
-**step6**. Build the database
-```shell
-kraken2-build --build --threads 16 --db $DBNAME
-```
-
 * [Kaiju nr+euk database](http://kaiju.binf.ku.dk/server)
  includes protein sequences from nr: Bacteria, Archaea, Viruses, Fungi and microbial eukaryotes. You can download the pre-built database from the [Kaiju server](https://bioinformatics-centre.github.io/kaiju/downloads.html) or build the newest one by following the below commands.
 ```shell
@@ -1244,4 +1237,9 @@ rm oomycota.fasta
 rm fungi.fasta
 rm bacteria.fasta
 rm *_taxIDs.txt
+```
+
+**step6**. Build the database
+```shell
+kraken2-build --build --threads 16 --db $DBNAME
 ```
