@@ -64,7 +64,7 @@ ln -s [conda folder]/envs/phytopipe/opt/krona/updateTaxonomy.sh ~/bin/updateTaxo
 #updateTaxonomy.sh
 #updateAccessions.sh
 
-#Install Kraken2.1.4
+#Install Kraken2.1.5
 #see below
 ```
 Trimmomatic is in the folder [conda folder]/envs/phytopipe/share/trimmomatic-0.39-2.
@@ -230,16 +230,16 @@ ln -s /path/to/software/trinityrnaseq-v2.15.1/bin/* ~/.   #setup softlinks in us
 #### Read classification tools
 * [Kraken2](http://ccb.jhu.edu/software/kraken2/)
  is a taxonomic classification system using exact k-mer matches to achieve high accuracy and fast classification speeds. 
-
+**Please do not install v2.1.4. It outputs incorrectly formatted unclassified sequences.**
 ```shell
 cd /path/to/software
-wget https://github.com/DerrickWood/kraken2/archive/refs/tags/v2.14.tar.gz
-tar -xvzf v2.14.tar.gz
-cd kraken2-2.14
-./install_kraken2.sh /path/to/software/kraken2.14
-ln -s /path/to/software/kraken2.14/kraken2* ~/bin/
+wget https://github.com/DerrickWood/kraken2/archive/refs/tags/v2.1.5.tar.gz
+tar -xvzf v2.1.5.tar.gz
+cd kraken2-2.1.5
+./install_kraken2.sh /path/to/software/kraken2.1.5
+ln -s /path/to/software/kraken2.1.5/kraken2* ~/bin/
 cd ..
-rm -rf kraken2-2.14
+rm -rf kraken2-2.1.5
 ```
 
 * [Kaiju](http://kaiju.binf.ku.dk/)
