@@ -45,7 +45,7 @@ sudo bash /path/to/PhytoPipe/scripts/installTools.sh /path/to/software
 conda install -c conda-forge mamba
 
 #create a phytopipe environment with independencies:
-mamba env create -f /path/to/PhytoPipe/environment.yml python=3.7
+mamba env create -f /path/to/PhytoPipe/environment.yml python=3.8
 
 # activate the environment:
 conda activate phytopipe
@@ -77,7 +77,7 @@ adapters: [conda folder]/envs/phytopipe/share/trimmomatic-0.39-2/adapters/TruSeq
 Below are the required tools for PhytoPipe, you can install them according to your needs.
 
 #### General tools
-* Python3 (v3.7) is required for PhytoPipe v1. Python >=3.8 is required for PhytoPipe v2 (Spades v4.1.0 requirement). Python packages can be installed using pip
+* Python >=3.8 is required for PhytoPipe (Spades v4.1.0 requirement). Python packages can be installed using pip
 ```shell
 pip install biopython==1.81
 pip install pandas==1.3.5
