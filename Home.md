@@ -527,7 +527,7 @@ do
 	tar -xvzf nr.0$i.tar.gz
 done
 
-for i in `seq 100 252`
+for i in `seq 100 118`
 do
 	echo $i
 	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.$i.tar.gz
