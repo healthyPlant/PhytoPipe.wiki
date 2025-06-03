@@ -500,6 +500,8 @@ do
         cat nt.$i.tar.gz.md5
 	tar -xvzf nt.$i.tar.gz
 done
+
+#Please use MD5 checksum keys to verify the integrity of your downloaded files. You should have the same values from md5sum and cat.
 ```
 
 * [NCBI nr data](https://ftp.ncbi.nlm.nih.gov/blast/documents/blastdb.html)
@@ -546,6 +548,7 @@ do
         cat nr.$i.tar.gz.md5
 	tar -xvzf nr.$i.tar.gz
 done
+#Please use MD5 checksum keys to verify the integrity of your downloaded files. You should have the same values from md5sum and cat.
 
 #after the above downloading steps are done, you can extract the sequences
 blastdbcmd -db ./nr -entry all -out nr.fasta
