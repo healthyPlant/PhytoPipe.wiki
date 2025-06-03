@@ -470,8 +470,16 @@ mkdir -p /path/to/my/database/ncbi_nt
 cd /path/to/my/database/ncbi_nt
 update_blastdb.pl --decompress nt
 
-#or directly downloading nt files, suppose ending number is 82. Run the following code
+#or directly downloading nt files, suppose the ending number is 252. Run the following code
 for i in `seq 0 9`
+do
+	echo $i
+	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.00$i.tar.gz
+	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.00$i.tar.gz.md5
+	tar -xvzf nt.00$i.tar.gz
+done
+
+for i in `seq 10 99`
 do
 	echo $i
 	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.0$i.tar.gz
@@ -479,7 +487,7 @@ do
 	tar -xvzf nt.0$i.tar.gz
 done
 
-for i in `seq 10 82`
+for i in `seq 100 252`
 do
 	echo $i
 	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.$i.tar.gz
@@ -495,6 +503,47 @@ cd /path/to/my/database/ncbi
 wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/nr.gz
 diamond makedb --in nr.gz -d nr
 ```
+
+If you have difficulties to downalod nr.gz file, you can extract the protein sequences from the Blast nr database. 
+```shell
+mkdir -p /path/to/my/database/ncbi_nr
+cd /path/to/my/database/ncbi_nr
+update_blastdb.pl --decompress nr
+
+#or directly downloading nr files, suppose the ending number is 118. Run the following code
+for i in `seq 0 9`
+do
+	echo $i
+	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.00$i.tar.gz
+	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.00$i.tar.gz.md5
+	tar -xvzf nr.00$i.tar.gz
+done
+
+for i in `seq 10 99`
+do
+	echo $i
+	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.0$i.tar.gz
+	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.0$i.tar.gz.md5
+	tar -xvzf nr.0$i.tar.gz
+done
+
+for i in `seq 100 252`
+do
+	echo $i
+	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.$i.tar.gz
+	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.$i.tar.gz.md5
+	tar -xvzf nr.$i.tar.gz
+done
+
+#after the above downloading steps are done, you can extract the sequences
+blastdbcmd -db ./nr -entry all -out nr.fasta
+
+#and make the diamond protein database
+diamond makedb --in nr.fasta -d /path/to/my/database/ncbi/nr
+
+```
+
+
 
 * [Kraken2 NCBI nt database](https://github.com/DerrickWood/kraken2/wiki/Manual#custom-databases)
  can be built using the following command. 
@@ -681,7 +730,7 @@ blastxViralDb: /path/to/database/directory/vrl_Plants_248_U95_prot.dmnd
 blastxViralTaxonDb: /path/to/database/directory/taxonomy/vrl_Plants_248_U95_prot.gb_taxon.txt
 ```
 
-* **Custom blastn database.** Besides viral reference database and VirusDetect plant virus database, you can build your own virus database. We collected **2627 plant viruses** according to [ICTV Virus Metadata Resource (VMR)](https://ictv.global/vmr) and [Virus-Host DB](https://www.genome.jp/virushostdb/). You can modify the file [PhytoPipe]/db/plantvirus_taxon.txt to fit your needs and add suspicious virus sequence accession numbers you would like to exclude into the file db/unwantedSeqId.txt. Then, build your custom database using the following codes or our script [PhytoPipe]/scripts/buildBlastnDb.sh.
+* **Custom blastn database.** Besides viral reference database and VirusDetect plant virus database, you can build your own virus database. We collected **3253 plant viruses (2025 June)** according to [ICTV Virus Metadata Resource (VMR)](https://ictv.global/vmr) and [Virus-Host DB](https://www.genome.jp/virushostdb/). You can modify the file [PhytoPipe]/db/plantvirus_taxon.txt to fit your needs and add suspicious virus sequence accession numbers you would like to exclude into the file db/unwantedSeqId.txt. Then, build your custom database using the following codes or our script [PhytoPipe]/scripts/buildBlastnDb.sh.
 ```shell
 #input files
 taxonFile=/path/to/phytopipe/db/plantvirus_taxon.txt
