@@ -476,8 +476,8 @@ do
 	echo $i
 	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.00$i.tar.gz
 	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.00$i.tar.gz.md5
-        md5sum nt.00$i.tar.gz
-        cat nt.00$i.tar.gz.md5
+	md5sum nt.00$i.tar.gz
+	cat nt.00$i.tar.gz.md5
 	tar -xvzf nt.00$i.tar.gz
 done
 
@@ -486,8 +486,8 @@ do
 	echo $i
 	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.0$i.tar.gz
 	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.0$i.tar.gz.md5
-        md5sum nt.0$i.tar.gz
-        cat nt.0$i.tar.gz.md5
+	md5sum nt.0$i.tar.gz
+	cat nt.0$i.tar.gz.md5
 	tar -xvzf nt.0$i.tar.gz
 done
 
@@ -496,8 +496,8 @@ do
 	echo $i
 	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.$i.tar.gz
 	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.$i.tar.gz.md5
-        md5sum nt.$i.tar.gz
-        cat nt.$i.tar.gz.md5
+	md5sum nt.$i.tar.gz
+	cat nt.$i.tar.gz.md5
 	tar -xvzf nt.$i.tar.gz
 done
 
@@ -524,8 +524,8 @@ do
 	echo $i
 	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.00$i.tar.gz
 	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.00$i.tar.gz.md5
-        md5sum nr.00$i.tar.gz
-        cat nr.00$i.tar.gz.md5
+	md5sum nr.00$i.tar.gz
+	cat nr.00$i.tar.gz.md5
 	tar -xvzf nr.00$i.tar.gz
 done
 
@@ -534,8 +534,8 @@ do
 	echo $i
 	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.0$i.tar.gz
 	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.0$i.tar.gz.md5
-        md5sum nr.0$i.tar.gz
-        cat nr.0$i.tar.gz.md5
+	md5sum nr.0$i.tar.gz
+	cat nr.0$i.tar.gz.md5
 	tar -xvzf nr.0$i.tar.gz
 done
 
@@ -544,8 +544,8 @@ do
 	echo $i
 	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.$i.tar.gz
 	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.$i.tar.gz.md5
-        md5sum nr.$i.tar.gz
-        cat nr.$i.tar.gz.md5
+	md5sum nr.$i.tar.gz
+	cat nr.$i.tar.gz.md5
 	tar -xvzf nr.$i.tar.gz
 done
 #Please use MD5 checksum keys to verify the integrity of your downloaded files. You should have the same values from md5sum and cat.
