@@ -760,6 +760,10 @@ cd /path/to/my/database/ncbi
 cut -f1 $taxonFile | sed '/TaxonId/d'> $taxonomy_db/taxIDs
 
 #extract virus sequences from NCBI nt database
+
+#taxonomy4blast.sqlite3 is required by Blast (>v2.13), make a softlink from $nt_db to the work directory
+ln -s /path/to/my/database/ncbi_nt/taxonomy4blast.sqlite3 ./
+
 blastdbcmd -db $nt_db -dbtype nucl -taxidlist $taxonomy_db/taxIDs -out plantvirus.0.fasta
 
 #remove unwanted sequences
@@ -1178,6 +1182,10 @@ get_species_taxids.sh -t 3193 > plant_taxIDs.txt
 
 #3. Extract sequences from NCBI blast nt database
 nt_db=/path/to/my/database/ncbi_nt/nt  #NCBI nt blast database
+
+#taxonomy4blast.sqlite3 is required by Blast (>v2.13), make a softlink from $nt_db to the work directory
+ln -s /path/to/my/database/ncbi_nt/taxonomy4blast.sqlite3 ./
+
 blastdbcmd -db $nt_db -dbtype nucl -taxidlist viral_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > viral.fasta
 blastdbcmd -db $nt_db -dbtype nucl -taxidlist plant_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > plant.fasta
 
@@ -1280,6 +1288,10 @@ get_species_taxids.sh -t 3193 > plant_taxIDs.txt
 **step3**. Extract sequences from NCBI blast nt database
 ```shell
 nt_db=/path/to/my/database/ncbi_nt/nt
+
+#taxonomy4blast.sqlite3 is required by Blast (>v2.13), make a softlink from $nt_db to the work directory
+ln -s /path/to/my/database/ncbi_nt/taxonomy4blast.sqlite3 ./
+
 blastdbcmd -db $nt_db -dbtype nucl -taxidlist bacteria_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > bacteria.fasta
 blastdbcmd -db $nt_db -dbtype nucl -taxidlist fungi_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > fungi.fasta
 blastdbcmd -db $nt_db -dbtype nucl -taxidlist viral_taxIDs -outfmt ">%a|kraken:taxid|%T %t#X#%s" | sed 's/#X#/\n/g' > viral.fasta
