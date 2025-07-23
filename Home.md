@@ -1224,8 +1224,8 @@ We can see that
 So, we recommend to use 256Gb size of database. 
 
 #### <a name="python2"></a>10. The Python2 is on my Linux system (not Ubuntu), how can I install PhytoPipe? 
-The PhytoPipe codes are written in Python3 with the Snakemake pipeline language. If the Linux system only supports Python2, we recommend the user to use our docker image or create a conda environment. Here is an example to create a PhytoPipe environment on RedHat7.  
-After Miniconda is installed following the instruction (https://docs.conda.io/projects/miniconda/en/latest/index.html), the user can create a conda environment,
+The PhytoPipe codes are written in Python3 with the Snakemake pipeline language. If the Linux system only supports Python2, we recommend you to use our docker image or create a conda environment. Here is an example to create a PhytoPipe environment on RedHat7.  
+After Miniconda is installed following the instruction (https://docs.conda.io/projects/miniconda/en/latest/index.html), you can create a conda environment,
 ```
 conda create --name phytopipe python=3.13
 ```
@@ -1233,7 +1233,7 @@ Then activate it,
 ```
 conda activate phytopipe
 ```
-Now the user can install python packages using pip,
+Now you can install python packages using pip,
 ```
 pip install snakemake  #v9.8.1
 pip install multiqc #v1.30
@@ -1245,9 +1245,9 @@ pip install setuptools #v80.9.0
 #pip install versioneer[toml]
 #pip install pulp==2.7.0 
 ```
-"pip install" can be used for installing other missed python packages. For other software, we suggest the user to follow the above "Dependencies" and software websites to install.  
+"pip install" can be used for installing other missed python packages. For other software, we suggest you to follow the above "Dependencies" and software websites to install.  
 
-After the python packages and software installed, the user can run the PhytoPipe pipeline downloaded from Github following our tutorial.
+After the python packages and software installed, you can run the PhytoPipe pipeline downloaded from Github following our tutorial.
 
 #### <a name="databasebuild"></a>11. The file nohup.out size for the database build script updateDatabase.sh is very big, how can I do?
 When Kraken2 and Kaiju download the NCBI databases, they keep the downloading progress message. There are no options to remove these messages in commands. You can reduce nohup.out size by removing these messages by running the following command.
