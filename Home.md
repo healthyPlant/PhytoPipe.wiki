@@ -1247,7 +1247,7 @@ pip install setuptools #v80.9.0
 ```
 "pip install" can be used for installing other missed python packages. For other software, we suggest the user to follow the above "Dependencies" and software websites to install.  
 
-After the python packages and software installed, you can run the PhytoPipe pipeline downloaded from Github following our tutorial.
+After the python packages and software installed, the user can run the PhytoPipe pipeline downloaded from Github following our tutorial.
 
 #### <a name="databasebuild"></a>11. The file nohup.out size for the database build script updateDatabase.sh is very big, how can I do?
 When Kraken2 and Kaiju download the NCBI databases, they keep the downloading progress message. There are no options to remove these messages in commands. You can reduce nohup.out size by removing these messages by running the following command.
