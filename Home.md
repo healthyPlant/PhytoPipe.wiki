@@ -1241,6 +1241,7 @@ pip install quast #v5.2.0
 pip install biopython #v1.85
 pip install pandas #v2.3.1
 pip install matplotlib #v3.10.3
+pip install pysam #v0.23.3
 pip install setuptools #v80.9.0 
 #pip install versioneer[toml]
 #pip install pulp==2.7.0 
