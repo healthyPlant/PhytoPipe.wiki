@@ -679,6 +679,8 @@ If these two scripts are not in the path, please find them by
 ```shell
 find [your Krona folder or conda folder] -name updateAccessions.sh
 ```
+If you have a ftp connection issue, please replace ftp to https in updateTaxonomy.sh, such as change "ftp://ftp.ncbi.nih.gov" to "https://ftp.ncbi.nih.gov". 
+
 
 Download NCBI taxonomy and generate RVDB and viral reference taxon files.
 ```shell
