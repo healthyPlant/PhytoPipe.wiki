@@ -673,7 +673,7 @@ monitorPathogen: /path/to/phytopipe/db/monitorPathogen.txt
 After installing Krona, please update taxonomy
 ```shell
 updateTaxonomy.sh [/path/to/krona/db]
-updateAccessions.sh
+updateAccessions.sh [/path/to/krona/db]
 ```
 If these two scripts are not in the path, please find them by
 ```shell
