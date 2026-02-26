@@ -474,8 +474,8 @@ update_blastdb.pl --decompress nt
 for i in `seq 0 9`
 do
 	echo $i
-	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.00$i.tar.gz
-	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.00$i.tar.gz.md5
+	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.00$i.tar.gz
+	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.00$i.tar.gz.md5
 	md5sum nt.00$i.tar.gz
 	cat nt.00$i.tar.gz.md5
 	tar -xvzf nt.00$i.tar.gz
@@ -484,8 +484,8 @@ done
 for i in `seq 10 99`
 do
 	echo $i
-	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.0$i.tar.gz
-	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.0$i.tar.gz.md5
+	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.0$i.tar.gz
+	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.0$i.tar.gz.md5
 	md5sum nt.0$i.tar.gz
 	cat nt.0$i.tar.gz.md5
 	tar -xvzf nt.0$i.tar.gz
@@ -494,8 +494,8 @@ done
 for i in `seq 100 252`
 do
 	echo $i
-	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.$i.tar.gz
-	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nt.$i.tar.gz.md5
+	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.$i.tar.gz
+	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.$i.tar.gz.md5
 	md5sum nt.$i.tar.gz
 	cat nt.$i.tar.gz.md5
 	tar -xvzf nt.$i.tar.gz
@@ -522,8 +522,8 @@ update_blastdb.pl --decompress nr
 for i in `seq 0 9`
 do
 	echo $i
-	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.00$i.tar.gz
-	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.00$i.tar.gz.md5
+	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.00$i.tar.gz
+	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.00$i.tar.gz.md5
 	md5sum nr.00$i.tar.gz
 	cat nr.00$i.tar.gz.md5
 	tar -xvzf nr.00$i.tar.gz
@@ -532,8 +532,8 @@ done
 for i in `seq 10 99`
 do
 	echo $i
-	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.0$i.tar.gz
-	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.0$i.tar.gz.md5
+	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.0$i.tar.gz
+	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.0$i.tar.gz.md5
 	md5sum nr.0$i.tar.gz
 	cat nr.0$i.tar.gz.md5
 	tar -xvzf nr.0$i.tar.gz
@@ -542,8 +542,8 @@ done
 for i in `seq 100 118`
 do
 	echo $i
-	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.$i.tar.gz
-	wget ftp://ftp.ncbi.nlm.nih.gov/blast/db/nr.$i.tar.gz.md5
+	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.$i.tar.gz
+	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.$i.tar.gz.md5
 	md5sum nr.$i.tar.gz
 	cat nr.$i.tar.gz.md5
 	tar -xvzf nr.$i.tar.gz
@@ -606,7 +606,7 @@ kaijuDb: /path/to/my/database/kaiju_db/rvdb/kaiju_db_rvdb.fmi
 ```shell
 cd /path/to/my/database/ncbi
 
-wget -r -nd -np -A '*.genomic.fna.gz' ftp://ftp.ncbi.nlm.nih.gov/refseq/release/viral
+wget https://ftp.ncbi.nlm.nih.gov/refseq/release/viral/viral.1.1.genomic.fna.gz
 
 zcat viral.*.genomic.fna.gz > refseq_viral_genomic.fa
 
@@ -672,7 +672,7 @@ monitorPathogen: /path/to/phytopipe/db/monitorPathogen.txt
 
 After installing Krona, please update taxonomy
 ```shell
-updateTaxonomy.sh
+updateTaxonomy.sh [/path/to/krona/db]
 updateAccessions.sh
 ```
 If these two scripts are not in the path, please find them by
