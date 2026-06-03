@@ -477,7 +477,7 @@ do
 	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.00$i.tar.gz
 	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.00$i.tar.gz.md5
 	md5sum nt.00$i.tar.gz
-	cat nt.00$i.tar.gz.md5
+	md5sum -c nt.00$i.tar.gz.md5
 	tar -xvzf nt.00$i.tar.gz
 done
 
@@ -487,7 +487,7 @@ do
 	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.0$i.tar.gz
 	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.0$i.tar.gz.md5
 	md5sum nt.0$i.tar.gz
-	cat nt.0$i.tar.gz.md5
+	md5sum -c nt.0$i.tar.gz.md5
 	tar -xvzf nt.0$i.tar.gz
 done
 
@@ -497,7 +497,7 @@ do
 	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.$i.tar.gz
 	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.$i.tar.gz.md5
 	md5sum nt.$i.tar.gz
-	cat nt.$i.tar.gz.md5
+	md5sum -c nt.$i.tar.gz.md5
 	tar -xvzf nt.$i.tar.gz
 done
 
@@ -525,7 +525,7 @@ do
 	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.00$i.tar.gz
 	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.00$i.tar.gz.md5
 	md5sum nr.00$i.tar.gz
-	cat nr.00$i.tar.gz.md5
+	md5sum -c nr.00$i.tar.gz.md5
 	tar -xvzf nr.00$i.tar.gz
 done
 
