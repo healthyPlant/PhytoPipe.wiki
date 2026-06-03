@@ -535,7 +535,7 @@ do
 	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.0$i.tar.gz
 	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.0$i.tar.gz.md5
 	md5sum nr.0$i.tar.gz
-	cat nr.0$i.tar.gz.md5
+	md5sum -c nr.0$i.tar.gz.md5
 	tar -xvzf nr.0$i.tar.gz
 done
 
@@ -545,7 +545,7 @@ do
 	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.$i.tar.gz
 	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.$i.tar.gz.md5
 	md5sum nr.$i.tar.gz
-	cat nr.$i.tar.gz.md5
+	md5sum -c nr.$i.tar.gz.md5
 	tar -xvzf nr.$i.tar.gz
 done
 #Please use MD5 checksum keys to verify the integrity of your downloaded files. You should have the same values from md5sum and cat.
@@ -571,7 +571,12 @@ kraken2-build --download-taxonomy --threads 16 --db /path/to/my/database/kraken_
 kraken2-build --download-library nt --db /path/to/my/database/kraken_db
 kraken2-build --build --threads 16 --db /path/to/my/database/kraken_db --max-db-size 256000000000
 ```
-
+**If you have rsync or ftp errors, please try k2 (Kraken2 v2.17.1).**
+```shell
+k2 --download-taxonomy --threads 16 --db /path/to/my/database/kraken_db
+k2 --download-library --library nt --db /path/to/my/database/kraken_db
+k2 --build --threads 16 --db /path/to/my/database/kraken_db --max-db-size 256000000000
+```
 * [Kaiju nr+euk database](http://kaiju.binf.ku.dk/server)
  includes protein sequences from nr: Bacteria, Archaea, Viruses, Fungi and microbial eukaryotes. You can download the pre-built database from the [Kaiju server](https://bioinformatics-centre.github.io/kaiju/downloads.html) or build the newest one by following the below commands.
 ```shell
