@@ -602,7 +602,7 @@ get_species_taxids.sh -t 4762 > oomycetes.tids
 cat fungi.tids bacteria.tids viruses.tids oomycetes.tids > microbial.tids
 
 #taxonomy4blast.sqlite3 is required by Blast (>v2.13), make a softlink from $ncbi_nr to the work directory
-ncbr_nr=/path/to/my/database/ncbi_nr
+ncbi_nr=/path/to/my/database/ncbi_nr
 ln -s $ncbi_nr/taxonomy4blast.sqlite3 ./
 #extract sequences
 blastdbcmd -db $ncbi_nr/nr -dbtype prot -taxidlist $ncbi/microbial.tids -out nr_euk.faa
