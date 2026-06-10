@@ -586,6 +586,36 @@ cd $DBNAME
 nohup /path/to/software/kaiju/bin/kaiju-makedb -t 16 -s nr_euk &
 ```
 
+NCBI didn't frequently update protein nr sequences on the server (https://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/). You can build Kaiju database using NCBI blast nr database you downloaded before (/path/to/my/database/ncbi_nr). 
+```shell
+cd $DBNAME
+#copy taxonomy files from kraken db
+krakendb=/path/to/my/database/kraken_db
+cp $krakendb/taxonomy/names.dmp ./
+cp $krakendb/taxonomy/nodes.dmp ./
+
+#get interested microbe and virus taxon ids
+get_species_taxids.sh -t 2 > bacteria.tids
+get_species_taxids.sh -t 10239 > viruses.tids
+get_species_taxids.sh -t 4751 > fungi.tids
+get_species_taxids.sh -t 4762 > oomycetes.tids
+cat fungi.tids bacteria.tids viruses.tids oomycetes.tids > microbial.tids
+
+#taxonomy4blast.sqlite3 is required by Blast (>v2.13), make a softlink from $ncbi_nr to the work directory
+ncbr_nr=/path/to/my/database/ncbi_nr
+ln -s $ncbi_nr/taxonomy4blast.sqlite3 ./
+#extract sequences
+blastdbcmd -db $ncbi_nr/nr -dbtype prot -taxidlist $ncbi/microbial.tids -out nr_euk.faa
+
+#Build kaiju database
+kaiju-mkbwt -n 16 -a ACDEFGHIKLMNPQRSTVWY -t nodes.dmp nr_euk.faa
+kaiju-mkfmi nr_euk.faa
+
+#rename the file
+mv nr_euk.faa.fmi kaiju_db_nr_euk.fmi
+
+```
+
 If you're just interested in viruses and your computer memory is small (<128G), you can download the RVDB database from [Kaiju server](https://bioinformatics-centre.github.io/kaiju/downloads.html)
 ```shell
 cd $DBNAME
