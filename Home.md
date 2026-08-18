@@ -471,7 +471,7 @@ cd /path/to/my/database/ncbi_nt
 update_blastdb.pl --decompress nt
 
 #or directly downloading nt files, run the following code
-https://ftp.ncbi.nlm.nih.gov/blast/db/nt-nucl-metadata.json
+wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt-nucl-metadata.json
 
 jq -r '.files[]' nt-nucl-metadata.json |
 sed 's|^ftp://|https://|' |
@@ -521,7 +521,7 @@ cd /path/to/my/database/ncbi_nr
 update_blastdb.pl --decompress nr
 
 #or directly downloading nt files, run the following code
-https://ftp.ncbi.nlm.nih.gov/blast/db/nr-prot-metadata.json
+wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr-prot-metadata.json
 
 jq -r '.files[]' nr-prot-metadata.json |
 sed 's|^ftp://|https://|' |
