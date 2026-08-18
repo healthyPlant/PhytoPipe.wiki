@@ -470,38 +470,40 @@ mkdir -p /path/to/my/database/ncbi_nt
 cd /path/to/my/database/ncbi_nt
 update_blastdb.pl --decompress nt
 
-#or directly downloading nt files, suppose the ending number is 252. Run the following code
-for i in `seq 0 9`
+#or directly downloading nt files, run the following code
+https://ftp.ncbi.nlm.nih.gov/blast/db/nt-nucl-metadata.json
+
+jq -r '.files[]' nt-nucl-metadata.json |
+sed 's|^ftp://|https://|' |
+while read -r url
 do
-	echo $i
-	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.00$i.tar.gz
-	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.00$i.tar.gz.md5
-	md5sum nt.00$i.tar.gz
-	md5sum -c nt.00$i.tar.gz.md5
-	tar -xvzf nt.00$i.tar.gz
+    file=$(basename "$url")
+    echo "Downloading: $file"
+
+    # Download the archive and MD5 file
+    wget -nv -c "$url"
+    wget -nv -c "$url.md5"
+
+    # Keep checking until the checksum passes
+    while ! md5sum -c "$file.md5"; do
+        echo "ERROR: MD5 check failed for $file"
+        echo "Deleting corrupted file and downloading again..."
+        rm -f -- "$file"
+        wget -nv -c "$url"
+    done
+    echo "MD5 check passed: $file"
 done
 
-for i in `seq 10 99`
+# Extract all files only after downloading is finished
+for file in *.tar.gz
 do
-	echo $i
-	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.0$i.tar.gz
-	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.0$i.tar.gz.md5
-	md5sum nt.0$i.tar.gz
-	md5sum -c nt.0$i.tar.gz.md5
-	tar -xvzf nt.0$i.tar.gz
+    echo "Extracting: $file"
+    tar -xzf "$file"
 done
 
-for i in `seq 100 252`
-do
-	echo $i
-	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.$i.tar.gz
-	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nt.$i.tar.gz.md5
-	md5sum nt.$i.tar.gz
-	md5sum -c nt.$i.tar.gz.md5
-	tar -xvzf nt.$i.tar.gz
-done
+#remove tar.gz files
+rm -f -- *.tar.gz
 
-#Please use MD5 checksum keys to verify the integrity of your downloaded files. You should have the same values from md5sum and cat.
 ```
 
 * [NCBI nr data](https://ftp.ncbi.nlm.nih.gov/blast/documents/blastdb.html)
@@ -518,37 +520,39 @@ mkdir -p /path/to/my/database/ncbi_nr
 cd /path/to/my/database/ncbi_nr
 update_blastdb.pl --decompress nr
 
-#or directly downloading nr files, suppose the ending number is 118. Run the following code
-for i in `seq 0 9`
+#or directly downloading nt files, run the following code
+https://ftp.ncbi.nlm.nih.gov/blast/db/nr-prot-metadata.json
+
+jq -r '.files[]' nr-prot-metadata.json |
+sed 's|^ftp://|https://|' |
+while read -r url
 do
-	echo $i
-	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.00$i.tar.gz
-	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.00$i.tar.gz.md5
-	md5sum nr.00$i.tar.gz
-	md5sum -c nr.00$i.tar.gz.md5
-	tar -xvzf nr.00$i.tar.gz
+    file=$(basename "$url")
+    echo "Downloading: $file"
+
+    # Download the archive and MD5 file
+    wget -nv -c "$url"
+    wget -nv -c "$url.md5"
+
+    # Keep checking until the checksum passes
+    while ! md5sum -c "$file.md5"; do
+        echo "ERROR: MD5 check failed for $file"
+        echo "Deleting corrupted file and downloading again..."
+        rm -f -- "$file"
+        wget -nv -c "$url"
+    done
+    echo "MD5 check passed: $file"
 done
 
-for i in `seq 10 99`
+# Extract all files only after downloading is finished
+for file in *.tar.gz
 do
-	echo $i
-	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.0$i.tar.gz
-	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.0$i.tar.gz.md5
-	md5sum nr.0$i.tar.gz
-	md5sum -c nr.0$i.tar.gz.md5
-	tar -xvzf nr.0$i.tar.gz
+    echo "Extracting: $file"
+    tar -xzf "$file"
 done
 
-for i in `seq 100 118`
-do
-	echo $i
-	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.$i.tar.gz
-	wget https://ftp.ncbi.nlm.nih.gov/blast/db/nr.$i.tar.gz.md5
-	md5sum nr.$i.tar.gz
-	md5sum -c nr.$i.tar.gz.md5
-	tar -xvzf nr.$i.tar.gz
-done
-#Please use MD5 checksum keys to verify the integrity of your downloaded files. You should have the same values from md5sum and cat.
+#remove tar.gz files
+rm -f -- *.tar.gz
 
 #after the above downloading steps are done, you can extract the sequences
 blastdbcmd -db ./nr -entry all -out nr.fasta
